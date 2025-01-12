@@ -1,0 +1,83 @@
+[gd_scene load_steps=7 format=3 uid="uid://jve6ndlmxd1a"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dxo2a"]
+size = Vector3(0.2, 0.2, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xr78y"]
+size = Vector3(0.745, 0.2, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vfwwq"]
+size = Vector3(0.9, 0.2, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dppcr"]
+size = Vector3(3, 0.6, 1.6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yr8ui"]
+albedo_color = Color(0.0253638, 0.0253638, 0.0253638, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4vnub"]
+material = SubResource("StandardMaterial3D_yr8ui")
+top_radius = 0.4
+bottom_radius = 0.4
+height = 0.25
+radial_segments = 8
+rings = 0
+
+[node name="trailer-VehicleBody3D" type="VehicleBody3D"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -3.24, 1, 0)
+mass = 350.0
+
+[node name="HingeJoint3D" type="Generic6DOFJoint3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -3.84763e-08, 0, 2.43123)
+node_a = NodePath("..")
+exclude_nodes_from_collision = false
+angular_limit_x/enabled = false
+angular_limit_y/enabled = false
+angular_limit_z/enabled = false
+
+[node name="Coupling" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.06009e-07, 0, 2.42521)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Coupling"]
+shape = SubResource("BoxShape3D_dxo2a")
+
+[node name="arm-CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -3.84763e-08, 0, 1.99855)
+shape = SubResource("BoxShape3D_xr78y")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="arm-CollisionShape3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0588312, 0, 0)
+mesh = SubResource("BoxMesh_vfwwq")
+
+[node name="body-CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -3.84763e-08, 0, 0.117685)
+shape = SubResource("BoxShape3D_dppcr")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="body-CollisionShape3D"]
+size = Vector3(3, 0.6, 1.6)
+
+[node name="rear-right-VehicleWheel3D" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 1.06581e-14, 0, 1, 0, -1.06581e-14, 0, 1, 0.941959, -0.243569, -0.0817492)
+wheel_radius = 0.4
+wheel_friction_slip = 5.0
+suspension_travel = 0.3
+suspension_stiffness = 50.0
+damping_compression = 3.0
+damping_relaxation = 3.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="rear-right-VehicleWheel3D"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_4vnub")
+
+[node name="rear-left-VehicleWheel3D" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 1.06581e-14, 0, 1, 0, -1.06581e-14, 0, 1, -0.942, -0.244, -0.0817654)
+wheel_radius = 0.4
+wheel_friction_slip = 5.0
+suspension_travel = 0.3
+suspension_stiffness = 50.0
+damping_compression = 3.0
+damping_relaxation = 3.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="rear-left-VehicleWheel3D"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_4vnub")

@@ -1,0 +1,138 @@
+[gd_scene load_steps=6 format=3 uid="uid://c20f2lq1dl7e7"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_in8ic"]
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dxo2a"]
+size = Vector3(0.2, 0.2, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dppcr"]
+size = Vector3(13.7, 2.75, 2.43)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yr8ui"]
+albedo_color = Color(0.0253638, 0.0253638, 0.0253638, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4vnub"]
+material = SubResource("StandardMaterial3D_yr8ui")
+top_radius = 0.55
+bottom_radius = 0.55
+height = 0.385
+radial_segments = 8
+rings = 0
+
+[node name="trailer-VehicleBody3D" type="VehicleBody3D"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -3.24, 1, 0)
+mass = 10000.0
+center_of_mass_mode = 1
+
+[node name="HingeJoint3D" type="Generic6DOFJoint3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -2.50094e-07, -0.191502, 7.27247)
+node_a = NodePath("..")
+exclude_nodes_from_collision = false
+angular_limit_x/enabled = false
+angular_limit_y/enabled = false
+angular_limit_z/enabled = false
+
+[node name="Coupling" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.67282e-08, -0.149, 7.28411)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Coupling"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0407833, 0)
+mesh = SubResource("CylinderMesh_in8ic")
+skeleton = NodePath("")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Coupling"]
+shape = SubResource("BoxShape3D_dxo2a")
+
+[node name="body-CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -1.25205e-07, 1.28161, 2.10179)
+shape = SubResource("BoxShape3D_dppcr")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="body-CollisionShape3D"]
+size = Vector3(13.7, 2.75, 2.43)
+
+[node name="wheel-rear-right-1" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 1.06581e-14, 0, 1, 0, -1.06581e-14, 0, 1, -1, -0.781, 0.533409)
+wheel_radius = 0.55
+wheel_friction_slip = 5.0
+suspension_travel = 0.3
+suspension_stiffness = 100.0
+suspension_max_force = 20000.0
+damping_compression = 3.0
+damping_relaxation = 3.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="wheel-rear-right-1"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_4vnub")
+
+[node name="wheel-rear-left-1" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 1.06581e-14, 0, 1, 0, -1.06581e-14, 0, 1, 1, -0.781, 0.533409)
+wheel_radius = 0.55
+wheel_friction_slip = 5.0
+suspension_travel = 0.3
+suspension_stiffness = 100.0
+suspension_max_force = 20000.0
+damping_compression = 3.0
+damping_relaxation = 3.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="wheel-rear-left-1"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_4vnub")
+
+[node name="wheel-rear-right-2" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 1.06581e-14, 0, 1, 0, -1.06581e-14, 0, 1, -1, -0.781, -0.65589)
+wheel_radius = 0.55
+wheel_friction_slip = 5.0
+suspension_travel = 0.3
+suspension_stiffness = 100.0
+suspension_max_force = 20000.0
+damping_compression = 3.0
+damping_relaxation = 3.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="wheel-rear-right-2"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_4vnub")
+
+[node name="wheel-rear-left-2" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 1.06581e-14, 0, 1, 0, -1.06581e-14, 0, 1, 1, -0.781, -0.65589)
+wheel_radius = 0.55
+wheel_friction_slip = 5.0
+suspension_travel = 0.3
+suspension_stiffness = 100.0
+suspension_max_force = 20000.0
+damping_compression = 3.0
+damping_relaxation = 3.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="wheel-rear-left-2"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_4vnub")
+
+[node name="wheel-rear-right-3" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 1.06581e-14, 0, 1, 0, -1.06581e-14, 0, 1, -1, -0.781, -1.8222)
+wheel_radius = 0.55
+wheel_friction_slip = 5.0
+suspension_travel = 0.3
+suspension_stiffness = 100.0
+suspension_max_force = 20000.0
+damping_compression = 3.0
+damping_relaxation = 3.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="wheel-rear-right-3"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_4vnub")
+
+[node name="wheel-rear-left-3" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 1.06581e-14, 0, 1, 0, -1.06581e-14, 0, 1, 1, -0.781, -1.8222)
+wheel_radius = 0.55
+wheel_friction_slip = 5.0
+suspension_travel = 0.3
+suspension_stiffness = 100.0
+suspension_max_force = 20000.0
+damping_compression = 3.0
+damping_relaxation = 3.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="wheel-rear-left-3"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_4vnub")

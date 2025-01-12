@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://cvxcjca0pvtd5"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8q4yj"]
+render_priority = -1
+no_depth_test = true
+albedo_color = Color(0.782389, 0.622786, 0.255852, 1)
+
+[resource]
+render_priority = -2
+next_pass = SubResource("StandardMaterial3D_8q4yj")
+blend_mode = 4
+cull_mode = 1
+no_depth_test = true
+shading_mode = 0
+albedo_color = Color(0.368903, 0.804254, 0.149083, 1)
+grow = true
+grow_amount = 0.07
+point_size = 8.6

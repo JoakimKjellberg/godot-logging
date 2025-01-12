@@ -1,0 +1,188 @@
+[gd_scene load_steps=15 format=3 uid="uid://bc0d362jm18qv"]
+
+[ext_resource type="Script" path="res://vehicles/scripts/character2.gd" id="1_paarn"]
+[ext_resource type="Script" path="res://vehicles/scripts/character_carry.gd" id="2_oa7mg"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_efgnu"]
+size = Vector2(4, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pgalo"]
+size = Vector3(4, 0.1, 4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cqfku"]
+size = Vector3(0.2, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tgoxp"]
+size = Vector3(0.05, 0.05, 0.2)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_dph26"]
+height = 0.2
+radial_segments = 12
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_hbi3b"]
+height = 0.2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0rfpt"]
+size = Vector3(0.2, 0.2, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0s333"]
+size = Vector3(0.05, 0.05, 0.2)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hvqg3"]
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.5
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_l3l0n"]
+height = 0.5
+radius = 0.2
+
+[sub_resource type="BoxMesh" id="BoxMesh_iwe6n"]
+size = Vector3(0.2, 0.2, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_636bx"]
+size = Vector3(0.2, 0.2, 0.2)
+
+[node name="Node3D" type="Node3D"]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.70376, 0)
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.720382, -0.255323, 0.644873, 1.70606e-09, 0.929777, 0.368124, -0.693578, -0.26519, 0.669794, 2.2569, 1.19618, 1.67122)
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("PlaneMesh_efgnu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+shape = SubResource("BoxShape3D_pgalo")
+
+[node name="Crane" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.282135, 1.01873)
+script = ExtResource("1_paarn")
+
+[node name="Arm1" type="Node3D" parent="Crane"]
+transform = Transform3D(1, 0, 0, 0, 0.856727, -0.515771, 0, 0.515771, 0.856727, 0, 0.170535, 0)
+
+[node name="Arm1Mesh" type="MeshInstance3D" parent="Crane/Arm1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00812519, 0.00343633, -0.59071)
+mesh = SubResource("BoxMesh_cqfku")
+skeleton = NodePath("")
+
+[node name="Arm2" type="Node3D" parent="Crane/Arm1"]
+transform = Transform3D(1, 0, 0, 0, 0.809489, 0.587136, 0, -0.587136, 0.809489, 0.00812519, 0.00623304, -1.15712)
+
+[node name="Arm2Mesh" type="MeshInstance3D" parent="Crane/Arm1/Arm2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0118033, -0.590152)
+mesh = SubResource("BoxMesh_cqfku")
+skeleton = NodePath("")
+
+[node name="ClawLeft" type="Node3D" parent="Crane/Arm1/Arm2"]
+transform = Transform3D(0.948677, -0.0270402, 0.315087, 0.0270402, 0.999625, 0.00437216, -0.315087, 0.00437225, 0.949053, -0.129703, 0.0024972, -1.20722)
+
+[node name="Mesh1" type="MeshInstance3D" parent="Crane/Arm1/Arm2/ClawLeft"]
+transform = Transform3D(0.902327, -9.31323e-09, 0.431052, -1.11759e-08, 1, 3.72529e-09, -0.431051, 2.23517e-08, 0.902327, -0.0352476, 0.00840235, -0.0979066)
+mesh = SubResource("BoxMesh_tgoxp")
+skeleton = NodePath("../..")
+
+[node name="Mesh2" type="MeshInstance3D" parent="Crane/Arm1/Arm2/ClawLeft"]
+transform = Transform3D(0.961988, -9.31323e-09, -0.273091, -3.49246e-09, 1, 1.49012e-08, 0.273091, 0, 0.961988, -0.0503912, 0.0086329, -0.282187)
+mesh = SubResource("BoxMesh_tgoxp")
+skeleton = NodePath("../..")
+
+[node name="ClawRight" type="Node3D" parent="Crane/Arm1/Arm2"]
+transform = Transform3D(-0.962756, -0.0491427, -0.265868, 0.0498927, -0.998747, 0.0039368, -0.265728, -0.00947466, 0.964001, 0.128833, 0.0024972, -1.20722)
+
+[node name="Mesh1" type="MeshInstance3D" parent="Crane/Arm1/Arm2/ClawRight"]
+transform = Transform3D(0.902327, -1.11759e-08, 0.431052, 1.11759e-08, 1, -2.23517e-08, -0.431052, -2.23517e-08, 0.902327, -0.045554, -0.0105698, -0.107668)
+mesh = SubResource("BoxMesh_tgoxp")
+skeleton = NodePath("../..")
+
+[node name="Mesh2" type="MeshInstance3D" parent="Crane/Arm1/Arm2/ClawRight"]
+transform = Transform3D(0.961988, -1.30385e-08, -0.273091, -1.94996e-09, 1, -1.49012e-08, 0.273091, -2.23517e-08, 0.961988, -0.0606975, -0.0103394, -0.291949)
+mesh = SubResource("BoxMesh_tgoxp")
+skeleton = NodePath("../..")
+
+[node name="BaseMesh" type="MeshInstance3D" parent="Crane"]
+mesh = SubResource("CylinderMesh_dph26")
+
+[node name="BaseCollision" type="CollisionShape3D" parent="Crane"]
+shape = SubResource("CylinderShape3D_hbi3b")
+
+[node name="Arm1Collision" type="CollisionShape3D" parent="Crane"]
+transform = Transform3D(1, 0, 0, 0, 0.510693, -0.859763, 0, 0.859763, 0.510693, 0.00812519, 0.67803, -0.864016)
+shape = SubResource("BoxShape3D_0rfpt")
+
+[node name="Arm2Collision" type="CollisionShape3D" parent="Crane"]
+transform = Transform3D(1, 0, 0, 0, 0.985047, -0.17229, 0, 0.17229, 0.985047, 0.00812519, 1.27166, -1.08764)
+shape = SubResource("BoxShape3D_0rfpt")
+
+[node name="ClawLeft1Collision" type="CollisionShape3D" parent="Crane"]
+transform = Transform3D(0.720199, -0.0270402, 0.693241, -0.0368566, 0.996338, 0.0771524, -0.692788, -0.0811156, 0.716564, -0.186093, 0.671948, -2.27321)
+shape = SubResource("BoxShape3D_0s333")
+
+[node name="ClawLeft2Collision" type="CollisionShape3D" parent="Crane"]
+transform = Transform3D(0.998664, -0.0270402, 0.0440346, 0.0233503, 0.996338, 0.0822537, -0.0460975, -0.0811156, 0.995638, -0.25853, 0.656421, -2.44262)
+shape = SubResource("BoxShape3D_0s333")
+
+[node name="ClawRight1Collision" type="CollisionShape3D" parent="Crane"]
+transform = Transform3D(-0.754118, -0.0491427, -0.654898, -0.0128675, -0.9959, 0.0895482, -0.656613, 0.0759568, 0.750394, 0.209961, 0.671948, -2.28306)
+shape = SubResource("BoxShape3D_0s333")
+
+[node name="ClawRight2Collision" type="CollisionShape3D" parent="Crane"]
+transform = Transform3D(-0.998766, -0.0491427, 0.00715807, 0.0495442, -0.9959, 0.0756955, 0.003409, 0.0759568, 0.997105, 0.273524, 0.655397, -2.4559)
+shape = SubResource("BoxShape3D_0s333")
+
+[node name="Box" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.32186, 0.326913, 0.218449)
+mass = 3.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Box"]
+mesh = SubResource("CylinderMesh_hvqg3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Box"]
+shape = SubResource("CylinderShape3D_l3l0n")
+
+[node name="Box2" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.22826, 0.326913, -0.84255)
+mass = 15.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Box2"]
+mesh = SubResource("CylinderMesh_hvqg3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Box2"]
+shape = SubResource("CylinderShape3D_l3l0n")
+
+[node name="Box3" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.633893, 0.326913, -1.41251)
+mass = 3.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Box3"]
+mesh = SubResource("CylinderMesh_hvqg3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Box3"]
+shape = SubResource("CylinderShape3D_l3l0n")
+
+[node name="CharacterCarry" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.33007, 1.0438, 0.209744)
+collision_layer = 0
+collision_mask = 0
+motion_mode = 1
+script = ExtResource("2_oa7mg")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterCarry"]
+mesh = SubResource("BoxMesh_iwe6n")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterCarry"]
+shape = SubResource("BoxShape3D_636bx")
+
+[node name="PinJoint3D" type="PinJoint3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.31599, 0.729522, 0.226319)
+node_a = NodePath("../Box")
+node_b = NodePath("../CharacterCarry")
+params/bias = 0.99
+params/damping = 1.9
+params/impulse_clamp = 0.1

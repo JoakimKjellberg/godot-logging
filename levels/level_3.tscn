@@ -1,0 +1,174 @@
+[gd_scene load_steps=15 format=3 uid="uid://c0n6ko62sdmpj"]
+
+[ext_resource type="Script" path="res://levels/scripts/level_3.gd" id="1_drw1s"]
+[ext_resource type="Texture2D" uid="uid://c5drepx8txl33" path="res://icon.svg" id="1_rii4u"]
+[ext_resource type="PackedScene" uid="uid://bqhj8dcb08ui2" path="res://vehicles/car.tscn" id="2_jb21k"]
+[ext_resource type="Script" path="res://vehicles/scripts/vehicle.gd" id="3_1al74"]
+[ext_resource type="PackedScene" uid="uid://jve6ndlmxd1a" path="res://vehicles/trailer - light.tscn" id="3_ll6o4"]
+[ext_resource type="Script" path="res://vehicles/scripts/trailer.gd" id="5_lh76c"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_hv1ov"]
+size = Vector2(50, 50)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cs14d"]
+albedo_texture = ExtResource("1_rii4u")
+albedo_texture_force_srgb = true
+uv1_triplanar = true
+uv2_triplanar = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_28a24"]
+size = Vector3(50, 0.175, 50)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_4wfsi"]
+height = 3.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6jbxc"]
+height = 3.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_y348j"]
+size = Vector3(3, 0.165, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_c0kxr"]
+size = Vector3(3, 0.15, 3)
+
+[sub_resource type="Curve3D" id="Curve3D_pftf6"]
+_data = {
+"points": PackedVector3Array(-0.228752, -2.21843, -5.41417, 0.228752, 2.21843, 5.41417, 1.89792, -0.2447, 22.4502, -7.97186, 0.0920162, -3.30801, 7.97186, -0.0920162, 3.30801, 16.1565, -0.230614, 44.4494, -3.93837, -2.68675, 1.72253, 3.93837, 2.68675, -1.72253, 49.113, -0.849205, 45.3056, 2.86821, 0.574234, 7.6194, -2.86821, -0.574234, -7.6194, 60.9351, -0.122536, 22.7979, 8.39759, -0.597694, 3.89801, -8.39759, 0.597694, -3.89801, 55.3867, 0.0180664, -4.36946, 0, 0, 0, 0, 0, 0, 25.2249, 0.0478821, -9.67595),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0)
+}
+point_count = 6
+
+[node name="level3" type="Node3D"]
+script = ExtResource("1_drw1s")
+
+[node name="OmniLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.462785, 0.88647, 3.7229e-07, 0.858705, 0.44829, 0.248318, 0.220126, 0.114918, -0.968679, 0, 23.8603, 0)
+light_energy = 9.081
+
+[node name="car-VehicleBody3D" parent="." instance=ExtResource("2_jb21k")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -4, 0.927002, 4.5)
+script = ExtResource("3_1al74")
+
+[node name="trailer-VehicleBody3D" parent="." instance=ExtResource("3_ll6o4")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -9.40614, 0.875301, 4.5)
+script = ExtResource("5_lh76c")
+
+[node name="ground-StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="ground" type="CSGMesh3D" parent="ground-StaticBody3D"]
+mesh = SubResource("PlaneMesh_hv1ov")
+material = SubResource("StandardMaterial3D_cs14d")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ground-StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+shape = SubResource("BoxShape3D_28a24")
+
+[node name="log-StaticBody3D" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 10.1001, -0.299412, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="log-StaticBody3D"]
+shape = SubResource("CylinderShape3D_4wfsi")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="log-StaticBody3D/CollisionShape3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.19864e-09, 0)
+mesh = SubResource("CylinderMesh_6jbxc")
+
+[node name="log2-StaticBody3D" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 11.8775, -0.299412, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="log2-StaticBody3D"]
+shape = SubResource("CylinderShape3D_4wfsi")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="log2-StaticBody3D/CollisionShape3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.19864e-09, 0)
+mesh = SubResource("CylinderMesh_6jbxc")
+
+[node name="log3-StaticBody3D" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 13.3875, -0.299412, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="log3-StaticBody3D"]
+shape = SubResource("CylinderShape3D_4wfsi")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="log3-StaticBody3D/CollisionShape3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.19864e-09, 0)
+mesh = SubResource("CylinderMesh_6jbxc")
+
+[node name="log4-StaticBody3D" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 15.2902, -0.299412, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="log4-StaticBody3D"]
+shape = SubResource("CylinderShape3D_4wfsi")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="log4-StaticBody3D/CollisionShape3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.19864e-09, 0)
+mesh = SubResource("CylinderMesh_6jbxc")
+
+[node name="log-extra-StaticBody3D" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, -8.06465, -0.236393, 4.57978)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="log-extra-StaticBody3D"]
+shape = SubResource("CylinderShape3D_4wfsi")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="log-extra-StaticBody3D/CollisionShape3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.19864e-09, 0)
+mesh = SubResource("CylinderMesh_6jbxc")
+
+[node name="jump-StaticBody3D" type="StaticBody3D" parent="."]
+transform = Transform3D(0.861255, -0.282384, 0.422492, 0.311556, 0.950228, 0, -0.401463, 0.13163, 0.906367, 8.83298, 0.436804, -4.04237)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="jump-StaticBody3D"]
+transform = Transform3D(1, -1.86265e-08, -2.98023e-08, -3.72529e-09, 1, -7.45058e-09, 0, 0, 1, 0, 0, 0)
+shape = SubResource("BoxShape3D_y348j")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="jump-StaticBody3D/CollisionShape3D"]
+transform = Transform3D(1, -4.09782e-08, -2.98023e-07, -7.45058e-09, 1, -1.49012e-08, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_c0kxr")
+skeleton = NodePath("../..")
+
+[node name="road_path-Path3D" type="Path3D" parent="."]
+curve = SubResource("Curve3D_pftf6")
+
+[node name="road_surface-CSGPolygon3D" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.249411)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 0, 0.2, 5, 0.2, 5, 0)
+mode = 2
+path_node = NodePath("../road_path-Path3D")
+path_interval_type = 0
+path_interval = 1.0
+path_simplify_angle = 0.0
+path_rotation = 2
+path_local = false
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
+
+[node name="road_railing1-CSGPolygon3D" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.127964)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 0, 1, 0.2, 1, 0.2, 0)
+mode = 2
+path_node = NodePath("../road_path-Path3D")
+path_interval_type = 0
+path_interval = 1.0
+path_simplify_angle = 0.0
+path_rotation = 2
+path_local = false
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
+
+[node name="road_railing2-CSGPolygon3D2" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.140102, 0, -0.267803)
+use_collision = true
+polygon = PackedVector2Array(4.8, 0.2, 4.8, 1, 5, 1, 5, 0.2)
+mode = 2
+path_node = NodePath("../road_path-Path3D")
+path_interval_type = 0
+path_interval = 1.0
+path_simplify_angle = 0.0
+path_rotation = 2
+path_local = false
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false

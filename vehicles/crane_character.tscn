@@ -1,0 +1,102 @@
+[gd_scene load_steps=10 format=3 uid="uid://dftgbrixmu1d8"]
+
+[ext_resource type="Script" path="res://vehicles/scripts/character.gd" id="1_nygo1"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4r3lj"]
+height = 0.2
+radial_segments = 12
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_j73kl"]
+height = 0.2
+
+[sub_resource type="BoxMesh" id="BoxMesh_cqfku"]
+size = Vector3(0.2, 0.2, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0rfpt"]
+size = Vector3(0.2, 0.2, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fg5i6"]
+size = Vector3(0.4, 0.4, 1.4)
+
+[sub_resource type="SphereMesh" id="SphereMesh_gww2y"]
+radius = 0.07
+height = 0.14
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_3og75"]
+radius = 0.07
+
+[sub_resource type="PrismMesh" id="PrismMesh_7qt05"]
+size = Vector3(0.1, 0.1, 0.1)
+
+[node name="Crane" type="CharacterBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.282135, 1.01873)
+motion_mode = 1
+script = ExtResource("1_nygo1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.000820355, 0, -1, 0, 1, 0, 1, 0, 0.000820355, -0.229839, 0.113136, 0.0177469)
+mesh = SubResource("CylinderMesh_4r3lj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.000820355, 0, -1, 0, 1, 0, 1, 0, 0.000820355, -0.229839, 0.113136, 0.0177469)
+shape = SubResource("CylinderShape3D_j73kl")
+
+[node name="Arm1" type="CharacterBody3D" parent="."]
+transform = Transform3D(0.000820355, -0.739361, -0.673309, 0, 0.673309, -0.739361, 1, 0.00060654, 0.000552353, -0.229839, 0.324496, 0.0177469)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arm1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.654489)
+mesh = SubResource("BoxMesh_cqfku")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arm1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.654489)
+shape = SubResource("BoxShape3D_0rfpt")
+
+[node name="Area3D" type="Area3D" parent="Arm1"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arm1/Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.00720644, -0.673958)
+shape = SubResource("BoxShape3D_fg5i6")
+
+[node name="Arm2" type="CharacterBody3D" parent="Arm1"]
+transform = Transform3D(1, 0, 0, 0, 0.566435, 0.824106, 0, -0.824106, 0.566435, 0.00812519, -1.19209e-07, -1.3623)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arm1/Arm2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.614844)
+mesh = SubResource("BoxMesh_cqfku")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arm1/Arm2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.614844)
+shape = SubResource("BoxShape3D_0rfpt")
+
+[node name="Area3D" type="Area3D" parent="Arm1/Arm2"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arm1/Arm2/Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.00720644, -0.673958)
+shape = SubResource("BoxShape3D_fg5i6")
+
+[node name="PinJoint3D" type="PinJoint3D" parent="Arm1/Arm2"]
+transform = Transform3D(1, 0, 0, 0, 0.990698, -0.136079, 0, 0.136079, 0.990698, 0, -0.467143, -1.39948)
+node_a = NodePath("../Hook")
+
+[node name="Hook" type="CharacterBody3D" parent="Arm1/Arm2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.00684011, -1.29166)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arm1/Arm2/Hook"]
+mesh = SubResource("SphereMesh_gww2y")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arm1/Arm2/Hook"]
+shape = SubResource("SphereShape3D_3og75")
+
+[node name="RayCast3D" type="RayCast3D" parent="Arm1/Arm2/Hook"]
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Arm1/Arm2/Hook"]
+transform = Transform3D(-1, 8.74206e-08, -5.82077e-11, -8.73988e-08, -1, -1.3196e-09, 0, 1.39033e-09, 1, -7.15256e-06, -0.0944619, -0.00414324)
+mesh = SubResource("PrismMesh_7qt05")
+
+[node name="CameraPosition" type="Marker3D" parent="."]
+transform = Transform3D(-0.274861, 0.240038, -0.931039, -0.0270314, 0.966023, 0.257038, 0.961104, 0.0958171, -0.259034, -1.22235, 1.596, -0.600439)
+
+[node name="CameraTarget" type="Marker3D" parent="."]
+transform = Transform3D(0.000820355, 0, -1, 0, 1, 0, 1, 0, 0.000820355, 1.29286, 0.855882, 0.0164976)

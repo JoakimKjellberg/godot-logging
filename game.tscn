@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://cqy4xidsjuxei"]
+
+[ext_resource type="Script" path="res://game.gd" id="1_g81kw"]
+
+[node name="game" type="Node3D"]
+script = ExtResource("1_g81kw")
+
+[node name="Camera" type="Camera3D" parent="."]

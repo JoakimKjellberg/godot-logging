@@ -1,0 +1,38 @@
+extends Level
+
+var vehicle_controlled = 0
+var truck_rotation_y = 0 # The rotation in the previous frame.
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	super()
+	print("This is Level 2")
+	truck_rotation_y = $"truck-VehicleBody3D".global_rotation.y
+
+# Called every frame. 'delta_s' is the elapsed time since the previous frame.
+func _process(delta_s: float) -> void:
+	super(delta_s)
+	
+	# Make the crane follow the truck.
+	$Crane.global_position = $"truck-VehicleBody3D/LoadPosition".global_position
+	# Copy only x and z rotation. y is copied below.
+	$Crane.global_rotation.x = $"truck-VehicleBody3D/LoadPosition".global_rotation.x
+	$Crane.global_rotation.z = $"truck-VehicleBody3D/LoadPosition".global_rotation.z
+
+	var diff_rad = $"truck-VehicleBody3D".global_rotation.y - truck_rotation_y
+	truck_rotation_y = $"truck-VehicleBody3D".global_rotation.y
+	if diff_rad != 0:
+		$Crane.global_rotation.y += diff_rad
+
+	# TODO: It would be nice if this was more generic across levels...
+	if Input.is_action_just_pressed("change_vehicle"):
+		if vehicle_controlled == 0:
+			$Crane.set_in_control(true)
+			$"truck-VehicleBody3D".set_in_control(false)
+			vehicle_controlled = 1
+			_vehicle = $Crane
+		else:
+			$Crane.set_in_control(false)
+			$"truck-VehicleBody3D".set_in_control(true)
+			vehicle_controlled = 0
+			_vehicle = $"truck-VehicleBody3D"
