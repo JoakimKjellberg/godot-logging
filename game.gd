@@ -1,7 +1,7 @@
 extends Node3D
 
 var level_resources_path = "res://levels/"
-var level_resources = ["level_1", "level_2", "level_3", "level_4"]
+var level_resources = ["terrain", "level_1", "level_2", "level_3", "level_4"]
 var level_index : int = -1
 var level : Level = null
 

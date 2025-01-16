@@ -1,0 +1,106 @@
+[gd_scene load_steps=18 format=3 uid="uid://d0sjod1dkaa0h"]
+
+[ext_resource type="Texture2D" uid="uid://ddprscrpsofah" path="res://demo/assets/textures/ground037_alb_ht.png" id="1_wysn2"]
+[ext_resource type="Script" path="res://levels/scripts/terrain.gd" id="1_xgmjo"]
+[ext_resource type="Texture2D" uid="uid://c1ots7w6i0i1q" path="res://demo/assets/textures/ground037_nrm_rgh.png" id="2_cwi0j"]
+[ext_resource type="Texture2D" uid="uid://br7bfxcxh60df" path="res://demo/assets/textures/rock030_alb_ht.png" id="3_bbokg"]
+[ext_resource type="Texture2D" uid="uid://cr72kjil43vgj" path="res://demo/assets/textures/rock030_nrm_rgh.png" id="4_htntn"]
+[ext_resource type="PackedScene" uid="uid://bqhj8dcb08ui2" path="res://vehicles/car.tscn" id="5_imxjt"]
+[ext_resource type="Script" path="res://vehicles/scripts/vehicle.gd" id="7_fnhwe"]
+[ext_resource type="PackedScene" uid="uid://cimymgm560e8a" path="res://levels/goal_zone_car.tscn" id="8_nkkqf"]
+
+[sub_resource type="Gradient" id="Gradient_pg1i3"]
+offsets = PackedFloat32Array(0.2, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_34yar"]
+noise_type = 2
+frequency = 0.03
+cellular_jitter = 3.0
+cellular_return_type = 0
+domain_warp_enabled = true
+domain_warp_type = 1
+domain_warp_amplitude = 50.0
+domain_warp_fractal_type = 2
+domain_warp_fractal_lacunarity = 1.5
+domain_warp_fractal_gain = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_w21nx"]
+seamless = true
+color_ramp = SubResource("Gradient_pg1i3")
+noise = SubResource("FastNoiseLite_34yar")
+
+[sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_4gww6"]
+_shader_parameters = {
+"auto_base_texture": 1,
+"auto_height_reduction": 0.1,
+"auto_overlay_texture": 0,
+"auto_slope": 1.0,
+"blend_sharpness": 0.87,
+"height_blending": true,
+"macro_variation1": Color(1, 1, 1, 1),
+"macro_variation2": Color(1, 1, 1, 1),
+"noise1_angle": 0.0,
+"noise1_offset": Vector2(0.5, 0.5),
+"noise1_scale": 0.04,
+"noise2_scale": 0.076,
+"noise3_scale": 0.225,
+"noise_texture": SubResource("NoiseTexture2D_w21nx"),
+"vertex_normals_distance": 128.0
+}
+auto_shader = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xsniu"]
+transparency = 4
+cull_mode = 2
+vertex_color_use_as_albedo = true
+backlight_enabled = true
+backlight = Color(0.5, 0.5, 0.5, 1)
+distance_fade_mode = 1
+distance_fade_min_distance = 960.0
+distance_fade_max_distance = 480.0
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_44t5l"]
+height_offset = 0.5
+density = 10.0
+material_override = SubResource("StandardMaterial3D_xsniu")
+generated_type = 1
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_2cwyd"]
+name = "Ground"
+albedo_texture = ExtResource("1_wysn2")
+normal_texture = ExtResource("2_cwi0j")
+uv_scale = 0.7
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_4r364"]
+name = "Rock"
+id = 1
+albedo_texture = ExtResource("3_bbokg")
+normal_texture = ExtResource("4_htntn")
+uv_scale = 0.318
+
+[sub_resource type="Terrain3DAssets" id="Terrain3DAssets_nl4w6"]
+mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_44t5l")])
+texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_2cwyd"), SubResource("Terrain3DTextureAsset_4r364")])
+
+[node name="Node3D" type="Node3D"]
+script = ExtResource("1_xgmjo")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.175367, -0.739622, 0.649774, 0, 0.660002, 0.751264, -0.984503, 0.131747, -0.115742, 0, 0, 0)
+light_energy = 0.5
+shadow_enabled = true
+
+[node name="Terrain3D" type="Terrain3D" parent="."]
+data_directory = "res://terrain_data"
+material = SubResource("Terrain3DMaterial_4gww6")
+assets = SubResource("Terrain3DAssets_nl4w6")
+top_level = true
+metadata/_edit_lock_ = true
+
+[node name="car-VehicleBody3D" parent="." instance=ExtResource("5_imxjt")]
+transform = Transform3D(-0.88257, 0, -0.47018, 0, 1, 0, 0.47018, 0, -0.88257, 124.643, 5.55918, 146.895)
+script = ExtResource("7_fnhwe")
+
+[node name="GoalZoneCar" parent="." instance=ExtResource("8_nkkqf")]
+transform = Transform3D(0.735648, 0, -0.677364, 0, 1, 0, 0.677364, 0, 0.735648, 93.529, 0.0269626, 93.293)
