@@ -2,5 +2,8 @@
 .godot/
 /android/
 
+# Terrain3D
+demo/
+
 # Project specific (Joakim)
 export_web/
