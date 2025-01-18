@@ -5,8 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://c1ots7w6i0i1q" path="res://demo/assets/textures/ground037_nrm_rgh.png" id="2_cwi0j"]
 [ext_resource type="Texture2D" uid="uid://br7bfxcxh60df" path="res://demo/assets/textures/rock030_alb_ht.png" id="3_bbokg"]
 [ext_resource type="Texture2D" uid="uid://cr72kjil43vgj" path="res://demo/assets/textures/rock030_nrm_rgh.png" id="4_htntn"]
-[ext_resource type="PackedScene" uid="uid://bqhj8dcb08ui2" path="res://vehicles/car.tscn" id="5_imxjt"]
 [ext_resource type="Script" path="res://vehicles/scripts/vehicle.gd" id="7_fnhwe"]
+[ext_resource type="PackedScene" uid="uid://din4pekbeynmg" path="res://vehicles/car_pickup.tscn" id="7_x6mkr"]
 [ext_resource type="PackedScene" uid="uid://cimymgm560e8a" path="res://levels/goal_zone_car.tscn" id="8_nkkqf"]
 
 [sub_resource type="Gradient" id="Gradient_pg1i3"]
@@ -98,9 +98,11 @@ assets = SubResource("Terrain3DAssets_nl4w6")
 top_level = true
 metadata/_edit_lock_ = true
 
-[node name="car-VehicleBody3D" parent="." instance=ExtResource("5_imxjt")]
-transform = Transform3D(-0.88257, 0, -0.47018, 0, 1, 0, 0.47018, 0, -0.88257, 124.643, 5.55918, 146.895)
-script = ExtResource("7_fnhwe")
-
 [node name="GoalZoneCar" parent="." instance=ExtResource("8_nkkqf")]
 transform = Transform3D(0.735648, 0, -0.677364, 0, 1, 0, 0.677364, 0, 0.735648, 93.529, 0.0269626, 93.293)
+
+[node name="pickup_car_1" parent="." instance=ExtResource("7_x6mkr")]
+transform = Transform3D(-0.781988, 0, -0.623293, 0, 1, 0, 0.623293, 0, -0.781988, 126.443, 5.14038, 146.608)
+script = ExtResource("7_fnhwe")
+engine_force_max_N = 3000.0
+brake_force_max_X = 60.0

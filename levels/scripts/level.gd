@@ -13,7 +13,9 @@ var _vehicle : Node3D # The drivable vehicle on this level.
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	# Find the vehicle in this level.
+	print(get_children())
 	for child in get_children():
+		print(child)
 		if child is Vehicle:
 			_vehicle = child
 			break
