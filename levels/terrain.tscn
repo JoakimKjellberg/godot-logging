@@ -102,7 +102,7 @@ metadata/_edit_lock_ = true
 transform = Transform3D(0.735648, 0, -0.677364, 0, 1, 0, 0.677364, 0, 0.735648, 93.529, 0.0269626, 93.293)
 
 [node name="pickup_car_1" parent="." instance=ExtResource("7_x6mkr")]
-transform = Transform3D(-0.781988, 0, -0.623293, 0, 1, 0, 0.623293, 0, -0.781988, 126.443, 5.14038, 146.608)
+transform = Transform3D(-0.781988, 0, -0.623293, 0, 1, 0, 0.623293, 0, -0.781988, 126.6, 5.14038, 147.522)
 script = ExtResource("7_fnhwe")
 engine_force_max_N = 3000.0
 brake_force_max_X = 60.0
@@ -115,5 +115,5 @@ A - Turn left
 D - Turn right
 Space - Brake (service brake)
 "
-font_size = 77
+font_size = 85
 horizontal_alignment = 0
