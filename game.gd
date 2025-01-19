@@ -2,8 +2,10 @@ extends Node3D
 
 var level_resources_path = "res://levels/"
 var level_resources = ["terrain", "level_1", "level_2", "level_3", "level_4"]
-var level_index : int = -1
-var level : Level = null
+var level_index: int = -1
+var level: Level = null
+
+@onready var hud = $HUD
 
 const ZOOM_STEP_m = 1.0
 
@@ -21,7 +23,7 @@ func _process(delta_s: float) -> void:
 	
 	# Make the camera follow the vehicle.
 	if level.get_vehicle():
-		var camera_goal : Node3D = level.get_vehicle().get_node("CameraPosition")
+		var camera_goal: Node3D = level.get_vehicle().get_node("CameraPosition")
 		$Camera.position = $Camera.position.lerp(camera_goal.global_transform.origin, 3 * delta_s)
 		if level.get_vehicle().has_node("CameraTarget"):
 			$Camera.look_at(level.get_vehicle().get_node("CameraTarget").global_position, Vector3(0, 1, 0))
@@ -30,6 +32,9 @@ func _process(delta_s: float) -> void:
 	
 		var zoom_factor = int(Input.is_action_just_pressed("camera_zoom_in")) - int(Input.is_action_just_pressed("camera_zoom_out"))
 		camera_goal.transform.origin += zoom_factor * Vector3(0, -ZOOM_STEP_m * 0.3, ZOOM_STEP_m)
+		
+		if level.get_vehicle() is Vehicle:
+			hud.setSpeed((level.get_vehicle() as Vehicle).linear_velocity.length())
 
 func _on_level_finished():
 	print("Level finished!")
@@ -41,6 +46,7 @@ func _on_level_finished():
 func load_next_level() -> void:
 	# Choose next.
 	level_index = wrapi(level_index + 1, 0, len(level_resources))
+	hud.setLevelNumber(level_index + 1)
 	
 	# Make mouse pointer visible, since some levels/vehicles may hide it.
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
@@ -61,7 +67,7 @@ func load_next_level() -> void:
 	
 	# Move the camera follow the vehicle.
 	if level.get_vehicle():
-		var cameraPos : Node3D = level.get_vehicle().get_node("CameraPosition")
+		var cameraPos: Node3D = level.get_vehicle().get_node("CameraPosition")
 		$Camera.transform = cameraPos.global_transform
 	else:
 		print("No vehicle found! Cannot move camera.")

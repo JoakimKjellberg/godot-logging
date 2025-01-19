@@ -1,8 +1,44 @@
-[gd_scene load_steps=2 format=3 uid="uid://cqy4xidsjuxei"]
+[gd_scene load_steps=3 format=3 uid="uid://cqy4xidsjuxei"]
 
 [ext_resource type="Script" path="res://game.gd" id="1_g81kw"]
+[ext_resource type="Script" path="res://ui/scripts/hud.gd" id="2_hokqe"]
 
 [node name="game" type="Node3D"]
 script = ExtResource("1_g81kw")
 
 [node name="Camera" type="Camera3D" parent="."]
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("2_hokqe")
+
+[node name="ColorRect1" type="ColorRect" parent="HUD"]
+offset_right = 82.0
+offset_bottom = 26.0
+color = Color(0, 0, 0, 0.32549)
+
+[node name="ColorRect2" type="ColorRect" parent="HUD"]
+offset_left = 1064.0
+offset_top = 624.0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0, 0, 0, 0.32549)
+
+[node name="MarginContainer1" type="MarginContainer" parent="HUD"]
+offset_left = 8.0
+offset_right = 157.0
+offset_bottom = 26.0
+
+[node name="Level" type="Label" parent="HUD/MarginContainer1"]
+layout_mode = 2
+text = "Level X"
+
+[node name="MarginContainer2" type="MarginContainer" parent="HUD"]
+offset_left = 1000.0
+offset_top = 624.0
+offset_right = 1144.0
+offset_bottom = 648.0
+
+[node name="Speed" type="Label" parent="HUD/MarginContainer2"]
+layout_mode = 2
+text = "000 km/h"
+horizontal_alignment = 2
