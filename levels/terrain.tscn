@@ -106,3 +106,14 @@ transform = Transform3D(-0.781988, 0, -0.623293, 0, 1, 0, 0.623293, 0, -0.781988
 script = ExtResource("7_fnhwe")
 engine_force_max_N = 3000.0
 brake_force_max_X = 60.0
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(0.460928, 0, 0.887438, 0, 1, 0, -0.887438, 0, 0.460928, 116.552, 7.4313, 146.873)
+text = "W - Accelerate
+S - Reverse / Brake (engine)
+A - Turn left
+D - Turn right
+Space - Brake (service brake)
+"
+font_size = 77
+horizontal_alignment = 0
