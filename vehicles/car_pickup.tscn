@@ -32,7 +32,7 @@ wheel_radius = 0.45
 wheel_friction_slip = 5.0
 suspension_travel = 0.3
 suspension_stiffness = 50.0
-suspension_max_force = 10000.0
+suspension_max_force = 15000.0
 damping_compression = 3.0
 damping_relaxation = 3.0
 
@@ -42,7 +42,7 @@ wheel_radius = 0.45
 wheel_friction_slip = 5.0
 suspension_travel = 0.3
 suspension_stiffness = 50.0
-suspension_max_force = 10000.0
+suspension_max_force = 15000.0
 damping_compression = 3.0
 damping_relaxation = 3.0
 
@@ -52,7 +52,7 @@ wheel_radius = 0.45
 wheel_friction_slip = 5.0
 suspension_travel = 0.3
 suspension_stiffness = 50.0
-suspension_max_force = 10000.0
+suspension_max_force = 15000.0
 damping_compression = 3.0
 damping_relaxation = 3.0
 
@@ -62,7 +62,7 @@ wheel_radius = 0.45
 wheel_friction_slip = 5.0
 suspension_travel = 0.3
 suspension_stiffness = 50.0
-suspension_max_force = 10000.0
+suspension_max_force = 15000.0
 damping_compression = 3.0
 damping_relaxation = 3.0
 
