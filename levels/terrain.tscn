@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://d0sjod1dkaa0h"]
+[gd_scene load_steps=19 format=3 uid="uid://d0sjod1dkaa0h"]
 
 [ext_resource type="Texture2D" uid="uid://ddprscrpsofah" path="res://demo/assets/textures/ground037_alb_ht.png" id="1_wysn2"]
 [ext_resource type="Script" path="res://levels/scripts/terrain.gd" id="1_xgmjo"]
@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://vehicles/scripts/vehicle.gd" id="7_fnhwe"]
 [ext_resource type="PackedScene" uid="uid://din4pekbeynmg" path="res://vehicles/car_pickup.tscn" id="7_x6mkr"]
 [ext_resource type="PackedScene" uid="uid://cimymgm560e8a" path="res://levels/goal_zone_car.tscn" id="8_nkkqf"]
+[ext_resource type="PackedScene" uid="uid://bexa7ampy4gn1" path="res://objects/container1.tscn" id="9_62qbh"]
 
 [sub_resource type="Gradient" id="Gradient_pg1i3"]
 offsets = PackedFloat32Array(0.2, 1)
@@ -117,3 +118,6 @@ Space - Brake (service brake)
 "
 font_size = 85
 horizontal_alignment = 0
+
+[node name="Container1" parent="." instance=ExtResource("9_62qbh")]
+transform = Transform3D(0.749661, 0, -0.661822, 0, 1, 0, 0.661822, 0, 0.749661, 88.1749, 2.16035, 92.5299)
