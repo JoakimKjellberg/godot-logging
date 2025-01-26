@@ -6,10 +6,8 @@
 size = Vector3(4.74689, 4.56995, 12.621)
 
 [node name="Container1" instance=ExtResource("1_bclmg")]
-
-[node name="RigidBody3D" type="RigidBody3D" parent="." index="1"]
 mass = 12000.0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0134583, 0.098011, -4.24847)
 shape = SubResource("BoxShape3D_t533c")

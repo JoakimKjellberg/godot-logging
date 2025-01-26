@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/ContainerFinal.blend-a6e3e3ab41a2f1037c6365d1
 
 [params]
 
-nodes/root_type=""
+nodes/root_type="RigidBody3D"
 nodes/root_name=""
 nodes/apply_root_scale=true
 nodes/root_scale=1.0
