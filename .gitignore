@@ -3,7 +3,7 @@
 /android/
 
 # Terrain3D
-demo/
+#demo/ # Contains textures which are currently being used in the game
 
 # Project specific (Joakim)
 export_web/
