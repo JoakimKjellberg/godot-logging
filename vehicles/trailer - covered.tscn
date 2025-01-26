@@ -37,6 +37,7 @@ angular_limit_z/enabled = false
 
 [node name="Coupling" type="Area3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.67282e-08, -0.149, 7.28411)
+collision_mask = 2
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Coupling"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0407833, 0)

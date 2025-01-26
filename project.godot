@@ -77,6 +77,10 @@ camera_zoom_in={
 ]
 }
 
+[layer_names]
+
+3d_physics/layer_2="Trailer couplings"
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"

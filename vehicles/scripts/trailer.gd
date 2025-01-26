@@ -2,6 +2,10 @@
 Assign this script to a connectable trailer in your level.
 
 Needs to have a "HingeJoint3D" named "HingeJoint3D".
+
+Also needs an "Area3D" named "Coupling". In order to only connect to vehicles'
+couplings, make sure this coupling only scans the collision layer which those
+couplings are in.
 """
 extends VehicleBody3D
 
@@ -19,6 +23,8 @@ func _ready() -> void:
 		decouple()
 		print("Trailer NOT connected")
 	
+	# Will detect collision with any Area3D, which is why it is important that
+	# trailer couplings are in a separate layer.
 	$Coupling.connect("area_entered", on_trailer_coupling_detected)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -43,9 +49,9 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 		# why we only set a boolean here.
 		do_couple = true
 
-# Call this when the trailer coupling is close to a vehicle coupling.
+# Call this when the trailer's coupling is close to a vehicle's coupling.
 func on_trailer_coupling_detected(area: Area3D):
-	print("trailer detected!")
+	print("trailer detected! ", area)
 	hinge_connection = area.get_parent().get_path()
 	do_connect = true
 

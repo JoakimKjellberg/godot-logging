@@ -108,6 +108,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.70644e-08, 0.398096, -1.305
 
 [node name="TrailerCoupling" type="Area3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.83439e-08, 0.34179, -2.02107)
+collision_layer = 2
+collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TrailerCoupling"]
 shape = SubResource("BoxShape3D_lqaed")

@@ -99,6 +99,7 @@ angular_limit_z/enabled = false
 
 [node name="Coupling" type="Area3D" parent="." index="10"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.06009e-07, -0.075449, 3.12815)
+collision_mask = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Coupling" index="0"]
 shape = SubResource("BoxShape3D_tii08")

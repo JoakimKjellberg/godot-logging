@@ -89,6 +89,8 @@ mesh = SubResource("CylinderMesh_4vnub")
 
 [node name="TrailerCoupling" type="Area3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.09397e-07, 0, -2.5027)
+collision_layer = 2
+collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TrailerCoupling"]
 shape = SubResource("BoxShape3D_tafjf")
