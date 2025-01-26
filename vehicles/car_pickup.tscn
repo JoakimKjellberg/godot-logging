@@ -67,7 +67,7 @@ damping_compression = 3.0
 damping_relaxation = 3.0
 
 [node name="TrailerCoupling" type="Area3D" parent="." index="8"]
-transform = Transform3D(-1, 0, 1.50996e-07, 0, 1, 0, -1.50996e-07, 0, -1, -8.7258e-08, 0.22031, 0.805689)
+transform = Transform3D(-1, 0, 1.50996e-07, 0, 1, 0, -1.50996e-07, 0, -1, -8.7258e-08, 0.188345, -2.54572)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TrailerCoupling" index="0"]
 shape = SubResource("BoxShape3D_f4wla")
