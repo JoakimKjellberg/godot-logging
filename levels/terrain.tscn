@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://d0sjod1dkaa0h"]
+[gd_scene load_steps=25 format=3 uid="uid://d0sjod1dkaa0h"]
 
 [ext_resource type="Texture2D" uid="uid://ddprscrpsofah" path="res://demo/assets/textures/ground037_alb_ht.png" id="1_wysn2"]
 [ext_resource type="Script" path="res://levels/scripts/terrain.gd" id="1_xgmjo"]
@@ -9,6 +9,9 @@
 [ext_resource type="PackedScene" uid="uid://din4pekbeynmg" path="res://vehicles/car_pickup.tscn" id="7_x6mkr"]
 [ext_resource type="PackedScene" uid="uid://cimymgm560e8a" path="res://levels/goal_zone_car.tscn" id="8_nkkqf"]
 [ext_resource type="PackedScene" uid="uid://bexa7ampy4gn1" path="res://objects/container1.tscn" id="9_62qbh"]
+[ext_resource type="PackedScene" uid="uid://cpw2yn34l7ca7" path="res://objects/car_trailer.tscn" id="10_a3y1e"]
+[ext_resource type="Script" path="res://vehicles/scripts/trailer.gd" id="11_5osjh"]
+[ext_resource type="PackedScene" uid="uid://b2tlnlbkje5bg" path="res://objects/car_trailer_larger.tscn" id="12_dncbd"]
 
 [sub_resource type="Gradient" id="Gradient_pg1i3"]
 offsets = PackedFloat32Array(0.2, 1)
@@ -84,6 +87,19 @@ uv_scale = 0.318
 mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_44t5l")])
 texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_2cwyd"), SubResource("Terrain3DTextureAsset_4r364")])
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6xek1"]
+albedo_texture = ExtResource("3_bbokg")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_kmdyy"]
+material = SubResource("StandardMaterial3D_6xek1")
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.4
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_s11up"]
+height = 0.4
+radius = 0.1
+
 [node name="Node3D" type="Node3D"]
 script = ExtResource("1_xgmjo")
 
@@ -103,10 +119,18 @@ metadata/_edit_lock_ = true
 transform = Transform3D(0.735648, 0, -0.677364, 0, 1, 0, 0.677364, 0, 0.735648, 93.529, 0.0269626, 93.293)
 
 [node name="pickup_car_1" parent="." instance=ExtResource("7_x6mkr")]
-transform = Transform3D(-0.781988, 0, -0.623293, 0, 1, 0, 0.623293, 0, -0.781988, 126.6, 5.14038, 147.522)
+transform = Transform3D(-0.879731, 0, -0.475471, 0, 1, 0, 0.475471, 0, -0.879731, 126.57, 5.10571, 147.646)
 script = ExtResource("7_fnhwe")
 engine_force_max_N = 3000.0
 brake_force_max_X = 60.0
+
+[node name="CarTrailer" parent="." instance=ExtResource("12_dncbd")]
+transform = Transform3D(-0.777267, 0, -0.629171, 0, 1, 0, 0.629171, 0, -0.777267, 124.712, 0.666947, 126.011)
+script = ExtResource("11_5osjh")
+
+[node name="CarTrailer2" parent="." instance=ExtResource("10_a3y1e")]
+transform = Transform3D(-0.996981, 0, -0.0776414, 0, 1, 0, 0.0776414, 0, -0.996981, 120.748, 0.609298, 126.33)
+script = ExtResource("11_5osjh")
 
 [node name="Label3D" type="Label3D" parent="."]
 transform = Transform3D(0.460928, 0, 0.887438, 0, 1, 0, -0.887438, 0, 0.460928, 116.552, 7.4313, 146.873)
@@ -121,3 +145,23 @@ horizontal_alignment = 0
 
 [node name="Container1" parent="." instance=ExtResource("9_62qbh")]
 transform = Transform3D(0.749661, 0, -0.661822, 0, 1, 0, 0.661822, 0, 0.749661, 88.1749, 2.16035, 92.5299)
+
+[node name="Cylinder1" type="RigidBody3D" parent="."]
+transform = Transform3D(0.937962, 0, -0.346739, 0, 1, 0, 0.346739, 0, 0.937962, 123.211, 0.20891, 124.135)
+mass = 5.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cylinder1"]
+mesh = SubResource("CylinderMesh_kmdyy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cylinder1"]
+shape = SubResource("CylinderShape3D_s11up")
+
+[node name="Cylinder2" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120.684, 0.20891, 125.593)
+mass = 5.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cylinder2"]
+mesh = SubResource("CylinderMesh_kmdyy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cylinder2"]
+shape = SubResource("CylinderShape3D_s11up")
