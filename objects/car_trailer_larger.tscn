@@ -1,0 +1,104 @@
+[gd_scene load_steps=7 format=3 uid="uid://b2tlnlbkje5bg"]
+
+[ext_resource type="PackedScene" uid="uid://by1c65krsaegw" path="res://models/car_trailer/trailer_modified_larger.blend" id="1_l1lir"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uqmli"]
+size = Vector3(2.5381, 0.560852, 1.72559)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bt7e3"]
+size = Vector3(0.07, 0.07, 1.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ena2a"]
+size = Vector3(0.07, 0.07, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u7v34"]
+size = Vector3(0.27, 0.44, 0.82)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tii08"]
+size = Vector3(0.2, 0.2, 0.2)
+
+[node name="CarTrailer" instance=ExtResource("1_l1lir")]
+mass = 310.0
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, 0, 0.5)
+
+[node name="MainBody" type="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0.220734, 0.276531)
+shape = SubResource("BoxShape3D_uqmli")
+
+[node name="BoomLeft" type="CollisionShape3D" parent="." index="1"]
+transform = Transform3D(0.86162, 0, -0.507553, 0, 1, 0, 0.507553, 0, 0.86162, 0.287232, -0.0803912, 1.99525)
+shape = SubResource("BoxShape3D_bt7e3")
+
+[node name="BoomRight" type="CollisionShape3D" parent="." index="2"]
+transform = Transform3D(0.861399, 0, 0.507929, 0, 1, 0, -0.507929, 0, 0.861399, -0.276097, -0.0803912, 1.99525)
+shape = SubResource("BoxShape3D_bt7e3")
+
+[node name="BoomCenter" type="CollisionShape3D" parent="." index="3"]
+transform = Transform3D(0.999958, 0, 0.00918037, 0, 1, 0, -0.00918037, 0, 0.999958, -0.0107055, -0.0803912, 2.6424)
+shape = SubResource("BoxShape3D_ena2a")
+
+[node name="CoverLeft" type="CollisionShape3D" parent="." index="4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.97995, 0.00508057, 0.335104)
+shape = SubResource("BoxShape3D_u7v34")
+
+[node name="CoverRight" type="CollisionShape3D" parent="." index="5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.98, 0.005, 0.335)
+shape = SubResource("BoxShape3D_u7v34")
+
+[node name="Sketchfab_model" parent="." index="6"]
+transform = Transform3D(-4.37114e-08, -1, -3.57628e-07, 0, -3.57628e-07, 1, -1, 4.37114e-08, 1.56324e-14, 0, 0, -0.9324)
+
+[node name="defaultMaterial_046-left" parent="." index="7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.07747, -0.205827, 0.331108)
+wheel_radius = 0.38
+wheel_rest_length = 0.12
+wheel_friction_slip = 5.0
+suspension_travel = 0.25
+suspension_stiffness = 50.0
+suspension_max_force = 8000.0
+damping_compression = 3.0
+damping_relaxation = 3.0
+
+[node name="defaultMaterial_008" parent="defaultMaterial_046-left" index="0"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 7.22408e-05, -0.000113726, -0.00019002)
+
+[node name="defaultMaterial_056" parent="defaultMaterial_046-left" index="1"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 7.22408e-05, -0.000113726, -0.00019002)
+
+[node name="defaultMaterial_046-left" parent="defaultMaterial_046-left" index="2"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, -0.000107646, -0.000131965, 0)
+
+[node name="defaultMaterial_057-right" parent="." index="8"]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -1.077, -0.206, 0.332)
+wheel_radius = 0.38
+wheel_rest_length = 0.12
+wheel_friction_slip = 5.0
+suspension_travel = 0.25
+suspension_stiffness = 50.0
+suspension_max_force = 8000.0
+damping_compression = 3.0
+damping_relaxation = 3.0
+
+[node name="defaultMaterial_046" parent="defaultMaterial_057-right" index="0"]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, -0.000275373, 0.000254154, -0.000353366)
+
+[node name="defaultMaterial_057" parent="defaultMaterial_057-right" index="1"]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, -0.000275373, 0.000254154, -0.000353366)
+
+[node name="defaultMaterial_057-right" parent="defaultMaterial_057-right" index="2"]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, -0.000415087, -0.000228882, 0)
+
+[node name="HingeJoint3D" type="Generic6DOFJoint3D" parent="." index="9"]
+transform = Transform3D(-1.07284e-07, -4.37114e-08, -1, -4.37114e-08, 1, -4.37114e-08, 1, 4.37114e-08, -1.07284e-07, 0, -0.079878, 3.12968)
+node_a = NodePath("..")
+exclude_nodes_from_collision = false
+angular_limit_x/enabled = false
+angular_limit_y/enabled = false
+angular_limit_z/enabled = false
+
+[node name="Coupling" type="Area3D" parent="." index="10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.06009e-07, -0.075449, 3.12815)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Coupling" index="0"]
+shape = SubResource("BoxShape3D_tii08")

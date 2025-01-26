@@ -1,0 +1,262 @@
+[gd_scene load_steps=7 format=3 uid="uid://cpw2yn34l7ca7"]
+
+[ext_resource type="PackedScene" uid="uid://cy316sliyy6fh" path="res://models/car_trailer/trailer_modified.blend" id="1_0tmgf"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tyovi"]
+size = Vector3(1.93398, 0.477832, 1.29879)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bfpho"]
+size = Vector3(0.06, 0.06, 0.795)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5pm6s"]
+size = Vector3(0.06, 0.06, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8wjps"]
+size = Vector3(0.2, 0.31, 0.62)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5ip7a"]
+size = Vector3(0.2, 0.2, 0.2)
+
+[node name="CarTrailer" instance=ExtResource("1_0tmgf")]
+mass = 280.0
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, 0, -0.3)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0.133587, -0.882023)
+shape = SubResource("BoxShape3D_tyovi")
+
+[node name="BoomLeft" type="CollisionShape3D" parent="." index="1"]
+transform = Transform3D(0.86162, 0, -0.507553, 0, 1, 0, 0.507553, 0, 0.86162, 0.199293, -0.0625484, 0.410235)
+shape = SubResource("BoxShape3D_bfpho")
+
+[node name="BoomRight" type="CollisionShape3D" parent="." index="2"]
+transform = Transform3D(0.861399, 0, 0.507929, 0, 1, 0, -0.507929, 0, 0.861399, -0.198529, -0.0625484, 0.413119)
+shape = SubResource("BoxShape3D_bfpho")
+
+[node name="BoomCenter" type="CollisionShape3D" parent="." index="3"]
+transform = Transform3D(0.999958, 0, 0.00918037, 0, 1, 0, -0.00918037, 0, 0.999958, -0.0107055, -0.0625484, 0.87655)
+shape = SubResource("BoxShape3D_5pm6s")
+
+[node name="CoverLeft" type="CollisionShape3D" parent="." index="4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.738293, 0.00935423, -0.854433)
+shape = SubResource("BoxShape3D_8wjps")
+
+[node name="CoverRight" type="CollisionShape3D" parent="." index="5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.738, 0.005, -0.876)
+shape = SubResource("BoxShape3D_8wjps")
+
+[node name="Sketchfab_model" parent="." index="6"]
+transform = Transform3D(-4.37114e-08, -1, -4.37114e-08, 0, -4.37114e-08, 1, -1, 4.37114e-08, 1.91069e-15, 0, 0, -0.826687)
+
+[node name="defaultMaterial_007" parent="Sketchfab_model/Collada visual scene group/Bolt_001_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_009" parent="Sketchfab_model/Collada visual scene group/Bolt_002_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_005" parent="Sketchfab_model/Collada visual scene group/Bolt_002_L_001" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_001" parent="Sketchfab_model/Collada visual scene group/Bolt_002_L_002" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial" parent="Sketchfab_model/Collada visual scene group/Bolt_002_L_003" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_006" parent="Sketchfab_model/Collada visual scene group/Bolt_010_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_010" parent="Sketchfab_model/Collada visual scene group/Bolt_011_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_012" parent="Sketchfab_model/Collada visual scene group/Bolt_013_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_013" parent="Sketchfab_model/Collada visual scene group/Bolt_014_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_016" parent="Sketchfab_model/Collada visual scene group/Bolt_015_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_015" parent="Sketchfab_model/Collada visual scene group/Bolt_016_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_014" parent="Sketchfab_model/Collada visual scene group/Bolt_017_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_011" parent="Sketchfab_model/Collada visual scene group/Bolt_021_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_041" parent="Sketchfab_model/Collada visual scene group/Bracket_001_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_042" parent="Sketchfab_model/Collada visual scene group/Bracket_002_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_004" parent="Sketchfab_model/Collada visual scene group/Cylinder" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_003" parent="Sketchfab_model/Collada visual scene group/Cylinder_001" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_002" parent="Sketchfab_model/Collada visual scene group/Cylinder_002" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_027" parent="Sketchfab_model/Collada visual scene group/Fastening_003_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_026" parent="Sketchfab_model/Collada visual scene group/Fastening_004_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_025" parent="Sketchfab_model/Collada visual scene group/Fastening_005_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_023" parent="Sketchfab_model/Collada visual scene group/Fastening_006_L_001" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_022" parent="Sketchfab_model/Collada visual scene group/Fastening_007_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_020" parent="Sketchfab_model/Collada visual scene group/Fastening_008_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_021" parent="Sketchfab_model/Collada visual scene group/Fastening_009_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_024" parent="Sketchfab_model/Collada visual scene group/Fastening_010_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_034" parent="Sketchfab_model/Collada visual scene group/Fender_001_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_033" parent="Sketchfab_model/Collada visual scene group/Fender_002_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_032" parent="Sketchfab_model/Collada visual scene group/Fender_003_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_036" parent="Sketchfab_model/Collada visual scene group/Hinge_001_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_035" parent="Sketchfab_model/Collada visual scene group/Hinge_002_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_054" parent="Sketchfab_model/Collada visual scene group/rama_001_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_053" parent="Sketchfab_model/Collada visual scene group/rama_002_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_052" parent="Sketchfab_model/Collada visual scene group/rama_003_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_051" parent="Sketchfab_model/Collada visual scene group/rama_004_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_049" parent="Sketchfab_model/Collada visual scene group/rama_005_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_048" parent="Sketchfab_model/Collada visual scene group/rama_006_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_047" parent="Sketchfab_model/Collada visual scene group/rama_007_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_045" parent="Sketchfab_model/Collada visual scene group/rama_009_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_044" parent="Sketchfab_model/Collada visual scene group/rama_010_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_043" parent="Sketchfab_model/Collada visual scene group/rama_011_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_050" parent="Sketchfab_model/Collada visual scene group/rama_012_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_019" parent="Sketchfab_model/Collada visual scene group/Reflector_001_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_018" parent="Sketchfab_model/Collada visual scene group/Reflector_004" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_017" parent="Sketchfab_model/Collada visual scene group/Reflector_006" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_040" parent="Sketchfab_model/Collada visual scene group/Sheet_001_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_039" parent="Sketchfab_model/Collada visual scene group/Sheet_002_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_038" parent="Sketchfab_model/Collada visual scene group/Sheet_003_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_037" parent="Sketchfab_model/Collada visual scene group/Sheet_004_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_031" parent="Sketchfab_model/Collada visual scene group/Suspension_001_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_029" parent="Sketchfab_model/Collada visual scene group/Suspension_006_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_028" parent="Sketchfab_model/Collada visual scene group/Suspension_007_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_030" parent="Sketchfab_model/Collada visual scene group/Suspension_011_L" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.978554, 0, 0)
+
+[node name="defaultMaterial_046-left" parent="." index="7"]
+transform = Transform3D(1, 4.37114e-08, 1.19209e-07, -4.37114e-08, 1, 1.31134e-07, -1.19209e-07, -1.31134e-07, 1, 0.81, -0.218, -0.85)
+wheel_radius = 0.32
+wheel_rest_length = 0.1
+wheel_friction_slip = 5.0
+suspension_stiffness = 50.0
+suspension_max_force = 7000.0
+damping_compression = 3.0
+damping_relaxation = 3.0
+
+[node name="defaultMaterial_008" parent="defaultMaterial_046-left" index="0"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 3.61204e-05, -5.68628e-05, -9.50098e-05)
+
+[node name="defaultMaterial_056" parent="defaultMaterial_046-left" index="1"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 3.61204e-05, -5.68628e-05, -9.50098e-05)
+
+[node name="defaultMaterial_046-left" parent="defaultMaterial_046-left" index="2"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, -5.3823e-05, -6.59823e-05, 0)
+
+[node name="defaultMaterial_057-right" parent="." index="8"]
+transform = Transform3D(1, -4.37114e-08, 0, 4.37114e-08, 1, -4.37114e-08, 3.55271e-15, 4.37114e-08, 1, -0.81, -0.218, -0.85)
+wheel_radius = 0.32
+wheel_rest_length = 0.1
+wheel_friction_slip = 5.0
+suspension_stiffness = 50.0
+suspension_max_force = 7000.0
+damping_compression = 3.0
+damping_relaxation = 3.0
+
+[node name="defaultMaterial_046" parent="defaultMaterial_057-right" index="0"]
+transform = Transform3D(-7.54979e-08, -1, -1.50996e-07, -1, 7.54979e-08, -8.74228e-08, 8.74228e-08, 1.50996e-07, -1, -0.000184298, 0.000127077, -5.88894e-05)
+
+[node name="defaultMaterial_057" parent="defaultMaterial_057-right" index="1"]
+transform = Transform3D(-7.54979e-08, -1, -1.50996e-07, -1, 7.54979e-08, -8.74228e-08, 8.74228e-08, 1.50996e-07, -1, -0.000184298, 0.000127077, -5.88894e-05)
+
+[node name="defaultMaterial_057-right" parent="defaultMaterial_057-right" index="2"]
+transform = Transform3D(-7.54979e-08, -1, -1.50996e-07, -1, 7.54979e-08, -8.74228e-08, 8.74228e-08, 1.50996e-07, -1, -0.000114441, -0.000114441, -0.000235558)
+
+[node name="HingeJoint3D" type="Generic6DOFJoint3D" parent="." index="9"]
+transform = Transform3D(-1.07284e-07, -4.37114e-08, -1, -4.37114e-08, 1, -4.37114e-08, 1, 4.37114e-08, -1.07284e-07, 0, -0.0556716, 1.22783)
+node_a = NodePath("..")
+exclude_nodes_from_collision = false
+angular_limit_x/enabled = false
+angular_limit_y/enabled = false
+angular_limit_z/enabled = false
+
+[node name="Coupling" type="Area3D" parent="." index="10"]
+transform = Transform3D(1, -4.37114e-08, 0, 4.37114e-08, 1, -4.37114e-08, 3.55271e-15, 4.37114e-08, 1, 0, -0.056, 1.228)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Coupling" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 2.68658e-16, 0, 2.68658e-16, 1, 0, 0, 0)
+shape = SubResource("BoxShape3D_5ip7a")
