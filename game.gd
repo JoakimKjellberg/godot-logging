@@ -54,7 +54,7 @@ func _process(delta_s: float) -> void:
 		$CameraPivot/SpringArm3D.spring_length = move_toward($CameraPivot/SpringArm3D.spring_length, camera_distance_m, ZOOM_SPEED_mps * delta_s)
 		
 		if level.get_vehicle() is Vehicle:
-			hud.setSpeed((level.get_vehicle() as Vehicle).get_velocity_mps())
+			hud.set_speed((level.get_vehicle() as Vehicle).get_velocity_mps())
 
 func _unhandled_input(event: InputEvent) -> void:
 	# Using this function for checking mouse movement allows for fetching the
@@ -78,7 +78,7 @@ func _on_level_finished():
 func load_next_level() -> void:
 	# Choose next.
 	level_index = wrapi(level_index + 1, 0, len(level_resources))
-	hud.setLevelNumber(level_index + 1)
+	hud.set_level_number(level_index + 1)
 	
 	# Make mouse pointer visible, since some levels/vehicles may hide it.
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
