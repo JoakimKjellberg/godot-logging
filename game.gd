@@ -36,16 +36,25 @@ func _process(delta_s: float) -> void:
 		#       set in "character.gd". It hides the mouse pointer.
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 		
+		# Make sure the camera pitch follows the vehicle only in the vehicle's
+		# Z direction. This will however cause the camera's horizontal rotation
+		# to be aligned with the vehicle's plane, not the world's horizontal
+		# plane.
+		var camera_pitch_factor = level.get_vehicle().transform.basis.z.dot($CameraPivot.transform.basis.z)
+		
 		$CameraPivot.global_position = level.get_vehicle().global_position
-		$CameraPivot.rotation.x = lerp_angle($CameraPivot.rotation.x, -level.get_vehicle().rotation.x + camera_angle_offset.x, 3 * delta_s)
+		$CameraPivot.rotation.x = lerp_angle($CameraPivot.rotation.x, camera_pitch_factor * level.get_vehicle().rotation.x + camera_angle_offset.x, 3 * delta_s)
 		$CameraPivot.rotation.y = lerp_angle($CameraPivot.rotation.y, level.get_vehicle().rotation.y + deg_to_rad(180) + camera_angle_offset.y, 3 * delta_s)
 		
 		# Reset the camera view after some time.
 		# TODO: Can there be a global variable for 'vehicle' of the correct type?
 		#       It can simply be null if there is no vehicle.
 		time_since_camera_adjusment_s += delta_s
-		if time_since_camera_adjusment_s >= CAMERA_RESET_TIME_s and (level.get_vehicle() as Vehicle).get_velocity_mps() > 15 / 3.6:
-			camera_angle_offset.y = 0
+		if time_since_camera_adjusment_s >= CAMERA_RESET_TIME_s and level.get_vehicle() is Vehicle:
+			if (level.get_vehicle() as Vehicle).get_velocity_mps() > 5 / 3.6:
+				camera_angle_offset.y = 0
+			elif (level.get_vehicle() as Vehicle).get_velocity_mps() < -5 / 3.6:
+				camera_angle_offset.y = deg_to_rad(180)
 		
 		# Allow for camera zoom.
 		var zoom_input = int(Input.is_action_just_pressed("camera_zoom_out")) - int(Input.is_action_just_pressed("camera_zoom_in"))
@@ -65,6 +74,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		camera_angle_offset.y -= event.relative.x * MOUSE_SENSITIVITY
 		# Prevent the camera from rotating too far up or down.
 		camera_angle_offset.x = clampf(camera_angle_offset.x, deg_to_rad(-90), deg_to_rad(90))
+		# Wrap the horizontal angle to avoid wind-up.
+		camera_angle_offset.y = wrap(camera_angle_offset.y, -PI, PI)
 		
 		time_since_camera_adjusment_s = 0
 
