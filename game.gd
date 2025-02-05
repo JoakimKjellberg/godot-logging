@@ -44,7 +44,7 @@ func _process(delta_s: float) -> void:
 		# TODO: Can there be a global variable for 'vehicle' of the correct type?
 		#       It can simply be null if there is no vehicle.
 		time_since_camera_adjusment_s += delta_s
-		if time_since_camera_adjusment_s >= CAMERA_RESET_TIME_s and (level.get_vehicle() as Vehicle).linear_velocity.length() > 15 / 3.6:
+		if time_since_camera_adjusment_s >= CAMERA_RESET_TIME_s and (level.get_vehicle() as Vehicle).get_velocity_mps() > 15 / 3.6:
 			camera_angle_offset.y = 0
 		
 		# Allow for camera zoom.
@@ -54,7 +54,7 @@ func _process(delta_s: float) -> void:
 		$CameraPivot/SpringArm3D.spring_length = move_toward($CameraPivot/SpringArm3D.spring_length, camera_distance_m, ZOOM_SPEED_mps * delta_s)
 		
 		if level.get_vehicle() is Vehicle:
-			hud.setSpeed((level.get_vehicle() as Vehicle).linear_velocity.length())
+			hud.setSpeed((level.get_vehicle() as Vehicle).get_velocity_mps())
 
 func _unhandled_input(event: InputEvent) -> void:
 	# Using this function for checking mouse movement allows for fetching the

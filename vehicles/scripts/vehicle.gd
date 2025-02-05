@@ -45,6 +45,10 @@ func _process(delta_s: float) -> void:
 """func on_trailer_coupling_detected():
 	print("trailer detected!")"""
 
+# Returns the velocity. Positive when driving forward (Z+).
+func get_velocity_mps() -> float:
+	return linear_velocity.dot(global_transform.basis.z)
+
 # If in_control is true, the player can control the crane.
 # TODO: Move this to some base class or similar... Interface??
 func set_in_control(in_control: bool):
