@@ -5,9 +5,18 @@ var level_resources = ["terrain", "level_1", "level_2", "level_3", "level_4"]
 var level_index: int = -1
 var level: Level = null
 
+var camera_angle_offset = Vector3()
+@onready var camera_distance_m = $CameraPivot/SpringArm3D.spring_length
+var time_since_camera_adjusment_s = 0.0
+
 @onready var hud = $HUD
 
 const ZOOM_STEP_m = 1.0
+const ZOOM_SPEED_mps = 5.0
+const ZOOM_MIN_m = 4.0
+const ZOOM_MAX_m = 12.0
+const CAMERA_RESET_TIME_s = 2.0
+const MOUSE_SENSITIVITY = 0.003
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -23,18 +32,41 @@ func _process(delta_s: float) -> void:
 	
 	# Make the camera follow the vehicle.
 	if level.get_vehicle():
-		var camera_goal: Node3D = level.get_vehicle().get_node("CameraPosition")
-		$Camera.position = $Camera.position.lerp(camera_goal.global_transform.origin, 3 * delta_s)
-		if level.get_vehicle().has_node("CameraTarget"):
-			$Camera.look_at(level.get_vehicle().get_node("CameraTarget").global_position, Vector3(0, 1, 0))
-		else:
-			$Camera.look_at(level.get_vehicle().position, Vector3(0, 1, 0))
-	
-		var zoom_factor = int(Input.is_action_just_pressed("camera_zoom_in")) - int(Input.is_action_just_pressed("camera_zoom_out"))
-		camera_goal.transform.origin += zoom_factor * Vector3(0, -ZOOM_STEP_m * 0.3, ZOOM_STEP_m)
+		# TODO: Decide if this should be used globally or not. Is currently also
+		#       set in "character.gd". It hides the mouse pointer.
+		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+		
+		$CameraPivot.global_position = level.get_vehicle().global_position
+		$CameraPivot.rotation.x = lerp_angle($CameraPivot.rotation.x, -level.get_vehicle().rotation.x + camera_angle_offset.x, 3 * delta_s)
+		$CameraPivot.rotation.y = lerp_angle($CameraPivot.rotation.y, level.get_vehicle().rotation.y + deg_to_rad(180) + camera_angle_offset.y, 3 * delta_s)
+		
+		# Reset the camera view after some time.
+		# TODO: Can there be a global variable for 'vehicle' of the correct type?
+		#       It can simply be null if there is no vehicle.
+		time_since_camera_adjusment_s += delta_s
+		if time_since_camera_adjusment_s >= CAMERA_RESET_TIME_s and (level.get_vehicle() as Vehicle).linear_velocity.length() > 15 / 3.6:
+			camera_angle_offset.y = 0
+		
+		# Allow for camera zoom.
+		var zoom_input = int(Input.is_action_just_pressed("camera_zoom_out")) - int(Input.is_action_just_pressed("camera_zoom_in"))
+		camera_distance_m += zoom_input * ZOOM_STEP_m
+		camera_distance_m = clamp(camera_distance_m, ZOOM_MIN_m, ZOOM_MAX_m)
+		$CameraPivot/SpringArm3D.spring_length = move_toward($CameraPivot/SpringArm3D.spring_length, camera_distance_m, ZOOM_SPEED_mps * delta_s)
 		
 		if level.get_vehicle() is Vehicle:
 			hud.setSpeed((level.get_vehicle() as Vehicle).linear_velocity.length())
+
+func _unhandled_input(event: InputEvent) -> void:
+	# Using this function for checking mouse movement allows for fetching the
+	# relative movement.
+	# TODO: Modify getting of the input to allow for remapping of keys.
+	if event is InputEventMouseMotion:
+		camera_angle_offset.x -= event.relative.y * MOUSE_SENSITIVITY
+		camera_angle_offset.y -= event.relative.x * MOUSE_SENSITIVITY
+		# Prevent the camera from rotating too far up or down.
+		camera_angle_offset.x = clampf(camera_angle_offset.x, deg_to_rad(-90), deg_to_rad(90))
+		
+		time_since_camera_adjusment_s = 0
 
 func _on_level_finished():
 	print("Level finished!")
@@ -67,7 +99,10 @@ func load_next_level() -> void:
 	
 	# Move the camera follow the vehicle.
 	if level.get_vehicle():
-		var cameraPos: Node3D = level.get_vehicle().get_node("CameraPosition")
-		$Camera.transform = cameraPos.global_transform
+		#$CameraPivot.global_position = level.get_vehicle().global_position
+		camera_angle_offset = Vector3(deg_to_rad(-25), 0, 0)
+		
+		# Make sure the camera does not get stuck underneath the vehicle.
+		$CameraPivot/SpringArm3D.add_excluded_object(level.get_vehicle())
 	else:
 		print("No vehicle found! Cannot move camera.")

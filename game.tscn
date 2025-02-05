@@ -6,7 +6,12 @@
 [node name="game" type="Node3D"]
 script = ExtResource("1_g81kw")
 
-[node name="Camera" type="Camera3D" parent="."]
+[node name="CameraPivot" type="Node3D" parent="."]
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot"]
+spring_length = 7.0
+
+[node name="Camera" type="Camera3D" parent="CameraPivot/SpringArm3D"]
 
 [node name="HUD" type="CanvasLayer" parent="."]
 script = ExtResource("2_hokqe")
