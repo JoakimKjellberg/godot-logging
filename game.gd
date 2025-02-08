@@ -115,7 +115,11 @@ func load_next_level() -> void:
 		#$CameraPivot.global_position = level.get_vehicle().global_position
 		camera_angle_offset = Vector3(deg_to_rad(-25), 0, 0)
 		
-		# Make sure the camera does not get stuck underneath the vehicle.
-		$CameraPivot/SpringArm3D.add_excluded_object(level.get_vehicle())
+		# Make sure the camera does not get stuck underneath the vehicle-related
+		# objects.
+		# First, clear the ones from the previous level.
+		$CameraPivot/SpringArm3D.clear_excluded_objects()
+		for node in level.get_all_vehicle_related_nodes():
+			$CameraPivot/SpringArm3D.add_excluded_object(node)
 	else:
 		print("No vehicle found! Cannot move camera.")

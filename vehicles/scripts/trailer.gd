@@ -7,7 +7,7 @@ Also needs an "Area3D" named "Coupling". In order to only connect to vehicles'
 couplings, make sure this coupling only scans the collision layer which those
 couplings are in.
 """
-extends VehicleBody3D
+class_name Trailer extends VehicleBody3D
 
 @export var hinge_connection : NodePath
 
