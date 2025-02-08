@@ -64,6 +64,8 @@ func _process(delta_s: float) -> void:
 		
 		if level.get_vehicle() is Vehicle:
 			hud.set_speed((level.get_vehicle() as Vehicle).get_velocity_mps())
+			hud.set_gear((level.get_vehicle() as Vehicle).get_active_gear())
+			hud.set_parking_brake((level.get_vehicle() as Vehicle).get_parking_brake_applied())
 
 func _unhandled_input(event: InputEvent) -> void:
 	# Using this function for checking mouse movement allows for fetching the

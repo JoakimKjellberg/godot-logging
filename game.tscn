@@ -21,13 +21,6 @@ offset_right = 82.0
 offset_bottom = 26.0
 color = Color(0, 0, 0, 0.32549)
 
-[node name="ColorRect2" type="ColorRect" parent="HUD"]
-offset_left = 1064.0
-offset_top = 624.0
-offset_right = 1152.0
-offset_bottom = 648.0
-color = Color(0, 0, 0, 0.32549)
-
 [node name="MarginContainer1" type="MarginContainer" parent="HUD"]
 offset_left = 8.0
 offset_right = 157.0
@@ -37,13 +30,60 @@ offset_bottom = 26.0
 layout_mode = 2
 text = "Level X"
 
+[node name="ColorRect2" type="ColorRect" parent="HUD"]
+offset_left = 1016.0
+offset_top = 576.0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0, 0, 0, 0.32549)
+
 [node name="MarginContainer2" type="MarginContainer" parent="HUD"]
-offset_left = 1000.0
+offset_left = 1016.0
 offset_top = 624.0
-offset_right = 1144.0
+offset_right = 1096.0
 offset_bottom = 648.0
 
 [node name="Speed" type="Label" parent="HUD/MarginContainer2"]
 layout_mode = 2
 text = "000 km/h"
 horizontal_alignment = 2
+
+[node name="GearDrive" type="Label" parent="HUD"]
+offset_left = 1128.0
+offset_top = 576.0
+offset_right = 1152.0
+offset_bottom = 599.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "D"
+
+[node name="GearNeutral" type="Label" parent="HUD"]
+offset_left = 1128.0
+offset_top = 600.0
+offset_right = 1152.0
+offset_bottom = 623.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "N"
+
+[node name="GearReverse" type="Label" parent="HUD"]
+offset_left = 1128.0
+offset_top = 624.0
+offset_right = 1152.0
+offset_bottom = 647.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "R"
+
+[node name="ParkingBrake" type="Label" parent="HUD"]
+offset_left = 1096.0
+offset_top = 576.0
+offset_right = 1120.0
+offset_bottom = 599.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "(P)"
+
+[node name="AutoBrake" type="Label" parent="HUD"]
+offset_left = 1096.0
+offset_top = 600.0
+offset_right = 1120.0
+offset_bottom = 623.0
+theme_override_colors/font_color = Color(0.810592, 0.836738, 3.85046e-07, 1)
+text = "(A)"
