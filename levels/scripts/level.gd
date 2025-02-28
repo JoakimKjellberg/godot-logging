@@ -8,14 +8,14 @@ class_name Level extends Node3D
 
 signal level_finished
 
-var _vehicle : Node3D # The drivable vehicle on this level.
+var _controlled_node : Node3D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	# Find the vehicle in this level.
 	for child in get_children():
 		if child is Vehicle:
-			_vehicle = child
+			_controlled_node = child
 			break
 
 	print("New level ready")
@@ -24,12 +24,21 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
-func get_vehicle() -> Node3D:
-	return _vehicle
+# Returns the node which the player currently controlles. If no node is being
+# controlled, null is returned.
+func get_controlled_node() -> Node3D:
+	return _controlled_node
+
+# Returns the controlled node as a vehicle, if it is a vehicle. Otherwise, null
+# is returned.
+func get_vehicle() -> Vehicle:
+	if _controlled_node is Vehicle:
+		return _controlled_node as Vehicle
+	return null
 
 # Returns all nodes which the player can "use", such as vehicles, trailers and
 # cranes.
-func get_all_vehicle_related_nodes() -> Array[Node]:
+func get_all_controllable_nodes() -> Array[Node]:
 	# Recursive search is not needed in most cases, since it won't find
 	# anything more.
 	var nodes = find_children("", "Vehicle", false)

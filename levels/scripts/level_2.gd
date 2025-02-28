@@ -30,9 +30,9 @@ func _process(delta_s: float) -> void:
 			$Crane.set_in_control(true)
 			$"truck-VehicleBody3D".set_in_control(false)
 			vehicle_controlled = 1
-			_vehicle = $Crane
+			_controlled_node = $Crane
 		else:
 			$Crane.set_in_control(false)
 			$"truck-VehicleBody3D".set_in_control(true)
 			vehicle_controlled = 0
-			_vehicle = $"truck-VehicleBody3D"
+			_controlled_node = $"truck-VehicleBody3D"

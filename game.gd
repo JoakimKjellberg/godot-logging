@@ -30,8 +30,11 @@ func _process(delta_s: float) -> void:
 	if Input.is_action_just_pressed("change_level"):
 		load_next_level()
 	
-	# Make the camera follow the vehicle.
-	if level.get_vehicle():
+	var player_node = level.get_controlled_node() # null if the player is not in control.
+	var player_vehicle = level.get_vehicle() # null if the player_node is not a vehicle.
+	
+	# Make the camera follow the vehicle/object.
+	if player_node:
 		# TODO: Decide if this should be used globally or not. Is currently also
 		#       set in "character.gd". It hides the mouse pointer.
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -40,20 +43,18 @@ func _process(delta_s: float) -> void:
 		# Z direction. This will however cause the camera's horizontal rotation
 		# to be aligned with the vehicle's plane, not the world's horizontal
 		# plane.
-		var camera_pitch_factor = level.get_vehicle().transform.basis.z.dot($CameraPivot.transform.basis.z)
+		var camera_pitch_factor = player_node.transform.basis.z.dot($CameraPivot.transform.basis.z)
 		
-		$CameraPivot.global_position = level.get_vehicle().global_position
-		$CameraPivot.rotation.x = lerp_angle($CameraPivot.rotation.x, camera_pitch_factor * level.get_vehicle().rotation.x + camera_angle_offset.x, 3 * delta_s)
-		$CameraPivot.rotation.y = lerp_angle($CameraPivot.rotation.y, level.get_vehicle().rotation.y + deg_to_rad(180) + camera_angle_offset.y, 3 * delta_s)
+		$CameraPivot.global_position = player_node.global_position
+		$CameraPivot.rotation.x = lerp_angle($CameraPivot.rotation.x, camera_pitch_factor * player_node.rotation.x + camera_angle_offset.x, 3 * delta_s)
+		$CameraPivot.rotation.y = lerp_angle($CameraPivot.rotation.y, player_node.rotation.y + deg_to_rad(180) + camera_angle_offset.y, 3 * delta_s)
 		
 		# Reset the camera view after some time.
-		# TODO: Can there be a global variable for 'vehicle' of the correct type?
-		#       It can simply be null if there is no vehicle.
 		time_since_camera_adjusment_s += delta_s
-		if time_since_camera_adjusment_s >= CAMERA_RESET_TIME_s and level.get_vehicle() is Vehicle:
-			if (level.get_vehicle() as Vehicle).get_velocity_mps() > 5 / 3.6:
+		if player_vehicle and time_since_camera_adjusment_s >= CAMERA_RESET_TIME_s:
+			if player_vehicle.get_velocity_mps() > 5 / 3.6:
 				camera_angle_offset.y = 0
-			elif (level.get_vehicle() as Vehicle).get_velocity_mps() < -5 / 3.6:
+			elif player_vehicle.get_velocity_mps() < -5 / 3.6:
 				camera_angle_offset.y = deg_to_rad(180)
 		
 		# Allow for camera zoom.
@@ -62,10 +63,10 @@ func _process(delta_s: float) -> void:
 		camera_distance_m = clamp(camera_distance_m, ZOOM_MIN_m, ZOOM_MAX_m)
 		$CameraPivot/SpringArm3D.spring_length = move_toward($CameraPivot/SpringArm3D.spring_length, camera_distance_m, ZOOM_SPEED_mps * delta_s)
 		
-		if level.get_vehicle() is Vehicle:
-			hud.set_speed((level.get_vehicle() as Vehicle).get_velocity_mps())
-			hud.set_gear((level.get_vehicle() as Vehicle).get_active_gear())
-			hud.set_parking_brake((level.get_vehicle() as Vehicle).get_parking_brake_applied())
+		if player_vehicle:
+			hud.set_speed(player_vehicle.get_velocity_mps())
+			hud.set_gear(player_vehicle.get_active_gear())
+			hud.set_parking_brake(player_vehicle.get_parking_brake_applied())
 
 func _unhandled_input(event: InputEvent) -> void:
 	# Using this function for checking mouse movement allows for fetching the
@@ -111,15 +112,15 @@ func load_next_level() -> void:
 	level.level_finished.connect(_on_level_finished)
 	
 	# Move the camera follow the vehicle.
-	if level.get_vehicle():
-		#$CameraPivot.global_position = level.get_vehicle().global_position
+	if level.get_controlled_node():
+		#$CameraPivot.global_position = level.get_controlled_node().global_position
 		camera_angle_offset = Vector3(deg_to_rad(-25), 0, 0)
 		
 		# Make sure the camera does not get stuck underneath the vehicle-related
 		# objects.
 		# First, clear the ones from the previous level.
 		$CameraPivot/SpringArm3D.clear_excluded_objects()
-		for node in level.get_all_vehicle_related_nodes():
+		for node in level.get_all_controllable_nodes():
 			$CameraPivot/SpringArm3D.add_excluded_object(node)
 	else:
 		print("No vehicle found! Cannot move camera.")
