@@ -1,10 +1,11 @@
-[gd_scene load_steps=19 format=3 uid="uid://csho3odogd80l"]
+[gd_scene load_steps=20 format=3 uid="uid://csho3odogd80l"]
 
 [ext_resource type="Script" path="res://levels/scripts/level_2.gd" id="1_ft14e"]
 [ext_resource type="PackedScene" uid="uid://bg3db4duhens6" path="res://vehicles/truck - semi.tscn" id="2_ronts"]
 [ext_resource type="Script" path="res://vehicles/scripts/vehicle.gd" id="3_mdlw8"]
 [ext_resource type="Texture2D" uid="uid://c5drepx8txl33" path="res://icon.svg" id="4_246ub"]
 [ext_resource type="PackedScene" uid="uid://dftgbrixmu1d8" path="res://vehicles/crane.tscn" id="5_htkis"]
+[ext_resource type="PackedScene" uid="uid://bexa7ampy4gn1" path="res://objects/container1.tscn" id="6_8udnd"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_hv1ov"]
 size = Vector2(50, 50)
@@ -170,3 +171,6 @@ surface_material_override/0 = SubResource("StandardMaterial3D_dvxdw")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Log4"]
 shape = SubResource("BoxShape3D_lreq6")
+
+[node name="Container1" parent="." instance=ExtResource("6_8udnd")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -0.94374, 2.22159, -5.88689)

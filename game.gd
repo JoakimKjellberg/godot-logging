@@ -63,12 +63,16 @@ func _process(delta_s: float) -> void:
 		camera_distance_m = clamp(camera_distance_m, ZOOM_MIN_m, ZOOM_MAX_m)
 		$CameraPivot/SpringArm3D.spring_length = move_toward($CameraPivot/SpringArm3D.spring_length, camera_distance_m, ZOOM_SPEED_mps * delta_s)
 		
-		if player_vehicle:
-			hud.set_speed(player_vehicle.get_velocity_mps())
-			hud.set_gear(player_vehicle.get_active_gear())
-			hud.set_parking_brake(player_vehicle.get_parking_brake_applied())
+	if player_vehicle:
+		hud.set_speed(player_vehicle.get_velocity_mps())
+		hud.set_gear(player_vehicle.get_active_gear())
+		hud.set_parking_brake(player_vehicle.get_parking_brake_applied())
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not level:
+		# A level has not yet been loaded, so there is no use checking events.
+		return
+	
 	# Using this function for checking mouse movement allows for fetching the
 	# relative movement.
 	# TODO: Modify getting of the input to allow for remapping of keys.
@@ -81,6 +85,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		camera_angle_offset.y = wrap(camera_angle_offset.y, -PI, PI)
 		
 		time_since_camera_adjusment_s = 0
+	
+	# TODO: Consider adding camera control for cranes as well.
+	if level.get_controlled_node() is Crane:
+		camera_angle_offset = Vector3(-0.5, PI/4, 0)
 
 func _on_level_finished():
 	print("Level finished!")
