@@ -1,6 +1,6 @@
 [gd_scene load_steps=10 format=3 uid="uid://dftgbrixmu1d8"]
 
-[ext_resource type="Script" path="res://vehicles/scripts/character.gd" id="1_nygo1"]
+[ext_resource type="Script" path="res://vehicles/scripts/crane.gd" id="1_nygo1"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_4r3lj"]
 height = 0.2
