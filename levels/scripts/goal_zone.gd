@@ -1,3 +1,4 @@
+@tool
 extends Node
 class_name GoalZone
 
@@ -7,11 +8,37 @@ enum SuccessLevel {
 	COMPLETE,
 }
 
+@onready var floor = $Floor
+@onready var area_inside = $Inside/Box
+@onready var area_north = $Perimeter/North
+@onready var area_east = $Perimeter/East
+@onready var area_south = $Perimeter/South
+@onready var area_west = $Perimeter/West
+
+#@export_range(0.1, 10.0, 0.1, "or_greater", "suffix:m")
+@export var length = 5.2:
+	set(new_length_m):
+		length = new_length_m
+		if Engine.is_editor_hint():
+			_update_size(length, width)
+@export var width = 2.5:
+	set(new_width_m):
+		width = new_width_m
+		if Engine.is_editor_hint():
+			_update_size(length, width)
+
 var original_floor_color: Color
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	original_floor_color = $Floor.get_surface_override_material(0).albedo_color
+	print("floor: ", floor.mesh.size)
+	print("area_inside: ", area_inside.shape.size)
+	print("area_north: ", area_north.shape.size)
+	print("area_east: ", area_east.shape.size)
+	print("area_south: ", area_south.shape.size)
+	print("area_west: ", area_west.shape.size)
+	_update_size(length, width)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -37,3 +64,19 @@ func set_success_indication(level: SuccessLevel):
 			floor_color = Color(1, 0, 0)
 	
 	$Floor.get_surface_override_material(0).albedo_color = floor_color
+
+# Updates the shapes that make up the goal zone to fit the given length and
+# width.
+func _update_size(length_m: float, width_m: float):
+	area_north.shape.size.z = width_m
+	area_north.position.z = -length_m/2
+	area_south.shape.size.z = width_m
+	area_south.position.z = length_m/2
+	area_east.shape.size.z = length_m
+	area_east.position.x = width_m/2
+	area_west.shape.size.z = length_m
+	area_west.position.x = -width_m/2
+	area_inside.shape.size.x = width_m
+	area_inside.shape.size.z = length_m
+	floor.mesh.size.x = width_m
+	floor.mesh.size.y = length_m

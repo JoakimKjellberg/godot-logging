@@ -116,7 +116,9 @@ top_level = true
 metadata/_edit_lock_ = true
 
 [node name="GoalZoneCar" parent="." instance=ExtResource("8_nkkqf")]
-transform = Transform3D(0.735648, 0, -0.677364, 0, 1, 0, 0.677364, 0, 0.735648, 93.529, 0.0269626, 93.293)
+transform = Transform3D(0.735648, 0, -0.677364, 0, 1, 0, 0.677364, 0, 0.735648, 95.6589, 0.0269626, 93.7417)
+length = 7.135
+width = 4.155
 
 [node name="pickup_car_1" parent="." instance=ExtResource("7_x6mkr")]
 transform = Transform3D(-0.879731, 0, -0.475471, 0, 1, 0, 0.475471, 0, -0.879731, 126.57, 5.10571, 147.646)
