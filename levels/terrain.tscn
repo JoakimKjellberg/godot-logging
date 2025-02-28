@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://cr72kjil43vgj" path="res://demo/assets/textures/rock030_nrm_rgh.png" id="4_htntn"]
 [ext_resource type="Script" path="res://vehicles/scripts/vehicle.gd" id="7_fnhwe"]
 [ext_resource type="PackedScene" uid="uid://din4pekbeynmg" path="res://vehicles/car_pickup.tscn" id="7_x6mkr"]
-[ext_resource type="PackedScene" uid="uid://cimymgm560e8a" path="res://levels/goal_zone_car.tscn" id="8_nkkqf"]
+[ext_resource type="PackedScene" uid="uid://de2wwunatotlb" path="res://levels/goal_zone.tscn" id="8_nkkqf"]
 [ext_resource type="PackedScene" uid="uid://bexa7ampy4gn1" path="res://objects/container1.tscn" id="9_62qbh"]
 [ext_resource type="PackedScene" uid="uid://cpw2yn34l7ca7" path="res://objects/car_trailer.tscn" id="10_a3y1e"]
 [ext_resource type="Script" path="res://vehicles/scripts/trailer.gd" id="11_5osjh"]

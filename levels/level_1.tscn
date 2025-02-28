@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://levels/scripts/level_1.gd" id="1_il6u1"]
 [ext_resource type="PackedScene" uid="uid://bqhj8dcb08ui2" path="res://vehicles/car.tscn" id="2_8cbph"]
 [ext_resource type="Script" path="res://vehicles/scripts/vehicle.gd" id="3_b0qvk"]
-[ext_resource type="PackedScene" uid="uid://cimymgm560e8a" path="res://levels/goal_zone_car.tscn" id="5_xyg2j"]
+[ext_resource type="PackedScene" uid="uid://de2wwunatotlb" path="res://levels/goal_zone.tscn" id="5_xyg2j"]
 [ext_resource type="Texture2D" uid="uid://c5drepx8txl33" path="res://icon.svg" id="6_16qr3"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_hv1ov"]
