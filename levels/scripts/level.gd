@@ -8,6 +8,7 @@ class_name Level extends Node3D
 
 signal level_finished
 
+var _success_prev = false
 var _controlled_node : Node3D
 
 # Called when the node enters the scene tree for the first time.
@@ -20,9 +21,17 @@ func _ready() -> void:
 
 	print("New level ready")
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+# Called every frame. 'delta_s' is the elapsed time since the previous frame.
+func _process(delta_s: float) -> void:
+	# Make sure the signal is emitted only on a positive flank.
+	if success() and not _success_prev:
+		_success_prev = true
+		level_finished.emit()
+
+# Returns true when all goals of the level have been achieved.
+# To be overloaded by any level that extends this class.
+func success() -> bool:
+	return false
 
 # Returns the node which the player currently controlles. If no node is being
 # controlled, null is returned.

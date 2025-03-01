@@ -12,15 +12,15 @@ func _ready() -> void:
 func _process(delta_s: float) -> void:
 	super(delta_s)
 	
-	# TODO: The body and the logic below depends on what the mission is.
-	var body = $"car-VehicleBody3D"
+	var vehicle = get_vehicle()
 	
-	if goal_zone.fully_contains(body):
+	if goal_zone.fully_contains(vehicle):
 		goal_zone.set_success_indication(GoalZone.SuccessLevel.COMPLETE)
-		# TODO: Either introduce a timer where the goal needs to stay completed,
-		#       or make the base level show some "success!" screen, while keeping the level visible.
-		level_finished.emit()
-	elif goal_zone.overlaps(body):
+	elif goal_zone.overlaps(vehicle):
 		goal_zone.set_success_indication(GoalZone.SuccessLevel.PARTIAL)
 	else:
 		goal_zone.set_success_indication(GoalZone.SuccessLevel.NONE)
+
+# Returns true when all goals of this level has been achieved.
+func success() -> bool:
+	return (goal_zone.get_success_level() == GoalZone.SuccessLevel.COMPLETE)

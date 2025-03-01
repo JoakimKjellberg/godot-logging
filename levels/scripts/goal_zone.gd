@@ -27,6 +27,7 @@ enum SuccessLevel {
 		if Engine.is_editor_hint():
 			_update_size(length, width)
 
+var _success_level = SuccessLevel.NONE
 var original_floor_color: Color
 
 # Called when the node enters the scene tree for the first time.
@@ -56,6 +57,7 @@ func overlaps(body: Node3D):
 # Changes the appearence of the zone to inidcate different levels of success.
 func set_success_indication(level: SuccessLevel):
 	var floor_color = original_floor_color
+	_success_level = level
 	
 	match level:
 		SuccessLevel.COMPLETE:
@@ -64,6 +66,9 @@ func set_success_indication(level: SuccessLevel):
 			floor_color = Color(1, 0, 0)
 	
 	$Floor.get_surface_override_material(0).albedo_color = floor_color
+
+func get_success_level() -> SuccessLevel:
+	return _success_level
 
 # Updates the shapes that make up the goal zone to fit the given length and
 # width.
