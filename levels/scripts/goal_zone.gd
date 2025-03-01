@@ -28,6 +28,8 @@ enum SuccessLevel {
 			_update_size(length, width)
 
 var _success_level = SuccessLevel.NONE
+var _callback_partial: Callable
+var _callback_complete: Callable
 var original_floor_color: Color
 
 # Called when the node enters the scene tree for the first time.
@@ -41,9 +43,14 @@ func _ready() -> void:
 	print("area_west: ", area_west.shape.size)
 	_update_size(length, width)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+# Called every frame. 'delta_s' is the elapsed time since the previous frame.
+func _process(delta_s: float) -> void:
+	if _callback_complete and _callback_complete.call():
+		set_success_indication(SuccessLevel.COMPLETE)
+	elif _callback_partial and _callback_partial.call():
+		set_success_indication(SuccessLevel.PARTIAL)
+	else:
+		set_success_indication(SuccessLevel.NONE)
 
 # Returns true if the given body is completely inside the goal zone.
 func fully_contains(body: Node3D):
@@ -53,6 +60,15 @@ func fully_contains(body: Node3D):
 # Returns true if any part of the given body is inside the goal zone.
 func overlaps(body: Node3D):
 	return $Inside.overlaps_body(body)
+
+# When the callback returns true, the success indication will be set to Partial.
+func set_partial_function(callback: Callable):
+	_callback_partial = callback
+
+# When the callback returns true, the success indication will be set to
+# Complete.
+func set_complete_function(callback: Callable):
+	_callback_complete = callback
 
 # Changes the appearence of the zone to inidcate different levels of success.
 func set_success_indication(level: SuccessLevel):
