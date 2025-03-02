@@ -119,7 +119,6 @@ func _on_level_finished():
 func load_next_level() -> void:
 	# Choose next.
 	level_index = wrapi(level_index + 1, 0, len(level_resources))
-	hud.set_level_number(level_index + 1)
 	
 	# Make mouse pointer visible, since some levels/vehicles may hide it.
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
@@ -134,6 +133,7 @@ func load_next_level() -> void:
 	var path = level_resources_path + level_resources[level_index] + ".tscn"
 	level = load(path).instantiate()
 	get_tree().root.add_child(level)
+	hud.set_level_name(level.name())
 	
 	# Attach to various items in the level.
 	level.level_finished.connect(_on_level_finished)

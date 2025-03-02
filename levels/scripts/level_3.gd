@@ -8,3 +8,7 @@ func _ready() -> void:
 # Called every frame. 'delta_s' is the elapsed time since the previous frame.
 func _process(delta_s: float) -> void:
 	super(delta_s)
+
+# Returns the name of this level.
+func name() -> String:
+	return "Test 3"

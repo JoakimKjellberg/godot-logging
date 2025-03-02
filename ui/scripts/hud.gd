@@ -16,8 +16,8 @@ func _ready() -> void:
 func _process(delta_s: float) -> void:
 	pass
 
-func set_level_number(level: int):
-	level_label.text = "Level " + str(level)
+func set_level_name(name: String):
+	level_label.text = name
 
 func set_speed(speed_mps: float):
 	speed_label.text = str(abs(round(speed_mps * 3.6))) + " km/h"

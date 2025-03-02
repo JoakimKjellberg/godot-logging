@@ -28,6 +28,11 @@ func _process(delta_s: float) -> void:
 		_success_prev = true
 		level_finished.emit()
 
+# Returns the name of this level.
+# To be overloaded by any level that extends this class.
+func name() -> String:
+	return "UNKNOWN"
+
 # Returns true when all goals of the level have been achieved.
 # To be overloaded by any level that extends this class.
 func success() -> bool:

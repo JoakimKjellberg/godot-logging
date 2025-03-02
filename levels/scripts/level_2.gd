@@ -36,3 +36,7 @@ func _process(delta_s: float) -> void:
 			$"truck-VehicleBody3D".set_in_control(true)
 			vehicle_controlled = 0
 			_controlled_node = $"truck-VehicleBody3D"
+
+# Returns the name of this level.
+func name() -> String:
+	return "Test 2"

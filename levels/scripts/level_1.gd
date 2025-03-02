@@ -14,6 +14,10 @@ func _ready() -> void:
 func _process(delta_s: float) -> void:
 	super(delta_s)
 
+# Returns the name of this level.
+func name() -> String:
+	return "Test 1"
+
 # Returns true when all goals of this level has been achieved.
 func success() -> bool:
 	return (goal_zone.get_success_level() == GoalZone.SuccessLevel.COMPLETE)
