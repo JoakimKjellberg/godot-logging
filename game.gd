@@ -4,10 +4,15 @@ var level_resources_path = "res://levels/"
 var level_resources = ["terrain", "level_1", "level_2", "level_3", "level_4"]
 var level_index: int = -1
 var level: Level = null
+var play_finish_animation = false
 
 var camera_angle_offset = Vector3()
-@onready var camera_distance_m = $CameraPivot/SpringArm3D.spring_length
+@onready var camera_pivot = $CameraPivot
+@onready var camera_arm = $CameraPivot/SpringArm3D
+@onready var camera_distance_m = camera_arm.spring_length
+@onready var camera_distance_default_m = camera_distance_m
 var time_since_camera_adjusment_s = 0.0
+var time_since_finish_animation_start_s = 0.0
 
 @onready var hud = $HUD
 
@@ -16,6 +21,10 @@ const ZOOM_SPEED_mps = 5.0
 const ZOOM_MIN_m = 4.0
 const ZOOM_MAX_m = 12.0
 const CAMERA_RESET_TIME_s = 2.0
+const CAMERA_FINISH_ANIMATION_DISTANCE_m = 20.0
+const CAMERA_FINISH_ANIMATION_ANGLE_X_rad = deg_to_rad(-50)
+const CAMERA_FINISH_ANIMATION_ANGLE_Y_rad = deg_to_rad(30)
+const FINISH_ANIMATION_TIME_s = 4.0
 const MOUSE_SENSITIVITY = 0.003
 
 # Called when the node enters the scene tree for the first time.
@@ -28,13 +37,24 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta_s: float) -> void:
 	if Input.is_action_just_pressed("change_level"):
+		play_finish_animation = false # Make sure this is reset, in case it was set.
 		load_next_level()
 	
 	var player_node = level.get_controlled_node() # null if the player is not in control.
 	var player_vehicle = level.get_vehicle() # null if the player_node is not a vehicle.
 	
+	if play_finish_animation:
+		camera_pivot.rotation.x = lerp_angle(camera_pivot.rotation.x, CAMERA_FINISH_ANIMATION_ANGLE_X_rad, 1 * delta_s)
+		camera_pivot.rotation.y = lerp_angle(camera_pivot.rotation.y, player_node.rotation.y + CAMERA_FINISH_ANIMATION_ANGLE_Y_rad, 1 * delta_s)
+		camera_arm.spring_length = move_toward(camera_arm.spring_length, CAMERA_FINISH_ANIMATION_DISTANCE_m, 5 * delta_s)
+		
+		# Check if animation has finished.
+		time_since_finish_animation_start_s += delta_s
+		if time_since_finish_animation_start_s >= FINISH_ANIMATION_TIME_s:
+			play_finish_animation = false
+			load_next_level()
 	# Make the camera follow the vehicle/object.
-	if player_node:
+	elif player_node:
 		# TODO: Decide if this should be used globally or not. Is currently also
 		#       set in "character.gd". It hides the mouse pointer.
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -43,11 +63,11 @@ func _process(delta_s: float) -> void:
 		# Z direction. This will however cause the camera's horizontal rotation
 		# to be aligned with the vehicle's plane, not the world's horizontal
 		# plane.
-		var camera_pitch_factor = player_node.transform.basis.z.dot($CameraPivot.transform.basis.z)
+		var camera_pitch_factor = player_node.transform.basis.z.dot(camera_pivot.transform.basis.z)
 		
-		$CameraPivot.global_position = player_node.global_position
-		$CameraPivot.rotation.x = lerp_angle($CameraPivot.rotation.x, camera_pitch_factor * player_node.rotation.x + camera_angle_offset.x, 3 * delta_s)
-		$CameraPivot.rotation.y = lerp_angle($CameraPivot.rotation.y, player_node.rotation.y + deg_to_rad(180) + camera_angle_offset.y, 3 * delta_s)
+		camera_pivot.global_position = player_node.global_position
+		camera_pivot.rotation.x = lerp_angle(camera_pivot.rotation.x, camera_pitch_factor * player_node.rotation.x + camera_angle_offset.x, 3 * delta_s)
+		camera_pivot.rotation.y = lerp_angle(camera_pivot.rotation.y, player_node.rotation.y + deg_to_rad(180) + camera_angle_offset.y, 3 * delta_s)
 		
 		# Reset the camera view after some time.
 		time_since_camera_adjusment_s += delta_s
@@ -61,12 +81,12 @@ func _process(delta_s: float) -> void:
 		var zoom_input = int(Input.is_action_just_pressed("camera_zoom_out")) - int(Input.is_action_just_pressed("camera_zoom_in"))
 		camera_distance_m += zoom_input * ZOOM_STEP_m
 		camera_distance_m = clamp(camera_distance_m, ZOOM_MIN_m, ZOOM_MAX_m)
-		$CameraPivot/SpringArm3D.spring_length = move_toward($CameraPivot/SpringArm3D.spring_length, camera_distance_m, ZOOM_SPEED_mps * delta_s)
+		camera_arm.spring_length = move_toward(camera_arm.spring_length, camera_distance_m, ZOOM_SPEED_mps * delta_s)
 		
-	if player_vehicle:
-		hud.set_speed(player_vehicle.get_velocity_mps())
-		hud.set_gear(player_vehicle.get_active_gear())
-		hud.set_parking_brake(player_vehicle.get_parking_brake_applied())
+		if player_vehicle:
+			hud.set_speed(player_vehicle.get_velocity_mps())
+			hud.set_gear(player_vehicle.get_active_gear())
+			hud.set_parking_brake(player_vehicle.get_parking_brake_applied())
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not level:
@@ -92,9 +112,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _on_level_finished():
 	print("Level finished!")
-	# Cannot unload the level while it's still emitting the signal. Need to do
-	# it after this callback is done.
-	call_deferred("load_next_level")
+	play_finish_animation = true
+	time_since_finish_animation_start_s = 0
 
 # Unloads the current level and loads the next one.
 func load_next_level() -> void:
@@ -119,16 +138,14 @@ func load_next_level() -> void:
 	# Attach to various items in the level.
 	level.level_finished.connect(_on_level_finished)
 	
-	# Move the camera follow the vehicle.
-	if level.get_controlled_node():
-		#$CameraPivot.global_position = level.get_controlled_node().global_position
-		camera_angle_offset = Vector3(deg_to_rad(-25), 0, 0)
-		
-		# Make sure the camera does not get stuck underneath the vehicle-related
-		# objects.
-		# First, clear the ones from the previous level.
-		$CameraPivot/SpringArm3D.clear_excluded_objects()
-		for node in level.get_all_controllable_nodes():
-			$CameraPivot/SpringArm3D.add_excluded_object(node)
-	else:
-		print("No vehicle found! Cannot move camera.")
+	# Set camera properties to their default values.
+	camera_angle_offset = Vector3(deg_to_rad(-25), 0, 0)
+	camera_arm.spring_length = camera_distance_default_m
+	camera_distance_m = camera_distance_default_m
+	
+	# Make sure the camera does not get stuck underneath the vehicle-related
+	# objects.
+	# First, clear the ones from the previous level.
+	camera_arm.clear_excluded_objects()
+	for node in level.get_all_controllable_nodes():
+		camera_arm.add_excluded_object(node)
