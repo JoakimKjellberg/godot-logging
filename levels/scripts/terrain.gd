@@ -20,4 +20,6 @@ func name() -> String:
 
 # Returns true when all goals of this level has been achieved.
 func success() -> bool:
-	return (goal_zone.get_success_level() == GoalZone.SuccessLevel.COMPLETE)
+	return (goal_zone.get_success_level() == GoalZone.SuccessLevel.COMPLETE and \
+		get_vehicle().get_parking_brake_applied() and \
+		get_vehicle().get_active_gear() == Vehicle.Gear.NEUTRAL)
