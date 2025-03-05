@@ -5,6 +5,8 @@ var level_resources = ["terrain", "level_1", "level_2", "level_3", "level_4"]
 var level_index: int = -1
 var level: Level = null
 var play_finish_animation = false
+# When the level has finished, this is true if all its goals were completed.
+var level_success = false
 
 var camera_angle_offset = Vector3()
 @onready var camera_pivot = $CameraPivot
@@ -52,7 +54,10 @@ func _process(delta_s: float) -> void:
 		time_since_finish_animation_start_s += delta_s
 		if time_since_finish_animation_start_s >= FINISH_ANIMATION_TIME_s:
 			play_finish_animation = false
-			load_next_level()
+			if level_success:
+				load_next_level()
+			else:
+				reload_level()
 	# Make the camera follow the vehicle/object.
 	elif player_node:
 		# TODO: Decide if this should be used globally or not. Is currently also
@@ -114,6 +119,18 @@ func _on_level_finished():
 	print("Level finished!")
 	play_finish_animation = true
 	time_since_finish_animation_start_s = 0
+	level_success = true
+
+func _on_level_failed():
+	print("Level failed!")
+	play_finish_animation = true
+	time_since_finish_animation_start_s = 0
+	level_success = false
+
+# Unloads the current level and loads it again.
+func reload_level() -> void:
+	level_index -= 1
+	load_next_level()
 
 # Unloads the current level and loads the next one.
 func load_next_level() -> void:
@@ -137,6 +154,7 @@ func load_next_level() -> void:
 	
 	# Attach to various items in the level.
 	level.level_finished.connect(_on_level_finished)
+	level.level_failed.connect(_on_level_failed)
 	
 	# Set camera properties to their default values.
 	camera_angle_offset = Vector3(deg_to_rad(-25), 0, 0)

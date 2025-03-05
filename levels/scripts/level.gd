@@ -6,9 +6,11 @@ from this one, and connect it to the root of your level.
 """
 class_name Level extends Node3D
 
-signal level_finished
+signal level_finished # Emitted when the all the goals have been achieved.
+signal level_failed # Emitted when the objectives of the level have failed.
 
 var _success_prev = false
+var _fail_prev = false
 var _controlled_node : Node3D
 
 # Called when the node enters the scene tree for the first time.
@@ -27,6 +29,9 @@ func _process(delta_s: float) -> void:
 	if success() and not _success_prev:
 		_success_prev = true
 		level_finished.emit()
+	elif fail() and not _fail_prev:
+		_fail_prev = true
+		level_failed.emit()
 
 # Returns the name of this level.
 # To be overloaded by any level that extends this class.
@@ -36,6 +41,11 @@ func name() -> String:
 # Returns true when all goals of the level have been achieved.
 # To be overloaded by any level that extends this class.
 func success() -> bool:
+	return false
+
+# Returns true when the objectives of the level have failed.
+# To be overloaded by any level that extends this class.
+func fail() -> bool:
 	return false
 
 # Returns the node which the player currently controlles. If no node is being
