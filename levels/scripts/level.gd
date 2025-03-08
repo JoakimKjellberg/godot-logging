@@ -38,6 +38,11 @@ func _process(delta_s: float) -> void:
 func name() -> String:
 	return "UNKNOWN"
 
+# Returns the description for this level.
+# To be overloaded by any level that extends this class.
+func description() -> String:
+	return "I KNOW NOTHING"
+
 # Returns true when all goals of the level have been achieved.
 # To be overloaded by any level that extends this class.
 func success() -> bool:

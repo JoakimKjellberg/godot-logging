@@ -18,6 +18,10 @@ func _process(delta_s: float) -> void:
 func name() -> String:
 	return "Test 1"
 
+# Returns the description for this level.
+func description() -> String:
+	return "Remember, press Space to start driving."
+
 # Returns true when all goals of this level has been achieved.
 func success() -> bool:
 	return (goal_zone.get_success_level() == GoalZone.SuccessLevel.COMPLETE and \

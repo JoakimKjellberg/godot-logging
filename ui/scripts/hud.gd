@@ -1,6 +1,8 @@
 extends CanvasLayer
 
-@onready var level_label = $MarginContainer1/Level
+@onready var level_info_container = $LevelInfo
+@onready var level_label = $LevelInfo/MarginContainer1/Level
+@onready var level_description_label = $LevelInfo/MarginContainer3/Description
 @onready var speed_label = $MarginContainer2/Speed
 @onready var gear_drive_label = $GearDrive
 @onready var gear_neutral_label = $GearNeutral
@@ -16,8 +18,16 @@ func _ready() -> void:
 func _process(delta_s: float) -> void:
 	pass
 
-func set_level_name(name: String):
+func show_level_info(name: String, description: String):
 	level_label.text = name
+	level_description_label.text = description
+	level_info_container.visible = true
+
+func hide_level_info():
+	level_info_container.visible = false
+
+func is_level_info_visible() -> bool:
+	return level_info_container.visible
 
 func set_speed(speed_mps: float):
 	speed_label.text = str(abs(round(speed_mps * 3.6))) + " km/h"

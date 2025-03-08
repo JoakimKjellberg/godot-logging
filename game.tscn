@@ -16,21 +16,39 @@ spring_length = 7.0
 [node name="HUD" type="CanvasLayer" parent="."]
 script = ExtResource("2_hokqe")
 
-[node name="ColorRect1" type="ColorRect" parent="HUD"]
-offset_right = 82.0
-offset_bottom = 26.0
+[node name="LevelInfo" type="Node2D" parent="HUD"]
+
+[node name="BackgroundLevelInfo" type="ColorRect" parent="HUD/LevelInfo"]
+offset_left = 403.0
+offset_top = 184.0
+offset_right = 849.0
+offset_bottom = 424.0
 color = Color(0, 0, 0, 0.32549)
 
-[node name="MarginContainer1" type="MarginContainer" parent="HUD"]
-offset_left = 8.0
-offset_right = 157.0
-offset_bottom = 26.0
+[node name="MarginContainer1" type="MarginContainer" parent="HUD/LevelInfo"]
+offset_left = 527.0
+offset_top = 211.0
+offset_right = 732.0
+offset_bottom = 235.0
 
-[node name="Level" type="Label" parent="HUD/MarginContainer1"]
+[node name="Level" type="Label" parent="HUD/LevelInfo/MarginContainer1"]
 layout_mode = 2
 text = "Level X"
+horizontal_alignment = 1
 
-[node name="ColorRect2" type="ColorRect" parent="HUD"]
+[node name="MarginContainer3" type="MarginContainer" parent="HUD/LevelInfo"]
+offset_left = 438.0
+offset_top = 244.0
+offset_right = 822.0
+offset_bottom = 390.0
+
+[node name="Description" type="Label" parent="HUD/LevelInfo/MarginContainer3"]
+custom_minimum_size = Vector2(0, 130)
+layout_mode = 2
+text = "Description"
+autowrap_mode = 3
+
+[node name="BackgroundGearAndSpeed" type="ColorRect" parent="HUD"]
 offset_left = 1016.0
 offset_top = 576.0
 offset_right = 1152.0

@@ -64,6 +64,11 @@ func _process(delta_s: float) -> void:
 		#       set in "character.gd". It hides the mouse pointer.
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 		
+		if hud.is_level_info_visible():
+			if Input.is_action_just_pressed("hand_brake"):
+				hud.hide_level_info()
+		set_player_node_in_control(not hud.is_level_info_visible())
+		
 		# Make sure the camera pitch follows the vehicle only in the vehicle's
 		# Z direction. This will however cause the camera's horizontal rotation
 		# to be aligned with the vehicle's plane, not the world's horizontal
@@ -150,7 +155,7 @@ func load_next_level() -> void:
 	var path = level_resources_path + level_resources[level_index] + ".tscn"
 	level = load(path).instantiate()
 	get_tree().root.add_child(level)
-	hud.set_level_name(level.name())
+	hud.show_level_info(level.name(), level.description())
 	
 	# Attach to various items in the level.
 	level.level_finished.connect(_on_level_finished)
@@ -167,3 +172,15 @@ func load_next_level() -> void:
 	camera_arm.clear_excluded_objects()
 	for node in level.get_all_controllable_nodes():
 		camera_arm.add_excluded_object(node)
+
+# Sets the player node to be in control.
+# Use this to stop the node/vehicle/crane from being controlled by input actions
+# from the player.
+func set_player_node_in_control(in_control: bool):
+	var player_node = level.get_controlled_node() # null if the player is not in control.
+	var player_vehicle = level.get_vehicle() # null if the player_node is not a vehicle.
+	
+	if player_vehicle:
+		player_vehicle.set_in_control(in_control)
+	elif player_node:
+		(player_node as Crane).set_in_control(in_control)
