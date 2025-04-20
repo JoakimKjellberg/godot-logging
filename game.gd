@@ -1,7 +1,7 @@
 extends Node3D
 
 var level_resources_path = "res://levels/"
-var level_resources = ["terrain", "level_1", "level_2", "level_3", "level_4"]
+var level_resources = ["terrain", "level_1", "level_2", "level_3", "level_4", "terrain_2"]
 var level_index: int = -1
 var level: Level = null
 var play_finish_animation = false
@@ -153,6 +153,7 @@ func load_next_level() -> void:
 	
 	# Load
 	var path = level_resources_path + level_resources[level_index] + ".tscn"
+	print(path)
 	level = load(path).instantiate()
 	get_tree().root.add_child(level)
 	hud.show_level_info(level.name(), level.description())
