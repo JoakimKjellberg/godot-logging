@@ -40,17 +40,25 @@ _shader_parameters = {
 "auto_height_reduction": 0.1,
 "auto_overlay_texture": 0,
 "auto_slope": 1.0,
+"bias_distance": 512.0,
 "blend_sharpness": 0.87,
+"depth_blur": 0.0,
+"enable_macro_variation": true,
+"enable_projection": true,
 "height_blending": true,
 "macro_variation1": Color(1, 1, 1, 1),
 "macro_variation2": Color(1, 1, 1, 1),
+"macro_variation_slope": 0.333,
+"mipmap_bias": 1.0,
 "noise1_angle": 0.0,
 "noise1_offset": Vector2(0.5, 0.5),
 "noise1_scale": 0.04,
 "noise2_scale": 0.076,
 "noise3_scale": 0.225,
 "noise_texture": SubResource("NoiseTexture2D_w21nx"),
-"vertex_normals_distance": 128.0
+"projection_angular_division": 2.0,
+"projection_threshold": 0.8,
+"world_space_normal_blend": true
 }
 auto_shader = true
 
@@ -65,10 +73,12 @@ distance_fade_min_distance = 960.0
 distance_fade_max_distance = 480.0
 
 [sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_44t5l"]
-height_offset = 0.5
-density = 10.0
-material_override = SubResource("StandardMaterial3D_xsniu")
 generated_type = 1
+height_offset = 0.5
+material_override = SubResource("StandardMaterial3D_xsniu")
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 128.0
 
 [sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_2cwyd"]
 name = "Ground"
@@ -112,6 +122,7 @@ shadow_enabled = true
 data_directory = "res://terrain_data"
 material = SubResource("Terrain3DMaterial_4gww6")
 assets = SubResource("Terrain3DAssets_nl4w6")
+collision_shape_size = 40
 top_level = true
 metadata/_edit_lock_ = true
 
@@ -162,7 +173,7 @@ font_size = 85
 horizontal_alignment = 0
 
 [node name="Container1" parent="." instance=ExtResource("9_62qbh")]
-transform = Transform3D(0.749661, 0, -0.661822, 0, 1, 0, 0.661822, 0, 0.749661, 88.1749, 2.16035, 92.5299)
+transform = Transform3D(0.749661, 0, -0.661822, 0, 1, 0, 0.661822, 0, 0.749661, 88.618, 2.21111, 92.7228)
 
 [node name="Cylinder1" type="RigidBody3D" parent="."]
 transform = Transform3D(0.937962, 0, -0.346739, 0, 1, 0, 0.346739, 0, 0.937962, 123.211, 0.20891, 124.135)
