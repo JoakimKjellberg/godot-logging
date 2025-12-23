@@ -1,20 +1,14 @@
-[gd_scene load_steps=20 format=3 uid="uid://csho3odogd80l"]
+[gd_scene load_steps=19 format=3 uid="uid://csho3odogd80l"]
 
-[ext_resource type="Script" path="res://levels/scripts/level_2.gd" id="1_ft14e"]
+[ext_resource type="Script" uid="uid://bf6xqheasnd75" path="res://levels/scripts/level_2.gd" id="1_ft14e"]
 [ext_resource type="PackedScene" uid="uid://bg3db4duhens6" path="res://vehicles/truck - semi.tscn" id="2_ronts"]
-[ext_resource type="Script" path="res://vehicles/scripts/vehicle.gd" id="3_mdlw8"]
-[ext_resource type="Texture2D" uid="uid://c5drepx8txl33" path="res://icon.svg" id="4_246ub"]
+[ext_resource type="Script" uid="uid://ck1q183rjscmm" path="res://vehicles/scripts/vehicle.gd" id="3_mdlw8"]
+[ext_resource type="Material" uid="uid://cpkks64phwsgf" path="res://materials/M_rock23_tp_custom.tres" id="4_ilhis"]
 [ext_resource type="PackedScene" uid="uid://dftgbrixmu1d8" path="res://vehicles/crane.tscn" id="5_htkis"]
 [ext_resource type="PackedScene" uid="uid://bexa7ampy4gn1" path="res://objects/container1.tscn" id="6_8udnd"]
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_hv1ov"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_ep78u"]
 size = Vector2(50, 50)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cs14d"]
-albedo_texture = ExtResource("4_246ub")
-albedo_texture_force_srgb = true
-uv1_triplanar = true
-uv2_triplanar = true
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_28a24"]
 size = Vector3(50, 0.175, 50)
@@ -62,9 +56,9 @@ brake_force_max_X = 60.0
 
 [node name="ground-StaticBody3D" type="StaticBody3D" parent="."]
 
-[node name="ground" type="CSGMesh3D" parent="ground-StaticBody3D"]
-mesh = SubResource("PlaneMesh_hv1ov")
-material = SubResource("StandardMaterial3D_cs14d")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ground-StaticBody3D"]
+mesh = SubResource("PlaneMesh_ep78u")
+surface_material_override/0 = ExtResource("4_ilhis")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ground-StaticBody3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)

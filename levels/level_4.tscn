@@ -1,20 +1,14 @@
-[gd_scene load_steps=14 format=3 uid="uid://b1of542xf8put"]
+[gd_scene load_steps=13 format=3 uid="uid://b1of542xf8put"]
 
-[ext_resource type="Script" path="res://levels/scripts/level_4.gd" id="1_3psmv"]
+[ext_resource type="Script" uid="uid://lob3nmv03pcf" path="res://levels/scripts/level_4.gd" id="1_3psmv"]
 [ext_resource type="PackedScene" uid="uid://bg3db4duhens6" path="res://vehicles/truck - semi.tscn" id="2_dik8g"]
-[ext_resource type="Script" path="res://vehicles/scripts/vehicle.gd" id="3_rx80b"]
-[ext_resource type="Texture2D" uid="uid://c5drepx8txl33" path="res://icon.svg" id="4_qowqp"]
+[ext_resource type="Script" uid="uid://ck1q183rjscmm" path="res://vehicles/scripts/vehicle.gd" id="3_rx80b"]
 [ext_resource type="PackedScene" uid="uid://c20f2lq1dl7e7" path="res://vehicles/trailer - covered.tscn" id="5_c0ic8"]
-[ext_resource type="Script" path="res://vehicles/scripts/trailer.gd" id="5_kabcv"]
+[ext_resource type="Script" uid="uid://b75i0o5lumym0" path="res://vehicles/scripts/trailer.gd" id="5_kabcv"]
+[ext_resource type="Material" uid="uid://cpkks64phwsgf" path="res://materials/M_rock23_tp_custom.tres" id="6_hokjj"]
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_hv1ov"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_0fd8o"]
 size = Vector2(50, 50)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cs14d"]
-albedo_texture = ExtResource("4_qowqp")
-albedo_texture_force_srgb = true
-uv1_triplanar = true
-uv2_triplanar = true
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_28a24"]
 size = Vector3(50, 0.175, 50)
@@ -50,9 +44,9 @@ script = ExtResource("5_kabcv")
 
 [node name="ground-StaticBody3D" type="StaticBody3D" parent="."]
 
-[node name="ground" type="CSGMesh3D" parent="ground-StaticBody3D"]
-mesh = SubResource("PlaneMesh_hv1ov")
-material = SubResource("StandardMaterial3D_cs14d")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ground-StaticBody3D"]
+mesh = SubResource("PlaneMesh_0fd8o")
+surface_material_override/0 = ExtResource("6_hokjj")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ground-StaticBody3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)

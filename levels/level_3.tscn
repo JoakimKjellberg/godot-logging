@@ -1,20 +1,14 @@
-[gd_scene load_steps=15 format=3 uid="uid://c0n6ko62sdmpj"]
+[gd_scene load_steps=14 format=3 uid="uid://c0n6ko62sdmpj"]
 
-[ext_resource type="Script" path="res://levels/scripts/level_3.gd" id="1_drw1s"]
-[ext_resource type="Texture2D" uid="uid://c5drepx8txl33" path="res://icon.svg" id="1_rii4u"]
+[ext_resource type="Script" uid="uid://pk6m10u6rifb" path="res://levels/scripts/level_3.gd" id="1_drw1s"]
 [ext_resource type="PackedScene" uid="uid://bqhj8dcb08ui2" path="res://vehicles/car.tscn" id="2_jb21k"]
-[ext_resource type="Script" path="res://vehicles/scripts/vehicle.gd" id="3_1al74"]
+[ext_resource type="Script" uid="uid://ck1q183rjscmm" path="res://vehicles/scripts/vehicle.gd" id="3_1al74"]
 [ext_resource type="PackedScene" uid="uid://jve6ndlmxd1a" path="res://vehicles/trailer - light.tscn" id="3_ll6o4"]
-[ext_resource type="Script" path="res://vehicles/scripts/trailer.gd" id="5_lh76c"]
+[ext_resource type="Script" uid="uid://b75i0o5lumym0" path="res://vehicles/scripts/trailer.gd" id="5_lh76c"]
+[ext_resource type="Material" uid="uid://cpkks64phwsgf" path="res://materials/M_rock23_tp_custom.tres" id="6_8l0e1"]
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_hv1ov"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_lfnxh"]
 size = Vector2(50, 50)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cs14d"]
-albedo_texture = ExtResource("1_rii4u")
-albedo_texture_force_srgb = true
-uv1_triplanar = true
-uv2_triplanar = true
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_28a24"]
 size = Vector3(50, 0.175, 50)
@@ -55,9 +49,9 @@ script = ExtResource("5_lh76c")
 
 [node name="ground-StaticBody3D" type="StaticBody3D" parent="."]
 
-[node name="ground" type="CSGMesh3D" parent="ground-StaticBody3D"]
-mesh = SubResource("PlaneMesh_hv1ov")
-material = SubResource("StandardMaterial3D_cs14d")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ground-StaticBody3D"]
+mesh = SubResource("PlaneMesh_lfnxh")
+surface_material_override/0 = ExtResource("6_8l0e1")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ground-StaticBody3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
@@ -138,6 +132,7 @@ path_interval_type = 0
 path_interval = 1.0
 path_simplify_angle = 0.0
 path_rotation = 2
+path_rotation_accurate = false
 path_local = false
 path_continuous_u = true
 path_u_distance = 1.0
@@ -153,6 +148,7 @@ path_interval_type = 0
 path_interval = 1.0
 path_simplify_angle = 0.0
 path_rotation = 2
+path_rotation_accurate = false
 path_local = false
 path_continuous_u = true
 path_u_distance = 1.0
@@ -168,6 +164,7 @@ path_interval_type = 0
 path_interval = 1.0
 path_simplify_angle = 0.0
 path_rotation = 2
+path_rotation_accurate = false
 path_local = false
 path_continuous_u = true
 path_u_distance = 1.0
