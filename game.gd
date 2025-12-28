@@ -61,7 +61,7 @@ func _process(delta_s: float) -> void:
 	# Make the camera follow the vehicle/object.
 	elif player_node:
 		# TODO: Decide if this should be used globally or not. Is currently also
-		#       set in "character.gd". It hides the mouse pointer.
+		#       set in "crane.gd". It hides the mouse pointer.
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 		
 		if hud.is_level_info_visible():
@@ -75,9 +75,14 @@ func _process(delta_s: float) -> void:
 		# plane.
 		var camera_pitch_factor = player_node.transform.basis.z.dot(camera_pivot.transform.basis.z)
 		
+		# The camera shall only be rotated together with the node if it is not a crane.
+		var node_rotation = player_node.rotation
+		if level.get_controlled_node() is Crane:
+			node_rotation = Vector3()
+		
 		camera_pivot.global_position = player_node.global_position
-		camera_pivot.rotation.x = lerp_angle(camera_pivot.rotation.x, camera_pitch_factor * player_node.rotation.x + camera_angle_offset.x, 3 * delta_s)
-		camera_pivot.rotation.y = lerp_angle(camera_pivot.rotation.y, player_node.rotation.y + deg_to_rad(180) + camera_angle_offset.y, 3 * delta_s)
+		camera_pivot.rotation.x = lerp_angle(camera_pivot.rotation.x, camera_pitch_factor * node_rotation.x + camera_angle_offset.x, 3 * delta_s)
+		camera_pivot.rotation.y = lerp_angle(camera_pivot.rotation.y, node_rotation.y + deg_to_rad(180) + camera_angle_offset.y, 3 * delta_s)
 		
 		# Reset the camera view after some time.
 		time_since_camera_adjusment_s += delta_s
@@ -103,10 +108,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		# A level has not yet been loaded (or not started), so there is no use checking events.
 		return
 	
+	var camera_control_enabled = level.get_vehicle() or \
+		(level.get_controlled_node() is Crane and Input.is_action_pressed("camera_free_look"))
+	
 	# Using this function for checking mouse movement allows for fetching the
 	# relative movement.
 	# TODO: Modify getting of the input to allow for remapping of keys.
-	if event is InputEventMouseMotion:
+	if camera_control_enabled and event is InputEventMouseMotion:
 		camera_angle_offset.x -= event.relative.y * MOUSE_SENSITIVITY
 		camera_angle_offset.y -= event.relative.x * MOUSE_SENSITIVITY
 		# Prevent the camera from rotating too far up or down.
@@ -115,10 +123,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		camera_angle_offset.y = wrap(camera_angle_offset.y, -PI, PI)
 		
 		time_since_camera_adjusment_s = 0
-	
-	# TODO: Consider adding camera control for cranes as well.
-	if level.get_controlled_node() is Crane:
-		camera_angle_offset = Vector3(-0.5, PI/4, 0)
 
 func _on_level_finished():
 	print("Level finished!")

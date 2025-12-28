@@ -42,7 +42,7 @@ func _physics_process(delta: float) -> void:
 	var input = Vector3.ZERO
 	var input_length = 0.0
 	var input_toggle_attach = false
-	if player_in_control:
+	if player_in_control and not Input.is_action_pressed("camera_free_look"):
 		input.x = clamp(-Input.get_last_mouse_velocity().x * 0.005, -1, 1)
 		input.y = clamp(Input.get_last_mouse_velocity().y * 0.005, -1, 1)
 		input.z = Input.get_axis("accelerate", "decelerate")
@@ -100,9 +100,8 @@ func on_protection_zone_entered(body: Node3D):
 		restore_last_safe_values = true
 
 # Sets the material overlay of all the body's meshes to highlight it.
-func highlight_body(body: RigidBody3D, colors: Array[Color]):
+func highlight_body(body: RigidBody3D, _colors: Array[Color]):
 	last_highlighted_body = body
-	var i = 0
 	for mesh in body.find_children("*", "MeshInstance3D"):
 		mesh.material_overlay = xray_material
 
@@ -111,7 +110,6 @@ func restore_highlight_body():
 	if not last_highlighted_body:
 		return
 	
-	var i = 0
 	for mesh in last_highlighted_body.find_children("*", "MeshInstance3D"):
 		mesh.material_overlay = null
 	

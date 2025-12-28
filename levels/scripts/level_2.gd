@@ -24,7 +24,8 @@ func _process(delta_s: float) -> void:
 	if diff_rad != 0:
 		$Crane.global_rotation.y += diff_rad
 
-	# TODO: It would be nice if this was more generic across levels...
+	# TODO: It would be nice if this was more generic across levels... The "camera_angle_offset" in
+	#       game.gd should also be reset to zero when switching nodes like this.
 	if Input.is_action_just_pressed("change_vehicle"):
 		if vehicle_controlled == 0:
 			$Crane.set_in_control(true)
@@ -43,4 +44,6 @@ func name() -> String:
 
 # Returns the description for this level.
 func description() -> String:
-	return "Press Ctrl to switch between truck and crane.\nUse WSAD and the mouse to control the crane.\n\nMouse button 1 or Q attaches and releases the objects."
+	return "Press Ctrl to switch between truck and crane.\nUse WSAD and the mouse to control the crane.\n\n" + \
+		"Mouse button 1 or Q attaches and releases the objects.\n" + \
+		"Hold Mouse button 2 to control the camera."
