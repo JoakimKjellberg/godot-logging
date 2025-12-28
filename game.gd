@@ -99,8 +99,8 @@ func _process(delta_s: float) -> void:
 			hud.set_parking_brake(player_vehicle.get_parking_brake_applied())
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not level:
-		# A level has not yet been loaded, so there is no use checking events.
+	if not level or hud.is_level_info_visible():
+		# A level has not yet been loaded (or not started), so there is no use checking events.
 		return
 	
 	# Using this function for checking mouse movement allows for fetching the
