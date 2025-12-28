@@ -1,16 +1,16 @@
 [gd_scene load_steps=25 format=3 uid="uid://d0sjod1dkaa0h"]
 
 [ext_resource type="Texture2D" uid="uid://ddprscrpsofah" path="res://demo/assets/textures/ground037_alb_ht.png" id="1_wysn2"]
-[ext_resource type="Script" path="res://levels/scripts/terrain.gd" id="1_xgmjo"]
+[ext_resource type="Script" uid="uid://df36ave370ot" path="res://levels/scripts/terrain.gd" id="1_xgmjo"]
 [ext_resource type="Texture2D" uid="uid://c1ots7w6i0i1q" path="res://demo/assets/textures/ground037_nrm_rgh.png" id="2_cwi0j"]
 [ext_resource type="Texture2D" uid="uid://br7bfxcxh60df" path="res://demo/assets/textures/rock030_alb_ht.png" id="3_bbokg"]
 [ext_resource type="Texture2D" uid="uid://cr72kjil43vgj" path="res://demo/assets/textures/rock030_nrm_rgh.png" id="4_htntn"]
-[ext_resource type="Script" path="res://vehicles/scripts/vehicle.gd" id="7_fnhwe"]
+[ext_resource type="Script" uid="uid://ck1q183rjscmm" path="res://vehicles/scripts/vehicle.gd" id="7_fnhwe"]
 [ext_resource type="PackedScene" uid="uid://din4pekbeynmg" path="res://vehicles/car_pickup.tscn" id="7_x6mkr"]
 [ext_resource type="PackedScene" uid="uid://de2wwunatotlb" path="res://levels/goal_zone.tscn" id="8_nkkqf"]
 [ext_resource type="PackedScene" uid="uid://bexa7ampy4gn1" path="res://objects/container1.tscn" id="9_62qbh"]
 [ext_resource type="PackedScene" uid="uid://cpw2yn34l7ca7" path="res://objects/car_trailer.tscn" id="10_a3y1e"]
-[ext_resource type="Script" path="res://vehicles/scripts/trailer.gd" id="11_5osjh"]
+[ext_resource type="Script" uid="uid://b75i0o5lumym0" path="res://vehicles/scripts/trailer.gd" id="11_5osjh"]
 [ext_resource type="PackedScene" uid="uid://b2tlnlbkje5bg" path="res://objects/car_trailer_larger.tscn" id="12_dncbd"]
 
 [sub_resource type="Gradient" id="Gradient_pg1i3"]
@@ -30,9 +30,9 @@ domain_warp_fractal_lacunarity = 1.5
 domain_warp_fractal_gain = 1.0
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_w21nx"]
-seamless = true
-color_ramp = SubResource("Gradient_pg1i3")
 noise = SubResource("FastNoiseLite_34yar")
+color_ramp = SubResource("Gradient_pg1i3")
+seamless = true
 
 [sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_4gww6"]
 _shader_parameters = {
