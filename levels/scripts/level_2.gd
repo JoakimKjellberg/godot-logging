@@ -40,3 +40,7 @@ func _process(delta_s: float) -> void:
 # Returns the name of this level.
 func name() -> String:
 	return "Test 2"
+
+# Returns the description for this level.
+func description() -> String:
+	return "Press Ctrl to switch between truck and crane.\nUse WSAD and the mouse to control the crane.\n\nMouse button 1 or Q attaches and releases the objects."
