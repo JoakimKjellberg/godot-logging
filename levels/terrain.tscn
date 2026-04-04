@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://d0sjod1dkaa0h"]
+[gd_scene format=3 uid="uid://d0sjod1dkaa0h"]
 
 [ext_resource type="Texture2D" uid="uid://ddprscrpsofah" path="res://demo/assets/textures/ground037_alb_ht.png" id="1_wysn2"]
 [ext_resource type="Script" uid="uid://df36ave370ot" path="res://levels/scripts/terrain.gd" id="1_xgmjo"]
@@ -110,15 +110,15 @@ height = 0.4
 height = 0.4
 radius = 0.1
 
-[node name="Node3D" type="Node3D"]
+[node name="Node3D" type="Node3D" unique_id=1495035906]
 script = ExtResource("1_xgmjo")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1580946811]
 transform = Transform3D(-0.175367, -0.739622, 0.649774, 0, 0.660002, 0.751264, -0.984503, 0.131747, -0.115742, 0, 0, 0)
 light_energy = 0.5
 shadow_enabled = true
 
-[node name="Terrain3D" type="Terrain3D" parent="."]
+[node name="Terrain3D" type="Terrain3D" parent="." unique_id=1315021487]
 data_directory = "res://terrain_data"
 material = SubResource("Terrain3DMaterial_4gww6")
 assets = SubResource("Terrain3DAssets_nl4w6")
@@ -126,26 +126,26 @@ collision_shape_size = 40
 top_level = true
 metadata/_edit_lock_ = true
 
-[node name="GoalZoneCar" parent="." instance=ExtResource("8_nkkqf")]
+[node name="GoalZoneCar" parent="." unique_id=199361412 instance=ExtResource("8_nkkqf")]
 transform = Transform3D(0.735648, 0, -0.677364, 0, 1, 0, 0.677364, 0, 0.735648, 95.6589, 0.0269626, 93.7417)
 length = 7.135
 width = 4.155
 
-[node name="pickup_car_1" parent="." instance=ExtResource("7_x6mkr")]
+[node name="pickup_car_1" parent="." unique_id=357179010 instance=ExtResource("7_x6mkr")]
 transform = Transform3D(-0.879731, 0, -0.475471, 0, 1, 0, 0.475471, 0, -0.879731, 126.57, 5.10571, 147.646)
 script = ExtResource("7_fnhwe")
 engine_force_max_N = 3000.0
 brake_force_max_X = 60.0
 
-[node name="CarTrailer" parent="." instance=ExtResource("12_dncbd")]
+[node name="CarTrailer" parent="." unique_id=650596673 instance=ExtResource("12_dncbd")]
 transform = Transform3D(-0.777267, 0, -0.629171, 0, 1, 0, 0.629171, 0, -0.777267, 124.712, 0.666947, 126.011)
 script = ExtResource("11_5osjh")
 
-[node name="CarTrailer2" parent="." instance=ExtResource("10_a3y1e")]
+[node name="CarTrailer2" parent="." unique_id=1726531189 instance=ExtResource("10_a3y1e")]
 transform = Transform3D(-0.996981, 0, -0.0776414, 0, 1, 0, 0.0776414, 0, -0.996981, 120.748, 0.609298, 126.33)
 script = ExtResource("11_5osjh")
 
-[node name="Text1" type="Label3D" parent="."]
+[node name="Text1" type="Label3D" parent="." unique_id=1153544921]
 transform = Transform3D(0.460928, 0, 0.887438, 0, 1, 0, -0.887438, 0, 0.460928, 116.552, 7.4313, 146.873)
 text = "W - Accelerate
 S - Reverse / Brake
@@ -156,7 +156,7 @@ Space - Toggle parking brake
 font_size = 85
 horizontal_alignment = 0
 
-[node name="Text2" type="Label3D" parent="."]
+[node name="Text2" type="Label3D" parent="." unique_id=624211986]
 transform = Transform3D(0.546789, 0, 0.837271, 0, 1, 0, -0.837271, 0, 0.546789, 100.519, 3.97337, 118.592)
 text = "STOP!
 Notice how the gear box stays in Neutral
@@ -165,32 +165,32 @@ need to release S and press it again."
 font_size = 85
 horizontal_alignment = 0
 
-[node name="Text3" type="Label3D" parent="."]
+[node name="Text3" type="Label3D" parent="." unique_id=1210034198]
 transform = Transform3D(0.0764233, 0, -0.997076, 0, 1, 0, 0.997076, 0, 0.0764233, 125.965, 3.97337, 124.763)
 text = "And when reversing, W becomes the
 brake pedal."
 font_size = 85
 horizontal_alignment = 0
 
-[node name="Container1" parent="." instance=ExtResource("9_62qbh")]
+[node name="Container1" parent="." unique_id=1003561221 instance=ExtResource("9_62qbh")]
 transform = Transform3D(0.749661, 0, -0.661822, 0, 1, 0, 0.661822, 0, 0.749661, 88.618, 2.21111, 92.7228)
 
-[node name="Cylinder1" type="RigidBody3D" parent="."]
+[node name="Cylinder1" type="RigidBody3D" parent="." unique_id=430606625]
 transform = Transform3D(0.937962, 0, -0.346739, 0, 1, 0, 0.346739, 0, 0.937962, 123.211, 0.20891, 124.135)
 mass = 5.0
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cylinder1"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cylinder1" unique_id=1350512662]
 mesh = SubResource("CylinderMesh_kmdyy")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Cylinder1"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cylinder1" unique_id=1308143239]
 shape = SubResource("CylinderShape3D_s11up")
 
-[node name="Cylinder2" type="RigidBody3D" parent="."]
+[node name="Cylinder2" type="RigidBody3D" parent="." unique_id=751749057]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120.684, 0.20891, 125.593)
 mass = 5.0
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cylinder2"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cylinder2" unique_id=255774627]
 mesh = SubResource("CylinderMesh_kmdyy")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Cylinder2"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cylinder2" unique_id=2017571075]
 shape = SubResource("CylinderShape3D_s11up")

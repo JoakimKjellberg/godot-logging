@@ -1,4 +1,4 @@
-[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://cvxcjca0pvtd5"]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cvxcjca0pvtd5"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8q4yj"]
 render_priority = -1
