@@ -90,6 +90,10 @@ camera_free_look={
 
 3d_physics/layer_2="Trailer couplings"
 
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"
