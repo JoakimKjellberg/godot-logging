@@ -1,0 +1,88 @@
+class_name CraneRigid extends Node3D
+
+@onready var joint_base = $JointBase
+@onready var joint_arm1 = $JointArm1
+@onready var joint_arm2 = $JointArm2
+@onready var joint_claw_left = $JointClawLeft
+@onready var joint_claw_right = $JointClawRight
+
+@onready var start_angle_base_arm1 = angle_between_nodes_z($Base, $Arm1)
+@onready var start_angle_arm1_arm2 = angle_between_nodes_z($Arm1, $Arm2)
+# This angle is inverted because the left claw is rotated 180 deg around the Y axis.
+@onready var start_angle_claw_base_claw_left = -angle_between_nodes_x($ClawBase, $ClawLeft)
+@onready var start_angle_claw_base_claw_right = angle_between_nodes_x($ClawRight, $ClawBase)
+
+const ROT_SPEED_radps = deg_to_rad(40)
+const ROT_SPEED_ARM2_radps = ROT_SPEED_radps * 1.2
+const ROT_ACCELERATION_radps2 = deg_to_rad(100)
+const ROT_ACCELERATION_ARM2_radps2 = ROT_ACCELERATION_radps2 * 2
+var rot_velocities_radps = Vector3.ZERO # Just holds 3 velocities. Not a real vector.
+var player_in_control = false
+
+var temp_debug = false # Run in scene.
+
+func _ready() -> void:
+	set_in_control(temp_debug)
+	#print("start_angle_arm1_arm2: ", rad_to_deg(start_angle_arm1_arm2))
+	#print("start_angle_claw_base_claw_left: ", rad_to_deg(start_angle_claw_base_claw_left))
+
+func _physics_process(delta_s: float) -> void:
+	var input_base = 0.0
+	var input_arm1 = 0.0
+	var input_arm2 = 0.0
+	var input_claw = 0.0
+	
+	if player_in_control:
+		if not Input.is_action_pressed("camera_free_look"):
+			input_base = clamp(Input.get_last_mouse_velocity().x * 0.005, -1, 1)
+			input_arm1 = clamp(Input.get_last_mouse_velocity().y * 0.005, -1, 1)
+		input_arm2 = Input.get_axis("decelerate", "accelerate")
+		input_claw = Input.get_axis("turn_right", "turn_left")
+	
+	var acceleration_radps2 = ROT_ACCELERATION_radps2 * delta_s
+	update_hinge_joint_motor_velocity(joint_base, input_base * ROT_SPEED_radps, acceleration_radps2, 0, 0)
+	update_hinge_joint_motor_velocity(joint_arm1, input_arm1 * ROT_SPEED_radps, acceleration_radps2, angle_between_nodes_z($Base, $Arm1), start_angle_base_arm1)
+	update_hinge_joint_motor_velocity(joint_arm2, input_arm2 * ROT_SPEED_radps, acceleration_radps2, angle_between_nodes_z($Arm1, $Arm2), start_angle_arm1_arm2)
+	update_hinge_joint_motor_velocity(joint_claw_left, input_claw * ROT_SPEED_radps, acceleration_radps2, -angle_between_nodes_x($ClawBase, $ClawLeft), start_angle_claw_base_claw_left)
+	update_hinge_joint_motor_velocity(joint_claw_right, input_claw * ROT_SPEED_radps, acceleration_radps2, angle_between_nodes_x($ClawRight, $ClawBase), start_angle_claw_base_claw_right)
+
+func update_hinge_joint_motor_velocity(joint: HingeJoint3D, desired_velocity_radps: float, acceleration_radps2: float, current_angle_rad: float, start_angle_rad: float) -> void:
+	if joint.get_flag(HingeJoint3D.FLAG_USE_LIMIT):
+		var angle_rad = wrap(current_angle_rad - start_angle_rad, -PI, PI)
+		# TODO: What could be done is some slow-down-factor when approaching the limits.
+		var lower_rad = joint.get_param(HingeJoint3D.PARAM_LIMIT_LOWER)
+		var upper_rad = joint.get_param(HingeJoint3D.PARAM_LIMIT_UPPER)
+		var current_velocity_radps = joint.get_param(HingeJoint3D.PARAM_MOTOR_TARGET_VELOCITY)
+		# TODO: Using this margin is no good, but it gets the job done for now.
+		if (current_velocity_radps > 0 and angle_rad > (upper_rad - deg_to_rad(10))) \
+				or (current_velocity_radps < 0 and angle_rad < (lower_rad + deg_to_rad(10))):
+			desired_velocity_radps = 0
+		#if joint == joint_claw_left:
+		#if joint == joint_claw_right:
+		#if joint == joint_arm2:
+		#	print("vel: %.2f, angle %.2f, lower: %.2f, upper: %.2f" % [rad_to_deg(current_velocity_radps), rad_to_deg(angle_rad), rad_to_deg(lower_rad), rad_to_deg(upper_rad)])
+	
+	var target_velocity_radps = move_toward(joint.get_param(HingeJoint3D.PARAM_MOTOR_TARGET_VELOCITY), desired_velocity_radps, acceleration_radps2)
+	joint.set_param(HingeJoint3D.PARAM_MOTOR_TARGET_VELOCITY, target_velocity_radps)
+
+# If in_control is true, the player can control the crane.
+# TODO: Move this to some base class or similar... Interface??
+func set_in_control(in_control: bool):
+	player_in_control = in_control
+	
+	if in_control:
+		# Set to Captured in order to fetch the speed of the mouse, even if it would
+		# have hit the side of the screen. This also hides the mouse pointer.
+		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	else:
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+
+# Returns the angle between the two nodes, around their local Z axis.
+func angle_between_nodes_z(body_a: Node3D, body_b: Node3D) -> float:
+	var rel = body_a.global_transform.basis.inverse() * body_b.global_transform.basis
+	return atan2(-rel.y.x, rel.x.x)
+
+# Returns the angle between the two nodes, around their local X axis.
+func angle_between_nodes_x(body_a: Node3D, body_b: Node3D) -> float:
+	var rel = body_a.global_transform.basis.inverse() * body_b.global_transform.basis
+	return atan2(-rel.z.y, rel.y.y)

@@ -1,0 +1,225 @@
+[gd_scene format=3 uid="uid://krsahjabc03a"]
+
+[ext_resource type="Script" uid="uid://ypne04cr48c1" path="res://vehicles/scripts/crane_rigid.gd" id="1_peeey"]
+[ext_resource type="PackedScene" uid="uid://dik2x7xocaepl" path="res://vehicles/crane_claw.tscn" id="2_lhn1s"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wjs4e"]
+height = 0.15
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_peeey"]
+height = 0.15
+
+[sub_resource type="BoxMesh" id="BoxMesh_lhn1s"]
+size = Vector3(0.15, 1.4, 0.15)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_470q4"]
+size = Vector3(0.15, 1.4, 0.15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_q8lnd"]
+size = Vector3(0.15, 1.4, 0.15)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_74th4"]
+size = Vector3(0.15, 1.4, 0.15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_470q4"]
+size = Vector3(0.1, 0.05, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_peeey"]
+size = Vector3(0.1, 0.05, 0.1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_peeey"]
+top_radius = 0.085
+bottom_radius = 0.075
+height = 0.98
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_470q4"]
+height = 0.98
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_lhn1s"]
+height = 0.98
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_q8lnd"]
+height = 0.98
+radius = 0.08
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_peeey"]
+size = Vector2(6.785, 6.245)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x327o"]
+size = Vector3(6.785, 0.001, 6.245)
+
+[node name="CraneRigid" type="Node3D" unique_id=435457420]
+script = ExtResource("1_peeey")
+
+[node name="Base" type="RigidBody3D" parent="." unique_id=1803374156]
+mass = 75.0
+linear_damp = 2.0
+angular_damp = 2.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Base" unique_id=1075246652]
+mesh = SubResource("CylinderMesh_wjs4e")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Base" unique_id=1225014557]
+shape = SubResource("CylinderShape3D_peeey")
+
+[node name="Arm1" type="RigidBody3D" parent="." unique_id=1778335556]
+transform = Transform3D(0.76604444, -0.6427876, 0, 0.6427876, 0.76604444, 0, 0, 0, 1, -0.46112075, 0.7076472, 0)
+mass = 20.0
+gravity_scale = 25.0
+linear_damp = 2.0
+angular_damp = 2.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arm1" unique_id=1767651866]
+mesh = SubResource("BoxMesh_lhn1s")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arm1" unique_id=188924174]
+shape = SubResource("BoxShape3D_470q4")
+
+[node name="Arm2" type="RigidBody3D" parent="." unique_id=1041862382]
+transform = Transform3D(-0.20051363, 0.979691, 0, -0.979691, -0.20051363, 0, 0, 0, 1, -0.153, 1.231, 0)
+mass = 15.0
+linear_damp = 2.0
+angular_damp = 2.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arm2" unique_id=1670354677]
+mesh = SubResource("BoxMesh_q8lnd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arm2" unique_id=852125592]
+shape = SubResource("BoxShape3D_74th4")
+
+[node name="ClawBase" type="RigidBody3D" parent="." unique_id=1140934701]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52, 0.882, 0)
+mass = 3.0
+linear_damp = 2.0
+angular_damp = 2.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ClawBase" unique_id=1212783450]
+mesh = SubResource("BoxMesh_470q4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ClawBase" unique_id=1993202881]
+shape = SubResource("BoxShape3D_peeey")
+
+[node name="ClawLeft" parent="." unique_id=723022426 instance=ExtResource("2_lhn1s")]
+transform = Transform3D(-1, -2.2626676e-08, -8.444391e-08, 0, 0.9659257, -0.258819, 8.742278e-08, -0.258819, -0.9659257, 0.51, 0.844, -0.1)
+mass = 3.0
+linear_damp = 2.0
+angular_damp = 2.0
+
+[node name="ClawRight" parent="." unique_id=176479493 instance=ExtResource("2_lhn1s")]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, -0.25881904, 0, 0.25881904, 0.9659258, 0.53, 0.844, 0.1)
+mass = 3.0
+linear_damp = 2.0
+angular_damp = 2.0
+
+[node name="JointBase" type="HingeJoint3D" parent="." unique_id=1597909662]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.078534424, 0)
+node_b = NodePath("../Base")
+motor/enable = true
+motor/target_velocity = 0.0
+motor/max_impulse = 200.0
+
+[node name="JointArm1" type="HingeJoint3D" parent="." unique_id=845823243]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.12791869, 0)
+node_a = NodePath("../Base")
+node_b = NodePath("../Arm1")
+angular_limit/enable = true
+angular_limit/upper = 0.2617994
+angular_limit/lower = -1.3089969
+motor/enable = true
+motor/target_velocity = 0.0
+motor/max_impulse = 300.0
+
+[node name="JointArm2" type="HingeJoint3D" parent="." unique_id=1506685373]
+transform = Transform3D(-1.0000001, 0, -8.742278e-08, 0, 1.0000001, 0, 8.7422784e-08, 0, -1, -0.9124438, 1.3345071, 0)
+node_a = NodePath("../Arm1")
+node_b = NodePath("../Arm2")
+angular_limit/enable = true
+angular_limit/lower = -0.17453292
+motor/enable = true
+motor/target_velocity = 0.0
+motor/max_impulse = 200.0
+
+[node name="JointClawBase" type="Generic6DOFJoint3D" parent="." unique_id=806884072]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5211355, 1.0146214, 5.9604645e-08)
+node_a = NodePath("../Arm2")
+node_b = NodePath("../ClawBase")
+angular_limit_x/upper_angle = 0.5235988
+angular_limit_x/lower_angle = -0.5235988
+angular_limit_y/upper_angle = 0.5235988
+angular_limit_y/lower_angle = -0.5235988
+angular_limit_z/upper_angle = 0.7853982
+angular_limit_z/lower_angle = -0.7853982
+
+[node name="JointClawLeft" type="HingeJoint3D" parent="." unique_id=106827527]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.5255209, 0.8388123, 5.9604645e-08)
+node_a = NodePath("../ClawBase")
+node_b = NodePath("../ClawLeft")
+angular_limit/enable = true
+angular_limit/upper = 0.6981317
+angular_limit/lower = -0.34906584
+motor/enable = true
+motor/target_velocity = 0.0
+motor/max_impulse = 10.0
+
+[node name="JointClawRight" type="HingeJoint3D" parent="." unique_id=889664427]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.5255209, 0.8388123, 5.9604645e-08)
+node_a = NodePath("../ClawBase")
+node_b = NodePath("../ClawRight")
+angular_limit/enable = true
+angular_limit/upper = 0.61086524
+angular_limit/lower = -0.34906584
+motor/enable = true
+motor/target_velocity = 0.0
+motor/max_impulse = 10.0
+
+[node name="temp" type="Node3D" parent="." unique_id=163955628]
+
+[node name="Camera3D" type="Camera3D" parent="temp" unique_id=507661667]
+transform = Transform3D(0.31105796, -0.21863718, 0.9249004, 5.2184967e-09, 0.9731789, 0.23004973, -0.95039093, -0.07155879, 0.30271506, 1.5512798, 1.0725338, 0.54761624)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="temp" unique_id=1223295270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22352386, 2.6060312, -0.21763396)
+
+[node name="Log" type="RigidBody3D" parent="temp" unique_id=1453261960]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.026338458, 0.2693414, 0.31097606)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="temp/Log" unique_id=1910477248]
+transform = Transform3D(-0.00872653, -0.9999619, 0, 0.9999619, -0.00872653, 0, 0, 0, 1, 0.60537195, 0.39350605, -0.3067158)
+mesh = SubResource("CylinderMesh_peeey")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="temp/Log" unique_id=1086304359]
+transform = Transform3D(-0.00872653, -0.9999619, 0, 0.9999619, -0.00872653, 0, 0, 0, 1, 0.60537195, 0.39350605, -0.28016472)
+shape = SubResource("CylinderShape3D_470q4")
+
+[node name="Log2" type="RigidBody3D" parent="temp" unique_id=1239167626]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008562505, -1.6238201, -0.587353)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="temp/Log2" unique_id=535785495]
+transform = Transform3D(-0.007788696, -0.89249676, 0.4509866, 0.9999619, -0.00872653, 0, 0.003935548, 0.45096943, 0.89253074, 0.7189237, 1.6850092, -0.28016472)
+mesh = SubResource("CylinderMesh_peeey")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="temp/Log2" unique_id=1930647223]
+transform = Transform3D(-0.007788696, -0.89249676, 0.4509866, 0.9999619, -0.00872653, 0, 0.003935548, 0.45096943, 0.89253074, 0.7189237, 1.6850092, -0.28016472)
+shape = SubResource("CylinderShape3D_lhn1s")
+
+[node name="Log3" type="RigidBody3D" parent="temp" unique_id=38231311]
+transform = Transform3D(0.8182809, 0.15643448, -0.5531227, -0.12960297, 0.98768836, 0.08760603, 0.5600174, 0, 0.82848084, -1.63832, -0.041199684, -0.074873894)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="temp/Log3" unique_id=234394024]
+transform = Transform3D(-0.00872653, -0.9999619, 0, 0.9999619, -0.00872653, 0, 0, 0, 1, 0.60537195, 0.39350605, -0.28016472)
+mesh = SubResource("CylinderMesh_peeey")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="temp/Log3" unique_id=1842339840]
+transform = Transform3D(-0.00872653, -0.9999619, 0, 0.9999619, -0.00872653, 0, 0, 0, 1, 0.60537195, 0.39350605, -0.28016472)
+shape = SubResource("CylinderShape3D_q8lnd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="temp" unique_id=414373434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.112087846, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="temp/StaticBody3D" unique_id=1144045224]
+mesh = SubResource("PlaneMesh_peeey")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="temp/StaticBody3D" unique_id=1747147833]
+shape = SubResource("BoxShape3D_x327o")
