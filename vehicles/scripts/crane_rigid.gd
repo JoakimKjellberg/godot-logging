@@ -19,12 +19,8 @@ const ROT_ACCELERATION_ARM2_radps2 = ROT_ACCELERATION_radps2 * 2
 var rot_velocities_radps = Vector3.ZERO # Just holds 3 velocities. Not a real vector.
 var player_in_control = false
 
-var temp_debug = false # Run in scene.
-
 func _ready() -> void:
-	set_in_control(temp_debug)
-	#print("start_angle_arm1_arm2: ", rad_to_deg(start_angle_arm1_arm2))
-	#print("start_angle_claw_base_claw_left: ", rad_to_deg(start_angle_claw_base_claw_left))
+	pass
 
 func _physics_process(delta_s: float) -> void:
 	var input_base = 0.0
@@ -57,10 +53,6 @@ func update_hinge_joint_motor_velocity(joint: HingeJoint3D, desired_velocity_rad
 		if (current_velocity_radps > 0 and angle_rad > (upper_rad - deg_to_rad(10))) \
 				or (current_velocity_radps < 0 and angle_rad < (lower_rad + deg_to_rad(10))):
 			desired_velocity_radps = 0
-		#if joint == joint_claw_left:
-		#if joint == joint_claw_right:
-		#if joint == joint_arm2:
-		#	print("vel: %.2f, angle %.2f, lower: %.2f, upper: %.2f" % [rad_to_deg(current_velocity_radps), rad_to_deg(angle_rad), rad_to_deg(lower_rad), rad_to_deg(upper_rad)])
 	
 	var target_velocity_radps = move_toward(joint.get_param(HingeJoint3D.PARAM_MOTOR_TARGET_VELOCITY), desired_velocity_radps, acceleration_radps2)
 	joint.set_param(HingeJoint3D.PARAM_MOTOR_TARGET_VELOCITY, target_velocity_radps)
