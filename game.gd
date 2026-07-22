@@ -188,4 +188,4 @@ func set_player_node_in_control(in_control: bool):
 	if player_vehicle:
 		player_vehicle.set_in_control(in_control)
 	elif player_node:
-		(player_node as Crane).set_in_control(in_control)
+		(player_node as CraneRigid).set_in_control(in_control)

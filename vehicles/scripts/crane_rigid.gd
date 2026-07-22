@@ -1,6 +1,11 @@
 class_name CraneRigid extends Node3D
 
-@onready var joint_base = $JointBase
+## The object with which the base of the crane will be connected to and rotate
+## on top of.
+@export var connected_object: NodePath
+
+var joint_base: HingeJoint3D ## Created dynamically in the ready-function.
+@onready var base = $Base
 @onready var joint_arm1 = $JointArm1
 @onready var joint_arm2 = $JointArm2
 @onready var joint_claw_left = $JointClawLeft
@@ -20,7 +25,31 @@ var rot_velocities_radps = Vector3.ZERO # Just holds 3 velocities. Not a real ve
 var player_in_control = false
 
 func _ready() -> void:
-	pass
+	# The joint that connects the base to an object in the Level needs to live
+	# in that level. If the joint belongs to either the object or the crane
+	# itself, the behavior will be weird. This function creates the joint.
+	var parent = get_parent()
+	# TODO: No need to be error. The crane just isn't able to rotate, I guess...
+	if parent == null:
+		push_error("Crane has no parent; cannot create hinge joint.")
+		return
+	if get_node_or_null(connected_object) == null:
+		push_error("connected_object path did not resolve: %s" % connected_object)
+		return
+	
+	joint_base = HingeJoint3D.new()
+	# Place it at the cane's local origin in the parent's coordinate space.
+	joint_base.global_transform = global_transform
+	joint_base.rotate_object_local(Vector3(1, 0, 0), deg_to_rad(90))
+	joint_base.node_a = base.get_path()
+	joint_base.node_b = connected_object
+	joint_base.set_flag(HingeJoint3D.FLAG_ENABLE_MOTOR, true)
+	joint_base.set_flag(HingeJoint3D.FLAG_USE_LIMIT, false)
+	joint_base.set_param(HingeJoint3D.PARAM_MOTOR_MAX_IMPULSE, 200)
+	
+	# Need to defer. Adding of the node directly could make the parent refuse
+	# it, if it is busy with its own setup.
+	parent.call_deferred("add_child", joint_base)
 
 func _physics_process(delta_s: float) -> void:
 	var input_base = 0.0
@@ -36,7 +65,8 @@ func _physics_process(delta_s: float) -> void:
 		input_claw = Input.get_axis("turn_right", "turn_left")
 	
 	var acceleration_radps2 = ROT_ACCELERATION_radps2 * delta_s
-	update_hinge_joint_motor_velocity(joint_base, input_base * ROT_SPEED_radps, acceleration_radps2, 0, 0)
+	if joint_base:
+		update_hinge_joint_motor_velocity(joint_base, input_base * ROT_SPEED_radps, acceleration_radps2, 0, 0)
 	update_hinge_joint_motor_velocity(joint_arm1, input_arm1 * ROT_SPEED_radps, acceleration_radps2, angle_between_nodes_z($Base, $Arm1), start_angle_base_arm1)
 	update_hinge_joint_motor_velocity(joint_arm2, input_arm2 * ROT_SPEED_radps, acceleration_radps2, angle_between_nodes_z($Arm1, $Arm2), start_angle_arm1_arm2)
 	update_hinge_joint_motor_velocity(joint_claw_left, input_claw * ROT_SPEED_radps, acceleration_radps2, -angle_between_nodes_x($ClawBase, $ClawLeft), start_angle_claw_base_claw_left)

@@ -1,5 +1,9 @@
 extends Level
 
+@onready var truck = $"truck-VehicleBody3D"
+@onready var truck_load_position =$"truck-VehicleBody3D/LoadPosition"
+@onready var crane = $CraneRigid
+
 var vehicle_controlled = 0
 var truck_rotation_y = 0 # The rotation in the previous frame.
 
@@ -7,36 +11,25 @@ var truck_rotation_y = 0 # The rotation in the previous frame.
 func _ready() -> void:
 	super()
 	print("This is Level 2")
-	truck_rotation_y = $"truck-VehicleBody3D".global_rotation.y
+	truck_rotation_y = truck.global_rotation.y
 
 # Called every frame. 'delta_s' is the elapsed time since the previous frame.
 func _process(delta_s: float) -> void:
 	super(delta_s)
-	
-	# Make the crane follow the truck.
-	$Crane.global_position = $"truck-VehicleBody3D/LoadPosition".global_position
-	# Copy only x and z rotation. y is copied below.
-	$Crane.global_rotation.x = $"truck-VehicleBody3D/LoadPosition".global_rotation.x
-	$Crane.global_rotation.z = $"truck-VehicleBody3D/LoadPosition".global_rotation.z
-
-	var diff_rad = $"truck-VehicleBody3D".global_rotation.y - truck_rotation_y
-	truck_rotation_y = $"truck-VehicleBody3D".global_rotation.y
-	if diff_rad != 0:
-		$Crane.global_rotation.y += diff_rad
 
 	# TODO: It would be nice if this was more generic across levels... The "camera_angle_offset" in
 	#       game.gd should also be reset to zero when switching nodes like this.
 	if Input.is_action_just_pressed("change_vehicle"):
 		if vehicle_controlled == 0:
-			$Crane.set_in_control(true)
-			$"truck-VehicleBody3D".set_in_control(false)
+			crane.set_in_control(true)
+			truck.set_in_control(false)
 			vehicle_controlled = 1
-			_controlled_node = $Crane
+			_controlled_node = crane
 		else:
-			$Crane.set_in_control(false)
-			$"truck-VehicleBody3D".set_in_control(true)
+			crane.set_in_control(false)
+			truck.set_in_control(true)
 			vehicle_controlled = 0
-			_controlled_node = $"truck-VehicleBody3D"
+			_controlled_node = truck
 
 # Returns the name of this level.
 func name() -> String:

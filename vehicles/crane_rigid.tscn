@@ -90,13 +90,6 @@ mass = 3.0
 linear_damp = 2.0
 angular_damp = 2.0
 
-[node name="JointBase" type="HingeJoint3D" parent="." unique_id=1597909662]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.078534424, 0)
-node_b = NodePath("../Base")
-motor/enable = true
-motor/target_velocity = 0.0
-motor/max_impulse = 200.0
-
 [node name="JointArm1" type="HingeJoint3D" parent="." unique_id=845823243]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.12791869, 0)
 node_a = NodePath("../Base")

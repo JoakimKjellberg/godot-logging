@@ -72,8 +72,10 @@ func get_all_controllable_nodes() -> Array[Node]:
 	# anything more.
 	var nodes = find_children("", "Vehicle", false)
 	nodes.append_array(find_children("", "Trailer", false))
-	# All character bodies, by definition, are (should be) controlled by the
-	# player.
-	nodes.append_array(find_children("", "CharacterBody3D", true))
+	
+	var cranes = find_children("", "CraneRigid", false)
+	for crane in cranes:
+		nodes.append_array(crane.get_children())
+		print("Children: ", crane.get_children())
 	
 	return nodes
