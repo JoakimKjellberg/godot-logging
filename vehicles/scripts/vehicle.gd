@@ -14,7 +14,7 @@ const STANDSTILL_SPEED_mps = 0.1
 # TODO: Find out what value this brake is to be given in.
 @export var brake_force_max_X: float = 30 ## Unit is still unkown!
 
-var player_in_control = true
+var player_in_control = false
 var gear = Gear.NEUTRAL
 var p_brake_applied = true
 #var trailer_coupling: Area3D

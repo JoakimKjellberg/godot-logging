@@ -70,13 +70,12 @@ func _process(delta_s: float) -> void:
 		if hud.is_level_info_visible():
 			if Input.is_action_just_pressed("hand_brake"):
 				hud.hide_level_info()
+		elif Input.is_action_just_pressed("change_vehicle"):
+			level.enable_controls_for_active_node(false)
+			level.switch_active_node()
+			level.enable_controls_for_active_node(true)
 		else:
-			if Input.is_action_just_pressed("change_vehicle"):
-				level.enable_controls_for_active_node(false)
-				level.switch_active_node()
-				level.enable_controls_for_active_node(true)
-		
-		level.enable_controls_for_active_node(not hud.is_level_info_visible())
+			level.enable_controls_for_active_node(true)
 		
 		# Make sure the camera pitch follows the vehicle only in the vehicle's
 		# Z direction. This will however cause the camera's horizontal rotation
