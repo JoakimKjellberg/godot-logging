@@ -48,6 +48,21 @@ layout_mode = 2
 text = "Description"
 autowrap_mode = 3
 
+[node name="GameHints" type="Node2D" parent="HUD" unique_id=1391997186]
+
+[node name="Background" type="ColorRect" parent="HUD/GameHints" unique_id=406178109]
+offset_right = 151.0
+offset_bottom = 65.0
+color = Color(0, 0, 0, 0.3254902)
+
+[node name="Restart" type="Label" parent="HUD/GameHints" unique_id=854663777]
+offset_left = 9.0
+offset_top = 7.0
+offset_right = 138.0
+offset_bottom = 56.0
+text = "Restart [R]
+Skip level [Enter]"
+
 [node name="BackgroundGearAndSpeed" type="ColorRect" parent="HUD" unique_id=1682377581]
 offset_left = 1016.0
 offset_top = 576.0

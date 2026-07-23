@@ -41,6 +41,9 @@ func _process(delta_s: float) -> void:
 	if Input.is_action_just_pressed("change_level"):
 		play_finish_animation = false # Make sure this is reset, in case it was set.
 		load_next_level()
+	elif Input.is_action_just_pressed("restart"):
+		play_finish_animation = false # Make sure this is reset, in case it was set.
+		reload_level()
 	
 	var player_node = level.get_active_node() # null if there is no active node.
 	var player_vehicle = level.get_active_vehicle() # null if the active node is not a vehicle.
