@@ -6,8 +6,8 @@ var goal_zone: GoalZone
 func _ready() -> void:
 	super()
 	goal_zone = $GoalZoneCar
-	goal_zone.set_partial_function(func(): return goal_zone.overlaps(get_vehicle()))
-	goal_zone.set_complete_function(func(): return goal_zone.fully_contains(get_vehicle()))
+	goal_zone.set_partial_function(func(): return goal_zone.overlaps(get_active_vehicle()))
+	goal_zone.set_complete_function(func(): return goal_zone.fully_contains(get_active_vehicle()))
 	print("This is Level TERRAIN 2(!)")
 
 # Called every frame. 'delta_s' is the elapsed time since the previous frame.
@@ -25,5 +25,5 @@ func description() -> String:
 # Returns true when all goals of this level has been achieved.
 func success() -> bool:
 	return (goal_zone.get_success_level() == GoalZone.SuccessLevel.COMPLETE and \
-		get_vehicle().get_parking_brake_applied() and \
-		get_vehicle().get_active_gear() == Vehicle.Gear.NEUTRAL)
+		get_active_vehicle().get_parking_brake_applied() and \
+		get_active_vehicle().get_active_gear() == Vehicle.Gear.NEUTRAL)

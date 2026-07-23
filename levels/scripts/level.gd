@@ -11,14 +11,14 @@ signal level_failed # Emitted when the objectives of the level have failed.
 
 var _success_prev = false
 var _fail_prev = false
-var _controlled_node : Node3D
+var _active_node : Node3D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	# Find the vehicle in this level.
 	for child in get_children():
 		if child is Vehicle:
-			_controlled_node = child
+			_active_node = child
 			break
 
 	print("New level ready")
@@ -53,29 +53,54 @@ func success() -> bool:
 func fail() -> bool:
 	return false
 
-# Returns the node which the player currently controlles. If no node is being
-# controlled, null is returned.
-func get_controlled_node() -> Node3D:
-	return _controlled_node
+# Allows the user to control the currently active node.
+func enable_controls_for_active_node(enable: bool) -> void:
+	_active_node.set_in_control(enable)
 
-# Returns the controlled node as a vehicle, if it is a vehicle. Otherwise, null
-# is returned.
-func get_vehicle() -> Vehicle:
-	if _controlled_node is Vehicle:
-		return _controlled_node as Vehicle
+# Returns the node which the player is currently focused on. If no node is
+# active, null is returned.
+func get_active_node() -> Node3D:
+	return _active_node
+
+# Returns the active node as a vehicle, if it is a vehicle. Otherwise, null is
+# returned.
+func get_active_vehicle() -> Vehicle:
+	if _active_node is Vehicle:
+		return _active_node as Vehicle
 	return null
 
-# Returns all nodes which the player can "use", such as vehicles, trailers and
-# cranes.
+# Returns all nodes which the player can control, such as vehicles and cranes.
 func get_all_controllable_nodes() -> Array[Node]:
-	# Recursive search is not needed in most cases, since it won't find
-	# anything more.
+	var nodes = find_children("", "Vehicle", false)
+	nodes.append_array(find_children("", "CraneRigid", false))
+	
+	return nodes
+
+# Returns all nodes which the player can "use", such as vehicles, trailers and
+# cranes. Including their sub-components, which could potentially collide with
+# the camera's spring arm and should therefore be ignored.
+func get_all_camera_ignored_nodes() -> Array[Node]:
 	var nodes = find_children("", "Vehicle", false)
 	nodes.append_array(find_children("", "Trailer", false))
 	
 	var cranes = find_children("", "CraneRigid", false)
 	for crane in cranes:
 		nodes.append_array(crane.get_children())
-		print("Children: ", crane.get_children())
 	
 	return nodes
+
+# Switches control to the next controllable node in the list.
+func switch_active_node() -> void:
+	var controllable_nodes = get_all_controllable_nodes()
+	assert(len(controllable_nodes) > 0, "There are no controllable nodes in this level.")
+	
+	# Find the next node in the list.
+	var new_node_index = 0
+	for i in range(len(controllable_nodes)):
+		var node = controllable_nodes[i]
+		if node == _active_node:
+			new_node_index = wrapi(i + 1, 0, len(controllable_nodes))
+			break
+	
+	# Update the active node.
+	_active_node = controllable_nodes[new_node_index]

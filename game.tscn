@@ -1,72 +1,72 @@
-[gd_scene load_steps=3 format=3 uid="uid://cqy4xidsjuxei"]
+[gd_scene format=3 uid="uid://cqy4xidsjuxei"]
 
-[ext_resource type="Script" path="res://game.gd" id="1_g81kw"]
-[ext_resource type="Script" path="res://ui/scripts/hud.gd" id="2_hokqe"]
+[ext_resource type="Script" uid="uid://bk5hice0e3r6i" path="res://game.gd" id="1_g81kw"]
+[ext_resource type="Script" uid="uid://dy18thd3x5eyn" path="res://ui/scripts/hud.gd" id="2_hokqe"]
 
-[node name="game" type="Node3D"]
+[node name="game" type="Node3D" unique_id=762659390]
 script = ExtResource("1_g81kw")
 
-[node name="CameraPivot" type="Node3D" parent="."]
+[node name="CameraPivot" type="Node3D" parent="." unique_id=1281539197]
 
-[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot"]
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot" unique_id=1373625043]
 spring_length = 7.0
 
-[node name="Camera" type="Camera3D" parent="CameraPivot/SpringArm3D"]
+[node name="Camera" type="Camera3D" parent="CameraPivot/SpringArm3D" unique_id=2092059199]
 
-[node name="HUD" type="CanvasLayer" parent="."]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=673973068]
 script = ExtResource("2_hokqe")
 
-[node name="LevelInfo" type="Node2D" parent="HUD"]
+[node name="LevelInfo" type="Node2D" parent="HUD" unique_id=234474909]
 
-[node name="BackgroundLevelInfo" type="ColorRect" parent="HUD/LevelInfo"]
+[node name="BackgroundLevelInfo" type="ColorRect" parent="HUD/LevelInfo" unique_id=749155944]
 offset_left = 403.0
 offset_top = 184.0
 offset_right = 849.0
 offset_bottom = 424.0
 color = Color(0, 0, 0, 0.32549)
 
-[node name="MarginContainer1" type="MarginContainer" parent="HUD/LevelInfo"]
+[node name="MarginContainer1" type="MarginContainer" parent="HUD/LevelInfo" unique_id=1012232739]
 offset_left = 527.0
 offset_top = 211.0
 offset_right = 732.0
 offset_bottom = 235.0
 
-[node name="Level" type="Label" parent="HUD/LevelInfo/MarginContainer1"]
+[node name="Level" type="Label" parent="HUD/LevelInfo/MarginContainer1" unique_id=849185436]
 layout_mode = 2
 text = "Level X"
 horizontal_alignment = 1
 
-[node name="MarginContainer3" type="MarginContainer" parent="HUD/LevelInfo"]
+[node name="MarginContainer3" type="MarginContainer" parent="HUD/LevelInfo" unique_id=1584869827]
 offset_left = 438.0
 offset_top = 244.0
 offset_right = 822.0
 offset_bottom = 390.0
 
-[node name="Description" type="Label" parent="HUD/LevelInfo/MarginContainer3"]
+[node name="Description" type="Label" parent="HUD/LevelInfo/MarginContainer3" unique_id=1369344890]
 custom_minimum_size = Vector2(0, 130)
 layout_mode = 2
 text = "Description"
 autowrap_mode = 3
 
-[node name="BackgroundGearAndSpeed" type="ColorRect" parent="HUD"]
+[node name="BackgroundGearAndSpeed" type="ColorRect" parent="HUD" unique_id=1682377581]
 offset_left = 1016.0
 offset_top = 576.0
 offset_right = 1152.0
 offset_bottom = 648.0
 color = Color(0, 0, 0, 0.32549)
 
-[node name="MarginContainer2" type="MarginContainer" parent="HUD"]
+[node name="MarginContainer2" type="MarginContainer" parent="HUD" unique_id=69605206]
 offset_left = 1016.0
 offset_top = 624.0
 offset_right = 1096.0
 offset_bottom = 648.0
 
-[node name="Speed" type="Label" parent="HUD/MarginContainer2"]
+[node name="Speed" type="Label" parent="HUD/MarginContainer2" unique_id=336179605]
 layout_mode = 2
 text = "000 km/h"
 horizontal_alignment = 2
 
-[node name="GearDrive" type="Label" parent="HUD"]
+[node name="GearDrive" type="Label" parent="HUD" unique_id=1133266746]
 offset_left = 1128.0
 offset_top = 576.0
 offset_right = 1152.0
@@ -74,7 +74,7 @@ offset_bottom = 599.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "D"
 
-[node name="GearNeutral" type="Label" parent="HUD"]
+[node name="GearNeutral" type="Label" parent="HUD" unique_id=2096222107]
 offset_left = 1128.0
 offset_top = 600.0
 offset_right = 1152.0
@@ -82,7 +82,7 @@ offset_bottom = 623.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "N"
 
-[node name="GearReverse" type="Label" parent="HUD"]
+[node name="GearReverse" type="Label" parent="HUD" unique_id=492127716]
 offset_left = 1128.0
 offset_top = 624.0
 offset_right = 1152.0
@@ -90,7 +90,7 @@ offset_bottom = 647.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "R"
 
-[node name="ParkingBrake" type="Label" parent="HUD"]
+[node name="ParkingBrake" type="Label" parent="HUD" unique_id=294095162]
 offset_left = 1096.0
 offset_top = 576.0
 offset_right = 1120.0
@@ -98,7 +98,7 @@ offset_bottom = 599.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "(P)"
 
-[node name="AutoBrake" type="Label" parent="HUD"]
+[node name="AutoBrake" type="Label" parent="HUD" unique_id=1651622250]
 offset_left = 1096.0
 offset_top = 600.0
 offset_right = 1120.0

@@ -88,7 +88,6 @@ func update_hinge_joint_motor_velocity(joint: HingeJoint3D, desired_velocity_rad
 	joint.set_param(HingeJoint3D.PARAM_MOTOR_TARGET_VELOCITY, target_velocity_radps)
 
 # If in_control is true, the player can control the crane.
-# TODO: Move this to some base class or similar... Interface??
 func set_in_control(in_control: bool):
 	player_in_control = in_control
 	
@@ -98,6 +97,11 @@ func set_in_control(in_control: bool):
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	else:
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+
+# Returns the global position of where to point the camera.
+# Since the root node is a Node3D, it does not move when the rigid bodies move.
+func get_camera_pivot() -> Vector3:
+	return base.global_position
 
 # Returns the angle between the two nodes, around their local Z axis.
 func angle_between_nodes_z(body_a: Node3D, body_b: Node3D) -> float:

@@ -105,6 +105,5 @@ func get_parking_brake_applied() -> bool:
 	return p_brake_applied
 
 # If in_control is true, the player can control the crane.
-# TODO: Move this to some base class or similar... Interface??
 func set_in_control(in_control: bool):
 	player_in_control = in_control

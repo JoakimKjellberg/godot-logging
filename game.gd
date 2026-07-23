@@ -42,8 +42,8 @@ func _process(delta_s: float) -> void:
 		play_finish_animation = false # Make sure this is reset, in case it was set.
 		load_next_level()
 	
-	var player_node = level.get_controlled_node() # null if the player is not in control.
-	var player_vehicle = level.get_vehicle() # null if the player_node is not a vehicle.
+	var player_node = level.get_active_node() # null if there is no active node.
+	var player_vehicle = level.get_active_vehicle() # null if the active node is not a vehicle.
 	
 	if play_finish_animation:
 		camera_pivot.rotation.x = lerp_angle(camera_pivot.rotation.x, CAMERA_FINISH_ANIMATION_ANGLE_X_rad, 1 * delta_s)
@@ -61,13 +61,19 @@ func _process(delta_s: float) -> void:
 	# Make the camera follow the vehicle/object.
 	elif player_node:
 		# TODO: Decide if this should be used globally or not. Is currently also
-		#       set in "crane.gd". It hides the mouse pointer.
+		#       set in "crane.gd" and "crane_rigid.gd". It hides the mouse pointer.
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 		
 		if hud.is_level_info_visible():
 			if Input.is_action_just_pressed("hand_brake"):
 				hud.hide_level_info()
-		set_player_node_in_control(not hud.is_level_info_visible())
+		else:
+			if Input.is_action_just_pressed("change_vehicle"):
+				level.enable_controls_for_active_node(false)
+				level.switch_active_node()
+				level.enable_controls_for_active_node(true)
+		
+		level.enable_controls_for_active_node(not hud.is_level_info_visible())
 		
 		# Make sure the camera pitch follows the vehicle only in the vehicle's
 		# Z direction. This will however cause the camera's horizontal rotation
@@ -75,12 +81,18 @@ func _process(delta_s: float) -> void:
 		# plane.
 		var camera_pitch_factor = player_node.transform.basis.z.dot(camera_pivot.transform.basis.z)
 		
-		# The camera shall only be rotated together with the node if it is not a crane.
+		# The camera shall only be rotated together with the node if it is a vehicle.
 		var node_rotation = player_node.rotation
-		if level.get_controlled_node() is Crane:
+		if level.get_active_node() and not level.get_active_vehicle():
 			node_rotation = Vector3()
 		
-		camera_pivot.global_position = player_node.global_position
+		# Make the camera follow the object.
+		var pivot_pos = player_node.global_position
+		if player_node.has_method("get_camera_pivot"):
+			pivot_pos = player_node.get_camera_pivot()
+		camera_pivot.global_position = pivot_pos
+		
+		# Smoothly rotate the camera when the object is rotated.
 		camera_pivot.rotation.x = lerp_angle(camera_pivot.rotation.x, camera_pitch_factor * node_rotation.x + camera_angle_offset.x, 3 * delta_s)
 		camera_pivot.rotation.y = lerp_angle(camera_pivot.rotation.y, node_rotation.y + deg_to_rad(180) + camera_angle_offset.y, 3 * delta_s)
 		
@@ -108,8 +120,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		# A level has not yet been loaded (or not started), so there is no use checking events.
 		return
 	
-	var camera_control_enabled = level.get_vehicle() or \
-		(level.get_controlled_node() is Crane and Input.is_action_pressed("camera_free_look"))
+	var camera_control_enabled = level.get_active_vehicle() or \
+		(level.get_active_node() and Input.is_action_pressed("camera_free_look"))
 	
 	# Using this function for checking mouse movement allows for fetching the
 	# relative movement.
@@ -175,17 +187,5 @@ func load_next_level() -> void:
 	# objects.
 	# First, clear the ones from the previous level.
 	camera_arm.clear_excluded_objects()
-	for node in level.get_all_controllable_nodes():
+	for node in level.get_all_camera_ignored_nodes():
 		camera_arm.add_excluded_object(node)
-
-# Sets the player node to be in control.
-# Use this to stop the node/vehicle/crane from being controlled by input actions
-# from the player.
-func set_player_node_in_control(in_control: bool):
-	var player_node = level.get_controlled_node() # null if the player is not in control.
-	var player_vehicle = level.get_vehicle() # null if the player_node is not a vehicle.
-	
-	if player_vehicle:
-		player_vehicle.set_in_control(in_control)
-	elif player_node:
-		(player_node as CraneRigid).set_in_control(in_control)

@@ -83,7 +83,6 @@ func _physics_process(delta: float) -> void:
 		restore_highlight_body()
 
 # If in_control is true, the player can control the crane.
-# TODO: Move this to some base class or similar... Interface??
 func set_in_control(in_control: bool):
 	player_in_control = in_control
 	
