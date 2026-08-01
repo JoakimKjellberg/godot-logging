@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://b1of542xf8put"]
+[gd_scene format=3 uid="uid://b1of542xf8put"]
 
 [ext_resource type="Script" uid="uid://lob3nmv03pcf" path="res://levels/scripts/level_4.gd" id="1_3psmv"]
 [ext_resource type="PackedScene" uid="uid://bg3db4duhens6" path="res://vehicles/truck - semi.tscn" id="2_dik8g"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://c20f2lq1dl7e7" path="res://vehicles/trailer - covered.tscn" id="5_c0ic8"]
 [ext_resource type="Script" uid="uid://b75i0o5lumym0" path="res://vehicles/scripts/trailer.gd" id="5_kabcv"]
 [ext_resource type="Material" uid="uid://cpkks64phwsgf" path="res://materials/M_rock23_tp_custom.tres" id="6_hokjj"]
+[ext_resource type="PackedScene" uid="uid://vjnffskq88w" path="res://vehicles/trailer_two-axles.tscn" id="7_0fd8o"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_0fd8o"]
 size = Vector2(50, 50)
@@ -25,80 +26,85 @@ size = Vector3(3, 0.165, 3)
 [sub_resource type="BoxMesh" id="BoxMesh_c0kxr"]
 size = Vector3(3, 0.15, 3)
 
-[node name="level4" type="Node3D"]
+[node name="level4" type="Node3D" unique_id=907007760]
 script = ExtResource("1_3psmv")
 
-[node name="OmniLight3D" type="DirectionalLight3D" parent="."]
+[node name="OmniLight3D" type="DirectionalLight3D" parent="." unique_id=1309591094]
 transform = Transform3D(-0.462785, 0.88647, 3.7229e-07, 0.858705, 0.44829, 0.248318, 0.220126, 0.114918, -0.968679, 0, 23.8603, 0)
 light_energy = 9.081
 
-[node name="truck-VehicleBody3D" parent="." instance=ExtResource("2_dik8g")]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.09625, 1, 1.55888)
+[node name="truck-VehicleBody3D" parent="." unique_id=2145137992 instance=ExtResource("2_dik8g")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -1.4788411, 0.77141833, 1.55888)
 script = ExtResource("3_rx80b")
 engine_force_max_N = 15000.0
 brake_force_max_X = 350.0
 
-[node name="trailer-VehicleBody3D" parent="." instance=ExtResource("5_c0ic8")]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -10.8906, 1.49612, 1.53301)
+[node name="trailer-VehicleBody3D" parent="." unique_id=1876550431 instance=ExtResource("5_c0ic8")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -10.8906, 1.49612, -3.566605)
 script = ExtResource("5_kabcv")
 
-[node name="ground-StaticBody3D" type="StaticBody3D" parent="."]
+[node name="trailer2" parent="." unique_id=2109070857 instance=ExtResource("7_0fd8o")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -11.611691, 2.065125, 1.5415835)
+script = ExtResource("5_kabcv")
+hinge_connection = NodePath("../truck-VehicleBody3D")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="ground-StaticBody3D"]
+[node name="ground-StaticBody3D" type="StaticBody3D" parent="." unique_id=954592893]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ground-StaticBody3D" unique_id=1978431401]
 mesh = SubResource("PlaneMesh_0fd8o")
 surface_material_override/0 = ExtResource("6_hokjj")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ground-StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ground-StaticBody3D" unique_id=785764544]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 shape = SubResource("BoxShape3D_28a24")
 
-[node name="log-StaticBody3D" type="StaticBody3D" parent="."]
+[node name="log-StaticBody3D" type="StaticBody3D" parent="." unique_id=1498140325]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 10.1001, -0.299412, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="log-StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="log-StaticBody3D" unique_id=2041925247]
 shape = SubResource("CylinderShape3D_4wfsi")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="log-StaticBody3D/CollisionShape3D"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="log-StaticBody3D/CollisionShape3D" unique_id=2020035831]
 mesh = SubResource("CylinderMesh_6jbxc")
 
-[node name="log2-StaticBody3D" type="StaticBody3D" parent="."]
+[node name="log2-StaticBody3D" type="StaticBody3D" parent="." unique_id=902103572]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 11.8775, -0.299412, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="log2-StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="log2-StaticBody3D" unique_id=308019965]
 shape = SubResource("CylinderShape3D_4wfsi")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="log2-StaticBody3D/CollisionShape3D"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="log2-StaticBody3D/CollisionShape3D" unique_id=1772351968]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.19864e-09, 0)
 mesh = SubResource("CylinderMesh_6jbxc")
 
-[node name="log3-StaticBody3D" type="StaticBody3D" parent="."]
+[node name="log3-StaticBody3D" type="StaticBody3D" parent="." unique_id=950489552]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 13.3875, -0.299412, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="log3-StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="log3-StaticBody3D" unique_id=218955296]
 shape = SubResource("CylinderShape3D_4wfsi")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="log3-StaticBody3D/CollisionShape3D"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="log3-StaticBody3D/CollisionShape3D" unique_id=247014472]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.19864e-09, 0)
 mesh = SubResource("CylinderMesh_6jbxc")
 
-[node name="log4-StaticBody3D" type="StaticBody3D" parent="."]
+[node name="log4-StaticBody3D" type="StaticBody3D" parent="." unique_id=1705744612]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 15.2902, -0.299412, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="log4-StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="log4-StaticBody3D" unique_id=257788716]
 shape = SubResource("CylinderShape3D_4wfsi")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="log4-StaticBody3D/CollisionShape3D"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="log4-StaticBody3D/CollisionShape3D" unique_id=1077765776]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.19864e-09, 0)
 mesh = SubResource("CylinderMesh_6jbxc")
 
-[node name="jump-StaticBody3D" type="StaticBody3D" parent="."]
+[node name="jump-StaticBody3D" type="StaticBody3D" parent="." unique_id=372141569]
 transform = Transform3D(0.861255, -0.282384, 0.422492, 0.311556, 0.950228, 0, -0.401463, 0.13163, 0.906367, 8.83298, 0.436804, -4.04237)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="jump-StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="jump-StaticBody3D" unique_id=1466055634]
 transform = Transform3D(1, -1.86265e-08, -2.98023e-08, -3.72529e-09, 1, -7.45058e-09, 0, 0, 1, 0, 0, 0)
 shape = SubResource("BoxShape3D_y348j")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="jump-StaticBody3D/CollisionShape3D"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="jump-StaticBody3D/CollisionShape3D" unique_id=1835644971]
 transform = Transform3D(1, -4.09782e-08, -2.98023e-07, -7.45058e-09, 1, -1.49012e-08, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("BoxMesh_c0kxr")
 skeleton = NodePath("../..")
