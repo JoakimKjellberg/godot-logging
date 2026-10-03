@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://vjnffskq88w"]
 
+[ext_resource type="Script" uid="uid://b75i0o5lumym0" path="res://vehicles/scripts/trailer.gd" id="1_8jc00"]
 [ext_resource type="Texture2D" uid="uid://be6kkrw0ecnn" path="res://models/semi_trailer_freestanding/textures/Semi_trailer.tga_baseColor.png" id="1_l1mxl"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m2mt0"]
@@ -197,9 +198,12 @@ size = Vector3(0.20214844, 0.70092773, 0.17687988)
 [sub_resource type="BoxShape3D" id="BoxShape3D_jbleq"]
 size = Vector3(0.13641357, 0.70092773, 0.12423706)
 
-[node name="trailer_two-axles" type="VehicleBody3D" unique_id=2109070857]
+[node name="trailer_two-axles" type="VehicleBody3D" unique_id=2109070857 node_paths=PackedStringArray("trailer_coupling", "hinge_joint")]
 mass = 15000.0
 center_of_mass_mode = 1
+script = ExtResource("1_8jc00")
+trailer_coupling = NodePath("Coupling")
+hinge_joint = NodePath("HingeJoint3D")
 
 [node name="Object_3" type="Node3D" parent="." unique_id=133233690]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.0315828, 2.2609813)
@@ -231,7 +235,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25271, -1.4819679, -1.71143
 wheel_roll_influence = 0.5
 wheel_radius = 0.55
 wheel_friction_slip = 1.0
-suspension_stiffness = 100.0
+suspension_stiffness = 50.0
 suspension_max_force = 60000.0
 damping_compression = 3.0
 damping_relaxation = 3.0
@@ -245,7 +249,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3164858, -1.5028584, -3.134
 wheel_roll_influence = 0.5
 wheel_radius = 0.55
 wheel_friction_slip = 1.0
-suspension_stiffness = 100.0
+suspension_stiffness = 50.0
 suspension_max_force = 60000.0
 damping_compression = 3.0
 damping_relaxation = 3.0
@@ -259,7 +263,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2743992, -1.5028584, -1.71
 wheel_roll_influence = 0.5
 wheel_radius = 0.55
 wheel_friction_slip = 1.0
-suspension_stiffness = 100.0
+suspension_stiffness = 50.0
 suspension_max_force = 60000.0
 damping_compression = 3.0
 damping_relaxation = 3.0
@@ -273,7 +277,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2679675, -1.5028585, -3.13
 wheel_roll_influence = 0.5
 wheel_radius = 0.55
 wheel_friction_slip = 1.0
-suspension_stiffness = 100.0
+suspension_stiffness = 50.0
 suspension_max_force = 60000.0
 damping_compression = 3.0
 damping_relaxation = 3.0
