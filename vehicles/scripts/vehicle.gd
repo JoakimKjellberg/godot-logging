@@ -21,6 +21,8 @@ var p_brake_applied = true
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	add_to_group("vehicles")
+	
 	"""var trailer_coupling_path = "TrailerCoupling"
 	if has_node(trailer_coupling_path):
 		trailer_coupling = get_node(trailer_coupling_path)

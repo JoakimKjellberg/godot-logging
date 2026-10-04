@@ -190,7 +190,7 @@ height = 0.2
 size = Vector3(0.2, 0.2, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_75fyy"]
-size = Vector3(2.5474243, 2.581543, 13.529785)
+size = Vector3(2.5474243, 2.8894043, 13.529785)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_77ixm"]
 size = Vector3(0.20214844, 0.70092773, 0.17687988)
@@ -198,19 +198,33 @@ size = Vector3(0.20214844, 0.70092773, 0.17687988)
 [sub_resource type="BoxShape3D" id="BoxShape3D_jbleq"]
 size = Vector3(0.13641357, 0.70092773, 0.12423706)
 
-[node name="trailer_two-axles" type="VehicleBody3D" unique_id=2109070857 node_paths=PackedStringArray("trailer_coupling", "hinge_joint")]
-mass = 15000.0
+[sub_resource type="CylinderMesh" id="CylinderMesh_8jc00"]
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.7
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_evd5k"]
+top_radius = 0.195
+bottom_radius = 0.28
+height = 0.09
+
+[node name="TrailerTwoAxles" type="Node3D" unique_id=394710063]
+
+[node name="Body" type="VehicleBody3D" parent="." unique_id=2109070857 node_paths=PackedStringArray("trailer_coupling", "hinge_joint", "support_joint", "support_leg")]
+mass = 1500.0
 center_of_mass_mode = 1
 script = ExtResource("1_8jc00")
 trailer_coupling = NodePath("Coupling")
 hinge_joint = NodePath("HingeJoint3D")
+support_joint = NodePath("../SupportJoint")
+support_leg = NodePath("../SupportLeg")
 
-[node name="Object_3" type="Node3D" parent="." unique_id=133233690]
+[node name="Object_3" type="Node3D" parent="Body" unique_id=133233690]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.0315828, 2.2609813)
 
-[node name="Object_5" type="Node3D" parent="Object_3" unique_id=2089254768]
+[node name="Object_5" type="Node3D" parent="Body/Object_3" unique_id=2089254768]
 
-[node name="Skeleton3D" type="Skeleton3D" parent="Object_3" unique_id=1541272640]
+[node name="Skeleton3D" type="Skeleton3D" parent="Body/Object_3" unique_id=1541272640]
 bones/0/name = "_rootJoint"
 bones/0/parent = -1
 bones/0/rest = Transform3D(-0.99999, 2.78232e-10, 0.004491704, 1.7153463e-10, 1, -2.3754705e-08, -0.004491704, -2.3753696e-08, -0.99999, 0, 0, 0)
@@ -226,11 +240,11 @@ bones/1/position = Vector3(-4.336809e-19, 7.087422e-32, 5.551115e-17)
 bones/1/rotation = Quaternion(-0.70710665, -3.3421134e-08, -3.3421127e-08, 0.7071069)
 bones/1/scale = Vector3(1, 0.99999994, 0.99999994)
 
-[node name="Object_6" type="MeshInstance3D" parent="Object_3/Skeleton3D" unique_id=36072937]
+[node name="Object_6" type="MeshInstance3D" parent="Body/Object_3/Skeleton3D" unique_id=36072937]
 mesh = SubResource("ArrayMesh_yuqjp")
 skin = SubResource("Skin_3ssm6")
 
-[node name="wheel_rl1" type="VehicleWheel3D" parent="." unique_id=1788847501]
+[node name="wheel_rl1" type="VehicleWheel3D" parent="Body" unique_id=1788847501]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25271, -1.4819679, -1.7114387)
 wheel_roll_influence = 0.5
 wheel_radius = 0.55
@@ -240,11 +254,11 @@ suspension_max_force = 60000.0
 damping_compression = 3.0
 damping_relaxation = 3.0
 
-[node name="wheel_rl1" type="MeshInstance3D" parent="wheel_rl1" unique_id=1356022595]
+[node name="wheel_rl1" type="MeshInstance3D" parent="Body/wheel_rl1" unique_id=1356022595]
 mesh = SubResource("ArrayMesh_0cmsi")
 skeleton = NodePath("")
 
-[node name="wheel_rl2" type="VehicleWheel3D" parent="." unique_id=1616939065]
+[node name="wheel_rl2" type="VehicleWheel3D" parent="Body" unique_id=1616939065]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3164858, -1.5028584, -3.13402)
 wheel_roll_influence = 0.5
 wheel_radius = 0.55
@@ -254,11 +268,11 @@ suspension_max_force = 60000.0
 damping_compression = 3.0
 damping_relaxation = 3.0
 
-[node name="wheel_rl2" type="MeshInstance3D" parent="wheel_rl2" unique_id=606805992]
+[node name="wheel_rl2" type="MeshInstance3D" parent="Body/wheel_rl2" unique_id=606805992]
 mesh = SubResource("ArrayMesh_6h5hq")
 skeleton = NodePath("")
 
-[node name="wheel_rr1" type="VehicleWheel3D" parent="." unique_id=1930982671]
+[node name="wheel_rr1" type="VehicleWheel3D" parent="Body" unique_id=1930982671]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2743992, -1.5028584, -1.7136805)
 wheel_roll_influence = 0.5
 wheel_radius = 0.55
@@ -268,11 +282,11 @@ suspension_max_force = 60000.0
 damping_compression = 3.0
 damping_relaxation = 3.0
 
-[node name="wheel_rr1" type="MeshInstance3D" parent="wheel_rr1" unique_id=915642468]
+[node name="wheel_rr1" type="MeshInstance3D" parent="Body/wheel_rr1" unique_id=915642468]
 mesh = SubResource("ArrayMesh_turuf")
 skeleton = NodePath("")
 
-[node name="wheel_rr2" type="VehicleWheel3D" parent="." unique_id=1586853443]
+[node name="wheel_rr2" type="VehicleWheel3D" parent="Body" unique_id=1586853443]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2679675, -1.5028585, -3.1388586)
 wheel_roll_influence = 0.5
 wheel_radius = 0.55
@@ -282,14 +296,14 @@ suspension_max_force = 60000.0
 damping_compression = 3.0
 damping_relaxation = 3.0
 
-[node name="wheel_rr2" type="MeshInstance3D" parent="wheel_rr2" unique_id=1398305631]
+[node name="wheel_rr2" type="MeshInstance3D" parent="Body/wheel_rr2" unique_id=1398305631]
 mesh = SubResource("ArrayMesh_7brm1")
 skeleton = NodePath("")
 
-[node name="RootNode" type="Node3D" parent="." unique_id=1302342229]
+[node name="RootNode" type="Node3D" parent="Body" unique_id=1302342229]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.0315828, 2.2609813)
 
-[node name="HingeJoint3D" type="Generic6DOFJoint3D" parent="." unique_id=1467336034]
+[node name="HingeJoint3D" type="Generic6DOFJoint3D" parent="Body" unique_id=1467336034]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -2.50094e-07, -0.81483245, 8.372784)
 node_a = NodePath("..")
 exclude_nodes_from_collision = false
@@ -297,33 +311,71 @@ angular_limit_x/enabled = false
 angular_limit_y/enabled = false
 angular_limit_z/enabled = false
 
-[node name="Coupling" type="Area3D" parent="." unique_id=1097124573]
+[node name="Coupling" type="Area3D" parent="Body" unique_id=1097124573]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.67282e-08, -0.8116628, 8.384424)
 collision_mask = 2
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Coupling" unique_id=2113774391]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Body/Coupling" unique_id=2113774391]
 mesh = SubResource("CylinderMesh_75fyy")
 skeleton = NodePath("")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Coupling" unique_id=718684488]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Body/Coupling" unique_id=718684488]
 shape = SubResource("BoxShape3D_v0ein")
 
-[node name="CargoCollision" type="CollisionShape3D" parent="." unique_id=1195286110]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0206604, 0.8773099, 2.261958)
+[node name="CargoCollision" type="CollisionShape3D" parent="Body" unique_id=1195286110]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0206604, 0.72337925, 2.261958)
 shape = SubResource("BoxShape3D_75fyy")
 
-[node name="SupportR1Collision" type="CollisionShape3D" parent="." unique_id=454592300]
+[node name="SupportR1Collision" type="CollisionShape3D" parent="Body" unique_id=454592300]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9613295, -1.154803, 6.0850077)
 shape = SubResource("BoxShape3D_77ixm")
 
-[node name="SupportR2Collision" type="CollisionShape3D" parent="." unique_id=435249318]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95739275, -1.2445831, 6.092103)
-shape = SubResource("BoxShape3D_jbleq")
-
-[node name="SupportL1Collision" type="CollisionShape3D" parent="." unique_id=1809275766]
+[node name="SupportL1Collision" type="CollisionShape3D" parent="Body" unique_id=1809275766]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.961, -1.154583, 6.084981)
 shape = SubResource("BoxShape3D_77ixm")
 
-[node name="SupportL2Collision" type="CollisionShape3D" parent="." unique_id=342658789]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.957, -1.2449987, 6.0919814)
+[node name="SupportJoint" type="Generic6DOFJoint3D" parent="." unique_id=1261495716]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3841858e-07, -1.225071, 6.1240463)
+node_a = NodePath("../Body")
+node_b = NodePath("../SupportLeg")
+linear_limit_x/softness = 0.1
+linear_limit_y/enabled = false
+linear_limit_z/softness = 0.1
+linear_motor_y/force_limit = 30000.0
+linear_spring_x/enabled = true
+linear_spring_x/stiffness = 10.0
+linear_spring_x/damping = 200.0
+linear_spring_y/enabled = true
+linear_spring_y/stiffness = 10.0
+linear_spring_y/damping = 200.0
+linear_spring_z/enabled = true
+linear_spring_z/stiffness = 10.0
+linear_spring_z/damping = 200.0
+
+[node name="SupportLeg" type="RigidBody3D" parent="." unique_id=1168508014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.053084463, -1.8141483, 6.10225)
+mass = 30.0
+
+[node name="SupportR2Collision" type="CollisionShape3D" parent="SupportLeg" unique_id=435249318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9043083, 0.11710751, -0.010147095)
 shape = SubResource("BoxShape3D_jbleq")
+
+[node name="SupportL2Collision" type="CollisionShape3D" parent="SupportLeg" unique_id=342658789]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0100845, 0.11669195, -0.010268688)
+shape = SubResource("BoxShape3D_jbleq")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SupportLeg" unique_id=306276632]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.92269707, 0.12923181, -0.027849197)
+mesh = SubResource("CylinderMesh_8jc00")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="SupportLeg" unique_id=1622070612]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.92269707, -0.17619634, -0.027849197)
+mesh = SubResource("CylinderMesh_evd5k")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="SupportLeg" unique_id=1798451723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9744421, 0.12923181, -0.027849197)
+mesh = SubResource("CylinderMesh_8jc00")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="SupportLeg" unique_id=1856917194]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9744421, -0.17619634, -0.027849197)
+mesh = SubResource("CylinderMesh_evd5k")

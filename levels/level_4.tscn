@@ -33,7 +33,7 @@ transform = Transform3D(-0.462785, 0.88647, 3.7229e-07, 0.858705, 0.44829, 0.248
 light_energy = 9.081
 
 [node name="truck-VehicleBody3D" parent="." unique_id=2145137992 instance=ExtResource("2_dik8g")]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -5.872136, 0.77141833, 1.55888)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.7261176, 0.77141833, 1.5671172)
 script = ExtResource("3_rx80b")
 engine_force_max_N = 15000.0
 brake_force_max_X = 350.0
@@ -42,8 +42,7 @@ brake_force_max_X = 350.0
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -15.2838955, 1.49612, -12.000076)
 
 [node name="trailer2" parent="." unique_id=2109070857 instance=ExtResource("7_0fd8o")]
-transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -16.004986, 2.065125, 1.5415835)
-hinge_connection = NodePath("../truck-VehicleBody3D")
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -16.004986, 2.2538548, 1.5415835)
 
 [node name="ground-StaticBody3D" type="StaticBody3D" parent="." unique_id=954592893]
 
@@ -111,10 +110,9 @@ mesh = SubResource("BoxMesh_c0kxr")
 skeleton = NodePath("../..")
 
 [node name="log5-StaticBody3D" type="StaticBody3D" parent="." unique_id=246558753]
-transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, -10.596029, -0.299412, 1.5174255)
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, -7.295616, 0.6225798, -2.881176)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="log5-StaticBody3D" unique_id=1940828044]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3932953, 0, 0)
 shape = SubResource("CylinderShape3D_4wfsi")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="log5-StaticBody3D/CollisionShape3D" unique_id=1552062854]

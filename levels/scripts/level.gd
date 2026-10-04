@@ -80,14 +80,8 @@ func get_all_controllable_nodes() -> Array[Node]:
 # cranes. Including their sub-components, which could potentially collide with
 # the camera's spring arm and should therefore be ignored.
 func get_all_camera_ignored_nodes() -> Array[Node]:
-	var nodes = find_children("", "Vehicle", false)
-	nodes.append_array(find_children("", "Trailer", false))
-	
-	var cranes = find_children("", "CraneRigid", false)
-	for crane in cranes:
-		nodes.append_array(crane.get_children())
-	
-	return nodes
+	return get_tree().get_nodes_in_group("vehicles")
+	return get_tree().get_nodes_in_group("trailers")
 
 # Switches control to the next controllable node in the list.
 func switch_active_node() -> void:

@@ -10,7 +10,6 @@
 [ext_resource type="PackedScene" uid="uid://de2wwunatotlb" path="res://levels/goal_zone.tscn" id="8_nkkqf"]
 [ext_resource type="PackedScene" uid="uid://bexa7ampy4gn1" path="res://objects/container1.tscn" id="9_62qbh"]
 [ext_resource type="PackedScene" uid="uid://cpw2yn34l7ca7" path="res://objects/car_trailer.tscn" id="10_a3y1e"]
-[ext_resource type="Script" uid="uid://b75i0o5lumym0" path="res://vehicles/scripts/trailer.gd" id="11_5osjh"]
 [ext_resource type="PackedScene" uid="uid://b2tlnlbkje5bg" path="res://objects/car_trailer_larger.tscn" id="12_dncbd"]
 
 [sub_resource type="Gradient" id="Gradient_pg1i3"]
@@ -139,11 +138,9 @@ brake_force_max_X = 60.0
 
 [node name="CarTrailer" parent="." unique_id=650596673 instance=ExtResource("12_dncbd")]
 transform = Transform3D(-0.777267, 0, -0.629171, 0, 1, 0, 0.629171, 0, -0.777267, 124.712, 0.666947, 126.011)
-script = ExtResource("11_5osjh")
 
 [node name="CarTrailer2" parent="." unique_id=1726531189 instance=ExtResource("10_a3y1e")]
-transform = Transform3D(-0.996981, 0, -0.0776414, 0, 1, 0, 0.0776414, 0, -0.996981, 120.748, 0.609298, 126.33)
-script = ExtResource("11_5osjh")
+transform = Transform3D(-0.996981, 0, -0.0776414, 0, 1, 0, 0.0776414, 0, -0.996981, 120.748, 0.52083147, 126.33)
 
 [node name="Text1" type="Label3D" parent="." unique_id=1153544921]
 transform = Transform3D(0.460928, 0, 0.887438, 0, 1, 0, -0.887438, 0, 0.460928, 116.552, 7.4313, 146.873)
@@ -183,14 +180,4 @@ mass = 5.0
 mesh = SubResource("CylinderMesh_kmdyy")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cylinder1" unique_id=1308143239]
-shape = SubResource("CylinderShape3D_s11up")
-
-[node name="Cylinder2" type="RigidBody3D" parent="." unique_id=751749057]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120.684, 0.20891, 125.593)
-mass = 5.0
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cylinder2" unique_id=255774627]
-mesh = SubResource("CylinderMesh_kmdyy")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Cylinder2" unique_id=2017571075]
 shape = SubResource("CylinderShape3D_s11up")

@@ -1,4 +1,6 @@
-[gd_scene load_steps=7 format=3 uid="uid://jve6ndlmxd1a"]
+[gd_scene format=3 uid="uid://jve6ndlmxd1a"]
+
+[ext_resource type="Script" uid="uid://b75i0o5lumym0" path="res://vehicles/scripts/trailer.gd" id="1_tgsh3"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dxo2a"]
 size = Vector3(0.2, 0.2, 0.2)
@@ -23,11 +25,15 @@ height = 0.25
 radial_segments = 8
 rings = 0
 
-[node name="trailer-VehicleBody3D" type="VehicleBody3D"]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -3.24, 1, 0)
-mass = 350.0
+[node name="TrailerLight" type="Node3D" unique_id=368688351]
 
-[node name="HingeJoint3D" type="Generic6DOFJoint3D" parent="."]
+[node name="Body" type="VehicleBody3D" parent="." unique_id=645803874 node_paths=PackedStringArray("trailer_coupling", "hinge_joint")]
+mass = 350.0
+script = ExtResource("1_tgsh3")
+trailer_coupling = NodePath("Coupling")
+hinge_joint = NodePath("HingeJoint3D")
+
+[node name="HingeJoint3D" type="Generic6DOFJoint3D" parent="Body" unique_id=1695449549]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -3.84763e-08, 0, 2.43123)
 node_a = NodePath("..")
 exclude_nodes_from_collision = false
@@ -35,29 +41,29 @@ angular_limit_x/enabled = false
 angular_limit_y/enabled = false
 angular_limit_z/enabled = false
 
-[node name="Coupling" type="Area3D" parent="."]
+[node name="Coupling" type="Area3D" parent="Body" unique_id=668843120]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.06009e-07, 0, 2.42521)
 collision_mask = 2
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Coupling"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Body/Coupling" unique_id=462634259]
 shape = SubResource("BoxShape3D_dxo2a")
 
-[node name="arm-CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="arm-CollisionShape3D" type="CollisionShape3D" parent="Body" unique_id=1982431137]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -3.84763e-08, 0, 1.99855)
 shape = SubResource("BoxShape3D_xr78y")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="arm-CollisionShape3D"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Body/arm-CollisionShape3D" unique_id=1376119947]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0588312, 0, 0)
 mesh = SubResource("BoxMesh_vfwwq")
 
-[node name="body-CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="body-CollisionShape3D" type="CollisionShape3D" parent="Body" unique_id=1076035208]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -3.84763e-08, 0, 0.117685)
 shape = SubResource("BoxShape3D_dppcr")
 
-[node name="CSGBox3D" type="CSGBox3D" parent="body-CollisionShape3D"]
+[node name="CSGBox3D" type="CSGBox3D" parent="Body/body-CollisionShape3D" unique_id=725937730]
 size = Vector3(3, 0.6, 1.6)
 
-[node name="rear-right-VehicleWheel3D" type="VehicleWheel3D" parent="."]
+[node name="rear-right-VehicleWheel3D" type="VehicleWheel3D" parent="Body" unique_id=614006712]
 transform = Transform3D(1, 0, 1.06581e-14, 0, 1, 0, -1.06581e-14, 0, 1, 0.941959, -0.243569, -0.0817492)
 wheel_radius = 0.4
 wheel_friction_slip = 5.0
@@ -66,11 +72,11 @@ suspension_stiffness = 50.0
 damping_compression = 3.0
 damping_relaxation = 3.0
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="rear-right-VehicleWheel3D"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Body/rear-right-VehicleWheel3D" unique_id=667566504]
 transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("CylinderMesh_4vnub")
 
-[node name="rear-left-VehicleWheel3D" type="VehicleWheel3D" parent="."]
+[node name="rear-left-VehicleWheel3D" type="VehicleWheel3D" parent="Body" unique_id=422657453]
 transform = Transform3D(1, 0, 1.06581e-14, 0, 1, 0, -1.06581e-14, 0, 1, -0.942, -0.244, -0.0817654)
 wheel_radius = 0.4
 wheel_friction_slip = 5.0
@@ -79,6 +85,6 @@ suspension_stiffness = 50.0
 damping_compression = 3.0
 damping_relaxation = 3.0
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="rear-left-VehicleWheel3D"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Body/rear-left-VehicleWheel3D" unique_id=70669499]
 transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("CylinderMesh_4vnub")
