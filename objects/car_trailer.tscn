@@ -355,10 +355,10 @@ collision_mask = 2
 transform = Transform3D(1, 0, 0, 0, 1, 2.68658e-16, 0, 2.68658e-16, 1, 0, 0, 0)
 shape = SubResource("BoxShape3D_5ip7a")
 
-[node name="Node3D" type="Node3D" parent="Body" unique_id=1223684979]
+[node name="LegHolder" type="Node3D" parent="Body" unique_id=1223684979]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04813865, -0.031816408, 0.80651295)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Body/Node3D" unique_id=2113457912]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Body/LegHolder" unique_id=2113457912]
 mesh = SubResource("CylinderMesh_xb4qn")
 surface_material_override/0 = ExtResource("6_ieekk")
 

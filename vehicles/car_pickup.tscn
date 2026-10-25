@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://din4pekbeynmg"]
+[gd_scene format=3 uid="uid://din4pekbeynmg"]
 
 [ext_resource type="PackedScene" uid="uid://cja3vwwj68xmy" path="res://models/pickup/pickup_car_1.blend" id="1_82kd1"]
 
@@ -8,18 +8,18 @@ size = Vector3(1.905, 0.885, 4.8)
 [sub_resource type="BoxShape3D" id="BoxShape3D_f4wla"]
 size = Vector3(0.5, 0.5, 0.5)
 
-[node name="pickup_car_1" instance=ExtResource("1_82kd1")]
+[node name="pickup_car_1" unique_id=1450923425 instance=ExtResource("1_82kd1")]
 mass = 2000.0
 center_of_mass_mode = 1
 center_of_mass = Vector3(0, 0.2, 0.4)
 
-[node name="CameraPosition" type="Marker3D" parent="." index="0"]
+[node name="CameraPosition" type="Marker3D" parent="." index="0" unique_id=71287139]
 transform = Transform3D(1, 0, 0, 0, 0.848048, 0.529919, 0, -0.529919, 0.848048, 0, 2.226, -6.217)
 
-[node name="Center of mass guide" type="Marker3D" parent="." index="1"]
+[node name="Center of mass guide" type="Marker3D" parent="." index="1" unique_id=1061375838]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0.4)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="2"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="2" unique_id=1839634799]
 transform = Transform3D(-1, 0, 1.50996e-07, 0, 1, 0, -1.50996e-07, 0, -1, 0, 0.692453, -0.002)
 shape = SubResource("BoxShape3D_qp30d")
 
@@ -66,10 +66,10 @@ suspension_max_force = 15000.0
 damping_compression = 3.0
 damping_relaxation = 3.0
 
-[node name="TrailerCoupling" type="Area3D" parent="." index="8"]
-transform = Transform3D(-1, 0, 1.50996e-07, 0, 1, 0, -1.50996e-07, 0, -1, -8.7258e-08, 0.188345, -2.54572)
+[node name="TrailerCoupling" type="Area3D" parent="." index="8" unique_id=106877996]
+transform = Transform3D(-1, 0, 1.50996e-07, 0, 1, 0, -1.50996e-07, 0, -1, -8.7258e-08, 0.11758767, -2.51999)
 collision_layer = 2
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="TrailerCoupling" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrailerCoupling" index="0" unique_id=1878658773]
 shape = SubResource("BoxShape3D_f4wla")
