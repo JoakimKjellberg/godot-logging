@@ -25,6 +25,8 @@ var rot_velocities_radps = Vector3.ZERO # Just holds 3 velocities. Not a real ve
 var player_in_control = false
 
 func _ready() -> void:
+	add_to_group("cranes")
+	
 	# The joint that connects the base to an object in the Level needs to live
 	# in that level. If the joint belongs to either the object or the crane
 	# itself, the behavior will be weird. This function creates the joint.

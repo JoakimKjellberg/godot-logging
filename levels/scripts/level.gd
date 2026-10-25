@@ -76,12 +76,24 @@ func get_all_controllable_nodes() -> Array[Node]:
 	
 	return nodes
 
-# Returns all nodes which the player can "use", such as vehicles, trailers and
-# cranes. Including their sub-components, which could potentially collide with
-# the camera's spring arm and should therefore be ignored.
-func get_all_camera_ignored_nodes() -> Array[Node]:
-	return get_tree().get_nodes_in_group("vehicles")
-	return get_tree().get_nodes_in_group("trailers")
+# Returns all physics bodies which make up vehicles, trailers and cranes, which
+# could potentially collide with the camera's spring arm and should therefore be
+# ignored.
+func get_all_camera_ignored_nodes() -> Array[PhysicsBody3D]:
+	var ignored: Array[PhysicsBody3D] = []
+
+	var nodes: Array[Node] = get_tree().get_nodes_in_group("vehicles")
+	nodes.append_array(get_tree().get_nodes_in_group("trailers"))
+	nodes.append_array(get_tree().get_nodes_in_group("cranes"))
+
+	for node in nodes:
+		if node is PhysicsBody3D:
+			ignored.append(node)
+
+		for child in node.find_children("*", "PhysicsBody3D", true, false):
+			ignored.append(child)
+
+	return ignored
 
 # Switches control to the next controllable node in the list.
 func switch_active_node() -> void:
