@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://jve6ndlmxd1a"]
 
 [ext_resource type="Script" uid="uid://b75i0o5lumym0" path="res://vehicles/scripts/trailer.gd" id="1_tgsh3"]
+[ext_resource type="Script" uid="uid://mk8j2sijep04" path="res://vehicles/scripts/trailer_physics.gd" id="2_wb80y"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dxo2a"]
 size = Vector3(0.2, 0.2, 0.2)
@@ -26,14 +27,13 @@ radial_segments = 8
 rings = 0
 
 [node name="TrailerLight" type="Node3D" unique_id=368688351]
-
-[node name="Body" type="VehicleBody3D" parent="." unique_id=645803874 node_paths=PackedStringArray("trailer_coupling", "hinge_joint")]
-mass = 350.0
 script = ExtResource("1_tgsh3")
-trailer_coupling = NodePath("Coupling")
-hinge_joint = NodePath("HingeJoint3D")
 
-[node name="HingeJoint3D" type="Generic6DOFJoint3D" parent="Body" unique_id=1695449549]
+[node name="Body" type="VehicleBody3D" parent="." unique_id=645803874]
+mass = 350.0
+script = ExtResource("2_wb80y")
+
+[node name="HingeJoint" type="Generic6DOFJoint3D" parent="Body" unique_id=1695449549]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -3.84763e-08, 0, 2.43123)
 node_a = NodePath("..")
 exclude_nodes_from_collision = false

@@ -1,26 +1,32 @@
 """
-Assign this script to a connectable trailer (VehicleBody3D). The VehicleBody3D
-should be inside a Node3D, which is the root of the scene.
+Assign this script to a connectable trailer (Node3D). Inside the Node3D, which is the root of the
+scene.
+
+Important: The body must have the trailer_physics.gd script assigned to it, in order for the call to
+'integrate_forces' to work.
 """
-class_name Trailer extends VehicleBody3D
+class_name Trailer extends Node3D
 
 enum support_direction {UP, DOWN, STOP}
 
-# TODO: Move hinge_connection to be exposed by the root node, so that it can be
-# connected or not depedning on the level.
 ## Path to the vehicle which this trailer is connected to. Leave empty if not connected.
 @export var hinge_connection : NodePath
+
 ## Detects when coupling should start. In order to only connect to vehicles'
 ## couplings, make sure this coupling only scans the collision layer which those
 ## couplings are in (Collision -> Mask).
-@export var trailer_coupling : Area3D
+@onready var trailer_coupling : Area3D = $Body/Coupling
 ## Joint that connects the trailer to the vehicle.
-@export var hinge_joint : Generic6DOFJoint3D
-## TODO
-@export var support_joint : Generic6DOFJoint3D # TODO: Is SlidingJoint3D enough?
-## TODO
-@export var support_leg : RigidBody3D
-
+@onready var hinge_joint : Generic6DOFJoint3D = $Body/HingeJoint
+## The leg that pushes the trailer up (Y direction) when not connected to
+## anything.
+@onready var support_leg : RigidBody3D = $SupportLeg
+## The joint that connects the support leg to the vehicle body. Must push down
+## in the Y direction.
+@onready var support_joint : Generic6DOFJoint3D = $SupportJoint # TODO: Is SlidingJoint3D enough?
+## The physics body that make up the trailer.
+@onready var body : VehicleBody3D = $Body
+## Relative position of the support leg.
 @onready var initial_support_height = get_support_height()
 
 var do_teleport_trailer_to_coupling_pos_next_tick = false
@@ -57,6 +63,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("toggle_connection"):
+		# TODO: Make this NOT trigger when the level hasn't started yet (info panel still showing).
 		start_decoupling()
 	
 	# Now that the trailer has been translated, it can be coupled with the vehicle.
@@ -93,7 +100,9 @@ func _physics_process(_delta: float) -> void:
 		support_joint.set_flag_y(Generic6DOFJoint3D.FLAG_ENABLE_LINEAR_MOTOR, true)
 		support_joint.set_param_y(Generic6DOFJoint3D.PARAM_LINEAR_MOTOR_TARGET_VELOCITY, speed_mps)
 
-func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
+# '_integrate_forces' is not available for Node3D, so this is a wrapper which must be called from
+# the VehicleBody3D child, that is the body of the trailer.
+func integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	if do_teleport_trailer_to_coupling_pos_next_tick:
 		var vehicle_coupling = get_node(hinge_connection).find_child("TrailerCoupling") as Area3D
 		print("distance: ", vehicle_coupling.global_position - trailer_coupling.global_position)
@@ -115,7 +124,7 @@ func couple_with_node(node: Node) -> void:
 	if not hinge_joint:
 		return
 	
-	hinge_joint.node_a = self.get_path()
+	hinge_joint.node_a = body.get_path()
 	hinge_joint.node_b = node.get_path()
 	
 	support_state = support_direction.UP
@@ -141,7 +150,7 @@ func get_support_height() -> float:
 	if not support_leg:
 		return 0
 	
-	var base_pos := self.global_transform.origin
+	var base_pos := body.global_transform.origin
 	var leg_pos := support_leg.global_transform.origin
-	var axis := self.global_transform.basis.y.normalized()
+	var axis := body.global_transform.basis.y.normalized()
 	return (leg_pos - base_pos).dot(axis)

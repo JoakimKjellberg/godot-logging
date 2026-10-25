@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://b75i0o5lumym0" path="res://vehicles/scripts/trailer.gd" id="1_hfd80"]
 [ext_resource type="PackedScene" uid="uid://cxngbsq5mlbpg" path="res://models/car_trailer/trailer_modified_saved.res" id="1_qer2d"]
 [ext_resource type="Texture2D" uid="uid://qpfob7ax7c3k" path="res://models/car_trailer/textures/DefaultMaterial_metallicRoughness.png" id="2_qer2d"]
+[ext_resource type="Script" uid="uid://mk8j2sijep04" path="res://vehicles/scripts/trailer_physics.gd" id="2_xb4qn"]
 [ext_resource type="Texture2D" uid="uid://cg45was2njr1j" path="res://models/car_trailer/textures/DefaultMaterial_normal.png" id="3_hfd80"]
 [ext_resource type="Material" uid="uid://cpkks64phwsgf" path="res://materials/M_rock23_tp_custom.tres" id="6_ieekk"]
 
@@ -251,16 +252,13 @@ bottom_radius = 0.03
 height = 0.4
 
 [node name="CarTrailer" type="Node3D" unique_id=1120339056]
+script = ExtResource("1_hfd80")
 
-[node name="Body" type="VehicleBody3D" parent="." unique_id=1576450852 node_paths=PackedStringArray("trailer_coupling", "hinge_joint", "support_joint", "support_leg")]
+[node name="Body" type="VehicleBody3D" parent="." unique_id=1576450852]
 mass = 280.0
 center_of_mass_mode = 1
 center_of_mass = Vector3(0, 0, -0.3)
-script = ExtResource("1_hfd80")
-trailer_coupling = NodePath("Coupling")
-hinge_joint = NodePath("HingeJoint")
-support_joint = NodePath("../SupportJoint")
-support_leg = NodePath("../SupportLeg")
+script = ExtResource("2_xb4qn")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Body" unique_id=484252379]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0.133587, -0.882023)

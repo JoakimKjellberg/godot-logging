@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c20f2lq1dl7e7"]
 
 [ext_resource type="Script" uid="uid://b75i0o5lumym0" path="res://vehicles/scripts/trailer.gd" id="1_2fafp"]
+[ext_resource type="Script" uid="uid://mk8j2sijep04" path="res://vehicles/scripts/trailer_physics.gd" id="2_bucfj"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_in8ic"]
 top_radius = 0.1
@@ -25,15 +26,14 @@ radial_segments = 8
 rings = 0
 
 [node name="TrailerCovered" type="Node3D" unique_id=854425168]
+script = ExtResource("1_2fafp")
 
-[node name="Body" type="VehicleBody3D" parent="." unique_id=1808800291 node_paths=PackedStringArray("trailer_coupling", "hinge_joint")]
+[node name="Body" type="VehicleBody3D" parent="." unique_id=1808800291]
 mass = 10000.0
 center_of_mass_mode = 1
-script = ExtResource("1_2fafp")
-trailer_coupling = NodePath("Coupling")
-hinge_joint = NodePath("HingeJoint3D")
+script = ExtResource("2_bucfj")
 
-[node name="HingeJoint3D" type="Generic6DOFJoint3D" parent="Body" unique_id=1926861058]
+[node name="HingeJoint" type="Generic6DOFJoint3D" parent="Body" unique_id=1926861058]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -2.50094e-07, -0.191502, 7.27247)
 node_a = NodePath("..")
 exclude_nodes_from_collision = false
