@@ -38,6 +38,9 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta_s: float) -> void:
+	if level == null:
+		return
+	
 	if Input.is_action_just_pressed("change_level"):
 		play_finish_animation = false # Make sure this is reset, in case it was set.
 		load_next_level()

@@ -33,3 +33,5 @@ ios.release = "res://addons/terrain_3d/bin/libterrain.ios.release.universal.dyli
 web.release.wasm32.nothreads = "res://addons/terrain_3d/bin/libterrain.web.release.wasm32.nothreads.wasm"
 web.release.wasm32.threads = "res://addons/terrain_3d/bin/libterrain.web.release.wasm32.threads.wasm"
 web.release.wasm64.threads = "res://addons/terrain_3d/bin/libterrain.web.release.wasm64.threads.wasm"
+
+web.debug.wasm32.nothreads = "res://addons/terrain_3d/bin/libterrain.web.release.wasm32.nothreads.wasm"
