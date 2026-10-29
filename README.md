@@ -16,8 +16,8 @@
   - Press "P" (Separate) and choose "Selection". In "Object Mode" it can be seen
     that these were now broken out to a separate object.
   - If one part was broken out to many objects (always easy to miss some
-    vertices), select the object and, with the mouse hovering in the 3D space
-    (important!), press Ctrl+J to join/merge them into one.
+    vertices), select the object (in Object Mode!) and, with the mouse hovering
+    in the 3D space (important!), press Ctrl+J to join/merge them into one.
   - Save and switch to Godot. Godot will detect the change and update the
     models.
   - To properly see all the sub-components of the model in Godot, right-click
@@ -42,5 +42,5 @@
     applied to the object's location because of this armature.
 - **TODO**: I have not yet solved the issue where the root node is imported as
   a Node3D instead of a VehicleBody3D. What I have done is to make the scene no
-  longer inherit from the model, but the problem is that updates to the model
-  aren't automatically added to the scene in Godot.
+  longer inherit from the model (Make Local), but the problem is that updates to
+  the model aren't automatically added to the scene in Godot.
