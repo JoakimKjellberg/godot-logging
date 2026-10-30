@@ -43,7 +43,7 @@ func _ready() -> void:
 	
 	print("Initial support height: ", initial_support_height)
 	
-	if hinge_connection:
+	if has_node(hinge_connection):
 		couple_with_node(get_node(hinge_connection))
 		print("Trailer connected")
 	else:
@@ -62,16 +62,19 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("toggle_connection"):
-		# TODO: Make this NOT trigger when the level hasn't started yet (info panel still showing).
+	if is_node_being_controlled(hinge_connection) and Input.is_action_just_pressed("toggle_connection"):
 		start_decoupling()
 	
 	# Now that the trailer has been translated, it can be coupled with the vehicle.
 	if do_couple_hinge_to_node_next_tick:
 		couple_with_node(get_node(hinge_connection))
 	
-	# TODO: Clean this up!
-	if has_node(hinge_connection) and not do_teleport_trailer_to_coupling_pos_next_tick and support_state == support_direction.DOWN and (not support_leg or support_leg.get_contact_count() > 0):
+	# A trailer with support leg is to be decoupled when its leg rests on something.
+	# If no support leg, it shall be decoupled directly.
+	if has_node(hinge_connection) and \
+			not do_teleport_trailer_to_coupling_pos_next_tick and \
+			support_state == support_direction.DOWN and \
+			(not support_leg or support_leg.get_contact_count() > 0):
 		decouple()
 
 func _physics_process(_delta: float) -> void:
@@ -144,6 +147,12 @@ func decouple() -> void:
 	
 	hinge_connection = NodePath()
 	#support_state = support_direction.DOWN
+
+# Returns true if the player is in control of the node.
+# TODO: This must be made "recursive" when trailers can connect to eachother.
+func is_node_being_controlled(node_path: NodePath) -> bool:
+	var node = get_node(node_path)
+	return node and node.has_method("is_player_in_control") and node.is_player_in_control()
 
 # Returns the distance between trailer and support leg.
 func get_support_height() -> float:

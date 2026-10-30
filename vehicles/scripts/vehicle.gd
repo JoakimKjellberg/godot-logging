@@ -106,6 +106,9 @@ func get_active_gear() -> Gear:
 func get_parking_brake_applied() -> bool:
 	return p_brake_applied
 
-# If in_control is true, the player can control the crane.
+# If in_control is true, the player can control the vehicle.
 func set_in_control(in_control: bool):
 	player_in_control = in_control
+
+func is_player_in_control() -> bool:
+	return player_in_control
