@@ -1,22 +1,28 @@
 [gd_scene format=3 uid="uid://bg3db4duhens6"]
 
+[ext_resource type="Material" uid="uid://clbrkfy4h5ujm" path="res://materials/black.tres" id="1_ut0pf"]
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_cxnxn"]
 size = Vector3(5.298, 0.6, 2.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bgcxq"]
 size = Vector3(2, 2.8, 2.5)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yr8ui"]
-albedo_color = Color(0.0253638, 0.0253638, 0.0253638, 1)
-
 [sub_resource type="CylinderMesh" id="CylinderMesh_4vnub"]
-material = SubResource("StandardMaterial3D_yr8ui")
+material = ExtResource("1_ut0pf")
 height = 0.385
 radial_segments = 10
 rings = 0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lqaed"]
-size = Vector3(0.5, 0.5, 0.5)
+size = Vector3(0.32978517, 0.1, 0.1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_787b7"]
+material = ExtResource("1_ut0pf")
+top_radius = 0.3
+bottom_radius = 0.3
+height = 0.1
+radial_segments = 5
 
 [node name="truck-VehicleBody3D" type="VehicleBody3D" unique_id=245416743]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.792, 1, 0)
@@ -104,9 +110,13 @@ transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 
 mesh = SubResource("CylinderMesh_4vnub")
 
 [node name="TrailerCoupling" type="Area3D" parent="." unique_id=306568298]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.83439e-08, 0.34179, -2.02107)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6617708e-08, 0.34178996, -1.2952594)
 collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TrailerCoupling" unique_id=2033813541]
 shape = SubResource("BoxShape3D_lqaed")
+
+[node name="TurnTable" type="MeshInstance3D" parent="." unique_id=1278563889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.614217e-08, 0.34324324, -1.2843832)
+mesh = SubResource("CylinderMesh_787b7")
