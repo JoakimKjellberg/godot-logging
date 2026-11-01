@@ -13,6 +13,11 @@
 
 [sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_g0sr8"]
 _shader_parameters = {
+&"auto_base_texture": 1,
+&"auto_height_reduction": null,
+&"auto_overlay_texture": 0,
+&"auto_shader": null,
+&"auto_slope": null,
 "bias_distance": 512.0,
 "blend_sharpness": 0.87,
 "depth_blur": 0.0,
@@ -25,6 +30,7 @@ _shader_parameters = {
 &"private": null,
 &"region_blend": null
 }
+auto_shader_enabled = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xsniu"]
 transparency = 4
