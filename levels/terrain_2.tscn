@@ -1,62 +1,30 @@
-[gd_scene load_steps=18 format=3 uid="uid://sjiogiq0sv2v"]
+[gd_scene format=3 uid="uid://sjiogiq0sv2v"]
 
-[ext_resource type="Script" path="res://levels/scripts/terrain_2.gd" id="1_w45k4"]
+[ext_resource type="Script" uid="uid://cblb5xptb44is" path="res://levels/scripts/terrain_2.gd" id="1_w45k4"]
 [ext_resource type="Texture2D" uid="uid://ddprscrpsofah" path="res://demo/assets/textures/ground037_alb_ht.png" id="1_xgjxx"]
-[ext_resource type="Texture2D" uid="uid://c1ots7w6i0i1q" path="res://demo/assets/textures/ground037_nrm_rgh.png" id="2_yvvw0"]
-[ext_resource type="Texture2D" uid="uid://br7bfxcxh60df" path="res://demo/assets/textures/rock030_alb_ht.png" id="3_eceb4"]
-[ext_resource type="Texture2D" uid="uid://cr72kjil43vgj" path="res://demo/assets/textures/rock030_nrm_rgh.png" id="4_v6uj5"]
+[ext_resource type="Texture2D" uid="uid://g80pbqtklcws" path="res://demo/assets/textures/ground037_nrm_rgh.png" id="2_yvvw0"]
+[ext_resource type="Texture2D" uid="uid://br7bfxcxh60df" path="res://textures/rock030_alb_ht.png" id="3_eceb4"]
+[ext_resource type="Texture2D" uid="uid://cr72kjil43vgj" path="res://textures/rock030_nrm_rgh.png" id="4_v6uj5"]
 [ext_resource type="PackedScene" uid="uid://din4pekbeynmg" path="res://vehicles/car_pickup.tscn" id="5_lru3j"]
-[ext_resource type="Script" path="res://vehicles/scripts/vehicle.gd" id="6_8ruge"]
+[ext_resource type="Texture2D" uid="uid://dxqe43qov4pcy" path="res://materials/city_asphalt_albedo_height.png" id="6_0qdrn"]
+[ext_resource type="Script" uid="uid://ck1q183rjscmm" path="res://vehicles/scripts/vehicle.gd" id="6_8ruge"]
+[ext_resource type="Texture2D" uid="uid://dvlfj8bdgsalr" path="res://materials/city_asphalt_normal_roughness.png" id="7_7m7gd"]
 [ext_resource type="PackedScene" uid="uid://de2wwunatotlb" path="res://levels/goal_zone.tscn" id="8_m3d04"]
-
-[sub_resource type="Gradient" id="Gradient_pg1i3"]
-offsets = PackedFloat32Array(0.2, 1)
-colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_34yar"]
-noise_type = 2
-frequency = 0.03
-cellular_jitter = 3.0
-cellular_return_type = 0
-domain_warp_enabled = true
-domain_warp_type = 1
-domain_warp_amplitude = 50.0
-domain_warp_fractal_type = 2
-domain_warp_fractal_lacunarity = 1.5
-domain_warp_fractal_gain = 1.0
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_w21nx"]
-seamless = true
-color_ramp = SubResource("Gradient_pg1i3")
-noise = SubResource("FastNoiseLite_34yar")
 
 [sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_g0sr8"]
 _shader_parameters = {
-"auto_base_texture": 1,
-"auto_height_reduction": 0.1,
-"auto_overlay_texture": 0,
-"auto_slope": 1.0,
 "bias_distance": 512.0,
 "blend_sharpness": 0.87,
 "depth_blur": 0.0,
-"enable_macro_variation": true,
-"enable_projection": true,
-"height_blending": true,
-"macro_variation1": Color(1, 1, 1, 1),
-"macro_variation2": Color(1, 1, 1, 1),
-"macro_variation_slope": 0.333,
+&"distant_normal_scale": null,
+&"flat_terrain_normals": null,
+&"general_uniforms": null,
+&"ground_level": null,
 "mipmap_bias": 1.0,
-"noise1_angle": 0.0,
-"noise1_offset": Vector2(0.5, 0.5),
-"noise1_scale": 0.04,
-"noise2_scale": 0.076,
-"noise3_scale": 0.225,
-"noise_texture": SubResource("NoiseTexture2D_w21nx"),
-"projection_angular_division": 2.0,
-"projection_threshold": 0.8,
-"world_space_normal_blend": true
+&"mipmaps": null,
+&"private": null,
+&"region_blend": null
 }
-auto_shader = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xsniu"]
 transparency = 4
@@ -71,6 +39,7 @@ distance_fade_max_distance = 480.0
 [sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_44t5l"]
 generated_type = 1
 height_offset = 0.5
+density = 10.0
 material_override = SubResource("StandardMaterial3D_xsniu")
 last_lod = 0
 last_shadow_lod = 0
@@ -89,32 +58,40 @@ albedo_texture = ExtResource("3_eceb4")
 normal_texture = ExtResource("4_v6uj5")
 uv_scale = 0.318
 
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_ih1kw"]
+name = "city_asphalt_albedo_height"
+id = 2
+albedo_texture = ExtResource("6_0qdrn")
+normal_texture = ExtResource("7_7m7gd")
+uv_scale = 1.0
+
 [sub_resource type="Terrain3DAssets" id="Terrain3DAssets_pqtf6"]
 mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_44t5l")])
-texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_2cwyd"), SubResource("Terrain3DTextureAsset_4r364")])
+texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_2cwyd"), SubResource("Terrain3DTextureAsset_4r364"), SubResource("Terrain3DTextureAsset_ih1kw")])
 
-[node name="Node3D" type="Node3D"]
+[node name="Node3D" type="Node3D" unique_id=866360465]
 script = ExtResource("1_w45k4")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1883766032]
 transform = Transform3D(-0.175367, -0.739622, 0.649774, 0, 0.660002, 0.751264, -0.984503, 0.131747, -0.115742, 0, 0, 0)
 light_energy = 0.5
 shadow_enabled = true
 
-[node name="Terrain3D" type="Terrain3D" parent="."]
+[node name="Terrain3D" type="Terrain3D" parent="." unique_id=1394331792]
 data_directory = "res://terrain_data"
 material = SubResource("Terrain3DMaterial_g0sr8")
 assets = SubResource("Terrain3DAssets_pqtf6")
+displacement_sharpness = 0.5
 top_level = true
 metadata/_edit_lock_ = true
 
-[node name="pickup_car_1" parent="." instance=ExtResource("5_lru3j")]
+[node name="pickup_car_1" parent="." unique_id=116821480 instance=ExtResource("5_lru3j")]
 transform = Transform3D(0.941735, 0, -0.336355, 0, 1, 0, 0.336355, 0, 0.941735, 88.6117, 1.16941, 54.9664)
 script = ExtResource("6_8ruge")
 engine_force_max_N = 3000.0
 brake_force_max_X = 60.0
 
-[node name="GoalZoneCar" parent="." instance=ExtResource("8_m3d04")]
+[node name="GoalZoneCar" parent="." unique_id=2057606897 instance=ExtResource("8_m3d04")]
 transform = Transform3D(0.609993, 0, 0.792407, 0, 1, 0, -0.792407, 0, 0.609993, 93.8879, 0.005337, 78.1276)
 length = 6.0
 width = 3.0

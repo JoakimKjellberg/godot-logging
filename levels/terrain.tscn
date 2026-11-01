@@ -5,7 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://g80pbqtklcws" path="res://demo/assets/textures/ground037_nrm_rgh.png" id="2_cwi0j"]
 [ext_resource type="Texture2D" uid="uid://br7bfxcxh60df" path="res://textures/rock030_alb_ht.png" id="3_bbokg"]
 [ext_resource type="Texture2D" uid="uid://cr72kjil43vgj" path="res://textures/rock030_nrm_rgh.png" id="4_htntn"]
+[ext_resource type="Texture2D" uid="uid://dxqe43qov4pcy" path="res://materials/city_asphalt_albedo_height.png" id="6_g0icg"]
 [ext_resource type="Script" uid="uid://ck1q183rjscmm" path="res://vehicles/scripts/vehicle.gd" id="7_fnhwe"]
+[ext_resource type="Texture2D" uid="uid://dvlfj8bdgsalr" path="res://materials/city_asphalt_normal_roughness.png" id="7_wayjb"]
 [ext_resource type="PackedScene" uid="uid://din4pekbeynmg" path="res://vehicles/car_pickup.tscn" id="7_x6mkr"]
 [ext_resource type="PackedScene" uid="uid://de2wwunatotlb" path="res://levels/goal_zone.tscn" id="8_nkkqf"]
 [ext_resource type="PackedScene" uid="uid://bexa7ampy4gn1" path="res://objects/container1.tscn" id="9_62qbh"]
@@ -65,9 +67,16 @@ albedo_texture = ExtResource("3_bbokg")
 normal_texture = ExtResource("4_htntn")
 uv_scale = 0.318
 
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_hevfn"]
+name = "city_asphalt"
+id = 2
+albedo_texture = ExtResource("6_g0icg")
+normal_texture = ExtResource("7_wayjb")
+uv_scale = 1.0
+
 [sub_resource type="Terrain3DAssets" id="Terrain3DAssets_nl4w6"]
 mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_44t5l")])
-texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_2cwyd"), SubResource("Terrain3DTextureAsset_4r364")])
+texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_2cwyd"), SubResource("Terrain3DTextureAsset_4r364"), SubResource("Terrain3DTextureAsset_hevfn")])
 
 [node name="Node3D" type="Node3D" unique_id=1495035906]
 script = ExtResource("1_xgmjo")
