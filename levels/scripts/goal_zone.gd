@@ -53,13 +53,34 @@ func _process(delta_s: float) -> void:
 		set_success_indication(SuccessLevel.NONE)
 
 # Returns true if the given body is completely inside the goal zone.
+# If body is null, false is returned.
 func fully_contains(body: Node3D):
-	var body_on_perimeter = $Perimeter.overlaps_body(body)
+	var body_on_perimeter = _overlaps_area(body, $Perimeter)
 	return overlaps(body) and not body_on_perimeter
 
 # Returns true if any part of the given body is inside the goal zone.
+# If body is null, false is returned.
 func overlaps(body: Node3D):
-	return $Inside.overlaps_body(body)
+	return _overlaps_area(body, $Inside)
+
+# Returns true if any part of the given body is inside the goal zone.
+# If body is null, false is returned.
+func _overlaps_area(body: Node3D, area: Area3D):
+	# Check for null before using find_children (and to speed up the check).
+	if body == null:
+		return false
+	
+	# If the body's root is some physics body, it can be checked directly.
+	if body is PhysicsBody3D:
+		if area.overlaps_body(body):
+			return true
+	
+	# Otherwise, inspect its descendants.
+	for part in body.find_children("*", "PhysicsBody3D", true, false):
+		if area.overlaps_body(part):
+			return true
+
+	return false
 
 # When the callback returns true, the success indication will be set to Partial.
 func set_partial_function(callback: Callable):
