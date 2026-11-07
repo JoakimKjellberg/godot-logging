@@ -1,12 +1,39 @@
 [gd_scene format=3 uid="uid://din4pekbeynmg"]
 
 [ext_resource type="PackedScene" uid="uid://cja3vwwj68xmy" path="res://models/pickup/pickup_car_1.blend" id="1_82kd1"]
+[ext_resource type="Material" uid="uid://clbrkfy4h5ujm" path="res://materials/black.tres" id="2_110rq"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qp30d"]
 size = Vector3(1.905, 0.885, 4.8)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_f4wla"]
 size = Vector3(0.5, 0.3499756, 0.083984375)
+
+[sub_resource type="SphereMesh" id="SphereMesh_76sba"]
+radius = 0.035
+height = 0.07
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_76sba"]
+top_radius = 0.017
+bottom_radius = 0.017
+height = 0.061992187
+
+[sub_resource type="SphereMesh" id="SphereMesh_110rq"]
+radius = 0.017
+height = 0.034
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_yuuuh"]
+top_radius = 0.017
+bottom_radius = 0.017
+height = 0.10873291
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_110rq"]
+top_radius = 0.017
+bottom_radius = 0.017
+height = 0.17497192
+
+[sub_resource type="BoxMesh" id="BoxMesh_76sba"]
+size = Vector3(0.2, 0.121875, 0.07001953)
 
 [node name="pickup_car_1" unique_id=1450923425 instance=ExtResource("1_82kd1")]
 mass = 2000.0
@@ -74,3 +101,40 @@ collision_mask = 0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TrailerCoupling" index="0" unique_id=1878658773]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7633831e-08, 0.059265137, -0.024997473)
 shape = SubResource("BoxShape3D_f4wla")
+
+[node name="Coupling" type="Node3D" parent="." index="9" unique_id=1889064882]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.118, -2.52)
+
+[node name="Ball" type="MeshInstance3D" parent="Coupling" index="0" unique_id=1519091929]
+mesh = SubResource("SphereMesh_76sba")
+surface_material_override/0 = ExtResource("2_110rq")
+
+[node name="Rod1" type="MeshInstance3D" parent="Coupling" index="1" unique_id=497640407]
+transform = Transform3D(0.9999659, -0.007442799, 0.0035765676, 0.0060437624, 0.9548044, 0.29717338, -0.005626725, -0.29714176, 0.954817, 6.364102e-05, -0.04322417, 0.013330698)
+mesh = SubResource("CylinderMesh_76sba")
+surface_material_override/0 = ExtResource("2_110rq")
+
+[node name="Turn1" type="MeshInstance3D" parent="Coupling" index="2" unique_id=628513395]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07524616, 0.023303986)
+mesh = SubResource("SphereMesh_110rq")
+surface_material_override/0 = ExtResource("2_110rq")
+
+[node name="Rod2" type="MeshInstance3D" parent="Coupling" index="3" unique_id=1297597619]
+transform = Transform3D(1, 0, 0, 0, -0.16338037, 0.9865632, 0, -0.9865633, -0.16338037, 0, -0.06652959, 0.07822943)
+mesh = SubResource("CylinderMesh_yuuuh")
+surface_material_override/0 = ExtResource("2_110rq")
+
+[node name="Turn2" type="MeshInstance3D" parent="Coupling" index="4" unique_id=2135759348]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.057398617, 0.13162684)
+mesh = SubResource("SphereMesh_110rq")
+surface_material_override/0 = ExtResource("2_110rq")
+
+[node name="Rod3" type="MeshInstance3D" parent="Coupling" index="5" unique_id=862217912]
+transform = Transform3D(1, 0, 0, 0, -0.7321146, 0.68118143, 0, -0.6811815, -0.7321145, 0, 0.005386576, 0.18987465)
+mesh = SubResource("CylinderMesh_110rq")
+surface_material_override/0 = ExtResource("2_110rq")
+
+[node name="Base" type="MeshInstance3D" parent="Coupling" index="6" unique_id=696205947]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.053275526, 0.25786328)
+mesh = SubResource("BoxMesh_76sba")
+surface_material_override/0 = ExtResource("2_110rq")
