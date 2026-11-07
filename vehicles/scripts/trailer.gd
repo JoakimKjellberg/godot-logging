@@ -44,7 +44,7 @@ func _ready() -> void:
 	print("Initial support height: ", initial_support_height)
 	
 	if has_node(hinge_connection):
-		couple_with_node(get_node(hinge_connection))
+		do_teleport_trailer_to_coupling_pos_next_tick = true
 		print("Trailer connected")
 	else:
 		decouple()
