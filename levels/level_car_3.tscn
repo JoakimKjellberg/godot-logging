@@ -1,0 +1,387 @@
+[gd_scene format=3 uid="uid://c64byapyvhdmh"]
+
+[ext_resource type="Script" uid="uid://41u4ppo3cilf" path="res://levels/scripts/level_car_3.gd" id="1_yj43b"]
+[ext_resource type="Texture2D" uid="uid://ddprscrpsofah" path="res://demo/assets/textures/ground037_alb_ht.png" id="2_ty558"]
+[ext_resource type="Texture2D" uid="uid://g80pbqtklcws" path="res://demo/assets/textures/ground037_nrm_rgh.png" id="3_rot31"]
+[ext_resource type="Texture2D" uid="uid://br7bfxcxh60df" path="res://textures/rock030_alb_ht.png" id="4_v0xa3"]
+[ext_resource type="Texture2D" uid="uid://cr72kjil43vgj" path="res://textures/rock030_nrm_rgh.png" id="5_dins6"]
+[ext_resource type="Texture2D" uid="uid://dxqe43qov4pcy" path="res://materials/city_asphalt_albedo_height.png" id="6_l2u3t"]
+[ext_resource type="Texture2D" uid="uid://dvlfj8bdgsalr" path="res://materials/city_asphalt_normal_roughness.png" id="7_358bo"]
+[ext_resource type="PackedScene" uid="uid://de2wwunatotlb" path="res://levels/goal_zone.tscn" id="8_m8tkh"]
+[ext_resource type="PackedScene" uid="uid://din4pekbeynmg" path="res://vehicles/car_pickup.tscn" id="9_kxmw3"]
+[ext_resource type="Script" uid="uid://ck1q183rjscmm" path="res://vehicles/scripts/vehicle.gd" id="10_h6owv"]
+[ext_resource type="PackedScene" uid="uid://b2tlnlbkje5bg" path="res://objects/car_trailer_larger.tscn" id="11_6crbs"]
+[ext_resource type="PackedScene" uid="uid://bexa7ampy4gn1" path="res://objects/container1.tscn" id="12_kmovh"]
+[ext_resource type="Script" uid="uid://b43ww5mff8imk" path="res://addons/prefab_spline/prefab_spline_placer.gd" id="13_nff7u"]
+[ext_resource type="PackedScene" uid="uid://bfr2meq1af5h7" path="res://objects/cone.tscn" id="14_1opi7"]
+
+[sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_4gww6"]
+_shader_parameters = {
+&"auto_base_texture": 1,
+&"auto_height_reduction": null,
+&"auto_overlay_texture": 0,
+&"auto_shader": null,
+&"auto_slope": null,
+"bias_distance": 512.0,
+"blend_sharpness": 0.87,
+"depth_blur": 0.0,
+&"distant_normal_scale": null,
+&"flat_terrain_normals": null,
+&"general_uniforms": null,
+&"ground_level": null,
+"mipmap_bias": 1.0,
+&"mipmaps": null,
+&"private": null,
+&"region_blend": null
+}
+auto_shader_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xsniu"]
+transparency = 4
+cull_mode = 2
+vertex_color_use_as_albedo = true
+backlight_enabled = true
+backlight = Color(0.5, 0.5, 0.5, 1)
+distance_fade_mode = 1
+distance_fade_min_distance = 960.0
+distance_fade_max_distance = 480.0
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_44t5l"]
+generated_type = 1
+height_offset = 0.5
+density = 10.0
+material_override = SubResource("StandardMaterial3D_xsniu")
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 128.0
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_2cwyd"]
+name = "Ground"
+albedo_texture = ExtResource("2_ty558")
+normal_texture = ExtResource("3_rot31")
+uv_scale = 0.7
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_4r364"]
+name = "Rock"
+id = 1
+albedo_texture = ExtResource("4_v0xa3")
+normal_texture = ExtResource("5_dins6")
+uv_scale = 0.318
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_hevfn"]
+name = "city_asphalt"
+id = 2
+albedo_texture = ExtResource("6_l2u3t")
+normal_texture = ExtResource("7_358bo")
+uv_scale = 1.0
+
+[sub_resource type="Terrain3DAssets" id="Terrain3DAssets_nl4w6"]
+mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_44t5l")])
+texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_2cwyd"), SubResource("Terrain3DTextureAsset_4r364"), SubResource("Terrain3DTextureAsset_hevfn")])
+
+[sub_resource type="Curve3D" id="Curve3D_f6rsj"]
+closed = true
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -7.2234116, 0, 28.082932, 0, 0, 0, 0, 0, 0, -7.0671005, 7.7238e-07, 13.249664, 0, 0, 0, 0, 0, 0, -8.758522, 9.555049e-07, 9.527435, 0, 0, 0, 0, 0, 0, -12.195389, 1.1394638e-06, 5.788269, 0, 0, 0, 0, 0, 0, -14.022362, 1.4038974e-06, 1.6218262, 0, 0, 0, 0, 0, 0, -12.673599, 1.636576e-06, -3.2826996, 0, 0, 0, 0, 0, 0, -9.35387, 1.7802834e-06, -6.311844, 0, 0, 0, 0, 0, 0, -6.8676224, 2.0901152e-06, -12.842667, 0, 0, 0, 0, 0, 0, -6.614292, 3.0098345e-06, -32.229034, 0, 0, 0, 0, 0, 0, -26.774796, 3.8146973e-06, -32.578247, 0, 0, 0, 0, 0, 0, -26.888435, 1.9073486e-06, -24.355331, 0, 0, 0, 0, 0, 0, -14.864574, -3.2773016e-07, -24.190643, 0, 0, 0, 0, 0, 0, -14.664009, -2.716292e-07, -13.880005, 0, 0, 0, 0, 0, 0, -16.108566, -2.4366528e-07, -8.740585, 0, 0, 0, 0, 0, 0, -19.74413, -2.1961569e-07, -4.320587, 0, 0, 0, 0, 0, 0, -22.014393, -1.93128e-07, 0.54751587, 0, 0, 0, 0, 0, 0, -21.622215, -1.666682e-07, 5.410492, 0, 0, 0, 0, 0, 0, -19.38272, -1.3886502e-07, 10.5203705, 0, 0, 0, 0, 0, 0, -16.553001, -1.1250209e-07, 12.552261, 0, 0, 0, 0, 0, 0, -14.129143, -7.612376e-08, 15.962997, 0, 0, 0, 0, 0, 0, -13.906639, 0, 28.111526),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 21
+
+[node name="Node3D" type="Node3D" unique_id=1495035906]
+script = ExtResource("1_yj43b")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1580946811]
+transform = Transform3D(-0.175367, -0.739622, 0.649774, 0, 0.660002, 0.751264, -0.984503, 0.131747, -0.115742, 0, 0, 0)
+light_energy = 0.5
+shadow_enabled = true
+
+[node name="Terrain3D" type="Terrain3D" parent="." unique_id=1315021487]
+data_directory = "res://terrain_data"
+material = SubResource("Terrain3DMaterial_4gww6")
+assets = SubResource("Terrain3DAssets_nl4w6")
+collision_shape_size = 40
+displacement_sharpness = 0.5
+top_level = true
+metadata/_edit_lock_ = true
+
+[node name="GoalZone" parent="." unique_id=199361412 instance=ExtResource("8_m8tkh")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 44.261948, 0.026996186, 162.05037)
+length = 10.0
+width = 4.155
+
+[node name="pickup_car_1" parent="." unique_id=357179010 instance=ExtResource("9_kxmw3")]
+transform = Transform3D(-0.99999964, 0, -8.742275e-08, 0, 1, 0, 8.742275e-08, 0, -0.99999964, 54.22715, 0.2605889, 210.88263)
+script = ExtResource("10_h6owv")
+engine_force_max_N = 3000.0
+brake_force_max_X = 60.0
+
+[node name="CarTrailerLarger" parent="." unique_id=2115065781 instance=ExtResource("11_6crbs")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 54.22715, 0.5425967, 216.52563)
+hinge_connection = NodePath("../pickup_car_1")
+
+[node name="Container1" parent="." unique_id=1003561221 instance=ExtResource("12_kmovh")]
+transform = Transform3D(0.7357006, 0, 0.67730683, 0, 1, 0, -0.67730683, 0, 0.7357006, 62.452057, 2.2111063, 197.87946)
+
+[node name="Container2" parent="." unique_id=1973919308 instance=ExtResource("12_kmovh")]
+transform = Transform3D(-0.014395505, 0, 0.9998963, 0, 1, 0, -0.9998963, 0, -0.014395505, 45.214314, 2.2111082, 170.39986)
+
+[node name="PrefabPath" type="Path3D" parent="." unique_id=2108634383]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.73627, 0, 190.55637)
+curve = SubResource("Curve3D_f6rsj")
+script = ExtResource("13_nff7u")
+prefab_scene = ExtResource("14_1opi7")
+
+[node name="cone_0" parent="PrefabPath" unique_id=682778745 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.9999445, -5.486544e-10, -0.010537286, 0, 1, -5.2067907e-08, 0.010537286, 5.2065015e-08, 0.9999445, -7.2234116, 0, 28.082932)
+
+[node name="cone_1" parent="PrefabPath" unique_id=953365744 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.9999445, -5.4865434e-10, -0.010537284, 8.326673e-17, 1, -5.2067904e-08, 0.010537284, 5.2065012e-08, 0.9999445, -7.2023373, 1.0413578e-07, 26.083042)
+
+[node name="cone_2" parent="PrefabPath" unique_id=2039073225 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.9999445, -5.445558e-10, -0.010537286, -4.0988046e-12, 1, -5.2067907e-08, 0.010537286, 5.2065058e-08, 0.9999445, -7.1812625, 2.0827167e-07, 24.083155)
+
+[node name="cone_3" parent="PrefabPath" unique_id=901925562 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.9999445, -5.445558e-10, -0.010537286, -4.0988324e-12, 1, -5.2067907e-08, 0.010537286, 5.2065058e-08, 0.9999445, -7.1601877, 3.1240737e-07, 22.083265)
+
+[node name="cone_4" parent="PrefabPath" unique_id=754609769 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.9999445, -5.4455573e-10, -0.010537285, -4.0988046e-12, 1, -5.2067907e-08, 0.010537285, 5.2065058e-08, 0.9999445, -7.1391134, 4.165432e-07, 20.083376)
+
+[node name="cone_5" parent="PrefabPath" unique_id=652656585 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.9999445, -5.4455584e-10, -0.010537285, -4.098777e-12, 1, -5.206791e-08, 0.010537285, 5.206506e-08, 0.9999445, -7.1180387, 5.2067895e-07, 18.083488)
+
+[node name="cone_6" parent="PrefabPath" unique_id=1085346782 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.9999445, -5.4455573e-10, -0.010537286, -4.0988324e-12, 1, -5.2067904e-08, 0.010537286, 5.2065054e-08, 0.9999445, -7.096964, 6.2481485e-07, 16.0836)
+
+[node name="cone_7" parent="PrefabPath" unique_id=1360184881 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.9999445, 1.7554646e-06, -0.010537285, -1.7561108e-06, 1, -5.206791e-08, 0.010537285, 7.0569655e-08, 0.9999445, -7.0758896, 7.289506e-07, 14.08371)
+
+[node name="cone_8" parent="PrefabPath" unique_id=1025284394 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.9104126, 1.5968304e-06, 0.41370153, -1.7336104e-06, 1, -4.479026e-08, -0.41370153, -6.7641963e-07, 0.9104126, -7.54944, 8.246014e-07, 12.188204)
+
+[node name="cone_9" parent="PrefabPath" unique_id=1119279081 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.9104126, 1.5968304e-06, 0.41370144, -1.7336102e-06, 1, -4.4790227e-08, -0.41370144, -6.764195e-07, 0.9104126, -8.376842, 9.141816e-07, 10.367379)
+
+[node name="cone_10" parent="PrefabPath" unique_id=1551184478 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.73624146, 1.2913408e-06, 0.67671895, -1.7206705e-06, 1, -3.622165e-08, -0.67671895, -1.1377424e-06, 0.73624146, -9.48762, 9.945301e-07, 8.734207)
+
+[node name="cone_11" parent="PrefabPath" unique_id=2033036912 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.7362416, 1.2913408e-06, 0.6767188, -1.7206703e-06, 1, -3.622148e-08, -0.6767188, -1.1377422e-06, 0.7362416, -10.84106, 1.0669731e-06, 7.2617216)
+
+[node name="cone_12" parent="PrefabPath" unique_id=369460841 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.7362415, 1.2913408e-06, 0.6767189, -1.7206705e-06, 1, -3.6221536e-08, -0.6767189, -1.1377424e-06, 0.7362415, -12.194494, 1.139416e-06, 5.7892423)
+
+[node name="cone_13" parent="PrefabPath" unique_id=2110958734 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.91582173, 1.613559e-06, 0.40158504, -1.7363826e-06, 1, -5.8124783e-08, -0.40158504, -6.4407334e-07, 0.91582173, -12.998029, 1.2556367e-06, 3.9578357)
+
+[node name="cone_14" parent="PrefabPath" unique_id=552414049 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.91582173, -1.4316518e-05, 0.40158507, 1.5657917e-05, 1, -5.812558e-08, -0.40158507, 6.341218e-06, 0.91582173, -13.801199, 1.3718867e-06, 2.1261914)
+
+[node name="cone_15" parent="PrefabPath" unique_id=1210303133 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.9642045, -1.4924125e-05, -0.26515982, 1.5465595e-05, 1, -4.5744173e-08, 0.26515982, -4.056748e-06, 0.9642045, -13.638073, 1.4701922e-06, 0.22442904)
+
+[node name="cone_16" parent="PrefabPath" unique_id=957412405 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.9642045, -1.4924124e-05, -0.26515976, 1.5465594e-05, 1, -4.5743718e-08, 0.26515976, -4.0567465e-06, 0.9642045, -13.107753, 1.5616791e-06, -1.7039821)
+
+[node name="cone_17" parent="PrefabPath" unique_id=683489042 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.6740372, -1.0432865e-05, -0.73869747, 1.5443129e-05, 1, -3.1977834e-08, 0.73869747, -1.1386245e-05, 0.6740372, -12.405697, 1.6481731e-06, -3.5271518)
+
+[node name="cone_18" parent="PrefabPath" unique_id=2142394751 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.6740372, -1.04328665e-05, -0.7386974, 1.544313e-05, 1, -3.1976473e-08, 0.7386974, -1.1386248e-05, 0.6740372, -10.928301, 1.712128e-06, -4.8752275)
+
+[node name="cone_19" parent="PrefabPath" unique_id=1563845865 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.6740372, -1.0432864e-05, -0.73869747, 1.5443129e-05, 1, -3.197738e-08, 0.73869747, -1.1386245e-05, 0.6740372, -9.450908, 1.7760826e-06, -6.223301)
+
+[node name="cone_20" parent="PrefabPath" unique_id=1725448607 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.9345679, -1.4465408e-05, -0.3557848, 1.5461299e-05, 1, -4.433628e-08, 0.3557848, -5.4594593e-06, 0.9345679, -8.689039, 1.8631335e-06, -8.058208)
+
+[node name="cone_21" parent="PrefabPath" unique_id=394289589 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.9345679, -1.4465404e-05, -0.3557848, 1.5461295e-05, 1, -4.4336957e-08, 0.3557848, -5.4594575e-06, 0.9345679, -7.97747, 1.951808e-06, -9.927342)
+
+[node name="cone_22" parent="PrefabPath" unique_id=1931953828 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.9345679, -1.4465404e-05, -0.3557848, 1.5461295e-05, 1, -4.433673e-08, 0.3557848, -5.4594575e-06, 0.9345679, -7.2659035, 2.0404823e-06, -11.796472)
+
+[node name="cone_23" parent="PrefabPath" unique_id=1819937994 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.99991465, -1.5476851e-05, -0.013066325, 1.5477553e-05, 1, -4.7437496e-08, 0.013066325, -1.548013e-07, 0.99991465, -6.856117, 2.1318863e-06, -13.723145)
+
+[node name="cone_24" parent="PrefabPath" unique_id=1226199777 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.99991465, -1.5476851e-05, -0.013066328, 1.5477553e-05, 1, -4.7437496e-08, 0.013066328, -1.5480134e-07, 0.99991465, -6.8299837, 2.2267618e-06, -15.7229805)
+
+[node name="cone_25" parent="PrefabPath" unique_id=1746190549 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.99991465, -1.5476855e-05, -0.013066326, 1.5477557e-05, 1, -4.7437496e-08, 0.013066326, -1.5480136e-07, 0.99991465, -6.8038516, 2.3216367e-06, -17.722809)
+
+[node name="cone_26" parent="PrefabPath" unique_id=1600118046 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.99991465, -1.5476855e-05, -0.013066326, 1.5477557e-05, 1, -4.7437496e-08, 0.013066326, -1.5480136e-07, 0.99991465, -6.777719, 2.4165122e-06, -19.722647)
+
+[node name="cone_27" parent="PrefabPath" unique_id=977504066 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.99991465, -1.5476855e-05, -0.013066326, 1.5477557e-05, 1, -4.7437496e-08, 0.013066326, -1.5480136e-07, 0.99991465, -6.751586, 2.5113875e-06, -21.722485)
+
+[node name="cone_28" parent="PrefabPath" unique_id=1581843687 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.99991465, -1.5476855e-05, -0.013066326, 1.5477557e-05, 1, -4.7437492e-08, 0.013066326, -1.5480136e-07, 0.99991465, -6.7254534, 2.6062617e-06, -23.722298)
+
+[node name="cone_29" parent="PrefabPath" unique_id=1924765188 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.99991465, -1.5476855e-05, -0.013066326, 1.5477557e-05, 1, -4.74375e-08, 0.013066326, -1.5480136e-07, 0.99991465, -6.699321, 2.701137e-06, -25.722132)
+
+[node name="cone_30" parent="PrefabPath" unique_id=1692217334 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.99991465, -1.5476851e-05, -0.013066325, 1.5477553e-05, 1, -4.7437503e-08, 0.013066325, -1.5480128e-07, 0.99991465, -6.673188, 2.7960125e-06, -27.721973)
+
+[node name="cone_31" parent="PrefabPath" unique_id=653041746 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.99991465, -1.5476851e-05, -0.013066328, 1.5477553e-05, 1, -4.7437503e-08, 0.013066328, -1.5480134e-07, 0.99991465, -6.647055, 2.890888e-06, -29.72181)
+
+[node name="cone_32" parent="PrefabPath" unique_id=1385261781 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.99991465, -1.5476851e-05, -0.013066327, 1.5477553e-05, 1, -4.7437503e-08, 0.013066327, -1.5480131e-07, 0.99991465, -6.620922, 2.9857633e-06, -31.721645)
+
+[node name="cone_33" parent="PrefabPath" unique_id=1243025495 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.017319083, -2.2964284e-07, 0.99985003, 1.5563975e-05, 1, -3.9916927e-08, -0.99985003, 1.5562333e-05, 0.017319083, -8.106637, 3.069413e-06, -32.254883)
+
+[node name="cone_34" parent="PrefabPath" unique_id=2121013025 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.017319083, -2.2964284e-07, 0.99985003, 1.5563975e-05, 1, -3.9916927e-08, -0.99985003, 1.5562333e-05, 0.017319083, -10.106334, 3.1492464e-06, -32.289524)
+
+[node name="cone_35" parent="PrefabPath" unique_id=1009106301 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.017319083, -2.2964284e-07, 0.99985003, 1.5563975e-05, 1, -3.9916927e-08, -0.99985003, 1.5562333e-05, 0.017319083, -12.106035, 3.22908e-06, -32.32416)
+
+[node name="cone_36" parent="PrefabPath" unique_id=1955493064 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.017319083, -2.2964284e-07, 0.99985003, 1.5563975e-05, 1, -3.9916927e-08, -0.99985003, 1.5562333e-05, 0.017319083, -14.105727, 3.3089132e-06, -32.3588)
+
+[node name="cone_37" parent="PrefabPath" unique_id=1568144426 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.017319143, -2.2964375e-07, 0.99985003, 1.5563977e-05, 1, -3.9916927e-08, -0.99985003, 1.5562333e-05, 0.017319143, -16.105425, 3.3887466e-06, -32.39344)
+
+[node name="cone_38" parent="PrefabPath" unique_id=1907951192 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.017319083, -2.2964286e-07, 0.99985003, 1.5563975e-05, 1, -3.9916927e-08, -0.99985003, 1.5562333e-05, 0.017319083, -18.10514, 3.4685806e-06, -32.428074)
+
+[node name="cone_39" parent="PrefabPath" unique_id=483607007 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.017319083, -2.2964284e-07, 0.99985003, 1.5563975e-05, 1, -3.9916927e-08, -0.99985003, 1.5562333e-05, 0.017319083, -20.104847, 3.5484147e-06, -32.46271)
+
+[node name="cone_40" parent="PrefabPath" unique_id=646382406 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.017319143, -2.2964286e-07, 0.99985003, 1.5563975e-05, 1, -3.9917836e-08, -0.99985003, 1.5562333e-05, 0.017319143, -22.104544, 3.628248e-06, -32.497353)
+
+[node name="cone_41" parent="PrefabPath" unique_id=1863694595 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.017319083, -2.2964284e-07, 0.99985003, 1.5563975e-05, 1, -3.9916927e-08, -0.99985003, 1.5562333e-05, 0.017319083, -24.10424, 3.7080813e-06, -32.531986)
+
+[node name="cone_42" parent="PrefabPath" unique_id=952455023 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.017319083, -2.2964284e-07, 0.99985003, 1.5563975e-05, 1, -3.9916927e-08, -0.99985003, 1.5562333e-05, 0.017319083, -26.103943, 3.7879151e-06, -32.566628)
+
+[node name="cone_43" parent="PrefabPath" unique_id=544263487 instance=ExtResource("14_1opi7")]
+transform = Transform3D(-0.9999045, 1.5366615e-05, 0.013818574, 1.5371286e-05, 1, 2.3193309e-07, -0.013818574, 4.4432025e-07, -0.9999045, -26.793161, 3.5064445e-06, -31.249315)
+
+[node name="cone_44" parent="PrefabPath" unique_id=1668460927 instance=ExtResource("14_1opi7")]
+transform = Transform3D(-0.9999045, 1.5366611e-05, 0.013818575, 1.5371283e-05, 1, 2.3193314e-07, -0.013818575, 4.4432025e-07, -0.9999045, -26.820799, 3.0425792e-06, -29.24951)
+
+[node name="cone_45" parent="PrefabPath" unique_id=524485583 instance=ExtResource("14_1opi7")]
+transform = Transform3D(-0.9999045, 1.5366613e-05, 0.013818576, 1.5371284e-05, 1, 2.3193317e-07, -0.013818576, 4.443203e-07, -0.9999045, -26.848434, 2.5787158e-06, -27.249714)
+
+[node name="cone_46" parent="PrefabPath" unique_id=89180839 instance=ExtResource("14_1opi7")]
+transform = Transform3D(-0.9999045, 1.5366611e-05, 0.013818576, 1.5371283e-05, 1, 2.3193311e-07, -0.013818576, 4.4432022e-07, -0.9999045, -26.876072, 2.1148514e-06, -25.249912)
+
+[node name="cone_47" parent="PrefabPath" unique_id=328076272 instance=ExtResource("14_1opi7")]
+transform = Transform3D(-0.013695599, 3.9064753e-07, -0.99990624, 1.4953431e-05, 1, 1.8586881e-07, 0.99990624, -1.4949482e-05, -0.013695599, -25.783207, 1.7019009e-06, -24.340195)
+
+[node name="cone_48" parent="PrefabPath" unique_id=1437623731 instance=ExtResource("14_1opi7")]
+transform = Transform3D(-0.013695599, 3.9064753e-07, -0.99990624, 1.4953431e-05, 1, 1.8586881e-07, 0.99990624, -1.4949482e-05, -0.013695599, -23.783386, 1.3301604e-06, -24.312801)
+
+[node name="cone_49" parent="PrefabPath" unique_id=296333943 instance=ExtResource("14_1opi7")]
+transform = Transform3D(-0.013695599, 3.9064753e-07, -0.99990624, 1.4953431e-05, 1, 1.8586881e-07, 0.99990624, -1.4949482e-05, -0.013695599, -21.783566, 9.5842e-07, -24.28541)
+
+[node name="cone_50" parent="PrefabPath" unique_id=293685506 instance=ExtResource("14_1opi7")]
+transform = Transform3D(-0.013695599, 3.9064753e-07, -0.99990624, 1.4953431e-05, 1, 1.8586881e-07, 0.99990624, -1.4949482e-05, -0.013695599, -19.783754, 5.8668127e-07, -24.25802)
+
+[node name="cone_51" parent="PrefabPath" unique_id=671639440 instance=ExtResource("14_1opi7")]
+transform = Transform3D(-0.013695599, 3.9064753e-07, -0.99990624, 1.4953431e-05, 1, 1.8586881e-07, 0.99990624, -1.4949482e-05, -0.013695599, -17.783953, 2.1494378e-07, -24.23063)
+
+[node name="cone_52" parent="PrefabPath" unique_id=2083445561 instance=ExtResource("14_1opi7")]
+transform = Transform3D(-0.013695599, 3.9064662e-07, -0.99990624, 1.4953433e-05, 1, 1.8586789e-07, 0.99990624, -1.4949484e-05, -0.013695599, -15.784135, -1.5679579e-07, -24.203238)
+
+[node name="cone_53" parent="PrefabPath" unique_id=890425744 instance=ExtResource("14_1opi7")]
+transform = Transform3D(-0.99981093, 1.5125008e-05, -0.019448593, 1.5127976e-05, 1, -5.4400857e-09, 0.019448593, -2.9965685e-07, -0.99981093, -14.843562, -3.2185307e-07, -23.110508)
+
+[node name="cone_54" parent="PrefabPath" unique_id=222685066 instance=ExtResource("14_1opi7")]
+transform = Transform3D(-0.99981093, 1.5125008e-05, -0.019448595, 1.5127976e-05, 1, -5.4400573e-09, 0.019448595, -2.9965685e-07, -0.99981093, -14.8046665, -3.1097295e-07, -21.110882)
+
+[node name="cone_55" parent="PrefabPath" unique_id=572393781 instance=ExtResource("14_1opi7")]
+transform = Transform3D(-0.99981093, 1.5125006e-05, -0.019448593, 1.5127975e-05, 1, -5.4401e-09, 0.019448593, -2.9965682e-07, -0.99981093, -14.765769, -3.0009286e-07, -19.11126)
+
+[node name="cone_56" parent="PrefabPath" unique_id=57862228 instance=ExtResource("14_1opi7")]
+transform = Transform3D(-0.99981093, 1.5125007e-05, -0.019448593, 1.51279755e-05, 1, -5.440043e-09, 0.019448593, -2.9965682e-07, -0.99981093, -14.7268715, -2.8921275e-07, -17.111637)
+
+[node name="cone_57" parent="PrefabPath" unique_id=2011647423 instance=ExtResource("14_1opi7")]
+transform = Transform3D(-0.99981093, 1.5125005e-05, -0.019448593, 1.5127974e-05, 1, -5.4401e-09, 0.019448593, -2.9965682e-07, -0.99981093, -14.687975, -2.7833266e-07, -15.112017)
+
+[node name="cone_58" parent="PrefabPath" unique_id=18646657 instance=ExtResource("14_1opi7")]
+transform = Transform3D(-0.9626951, 1.4563527e-05, 0.27058858, 1.5126399e-05, 1, -5.2382356e-09, -0.27058858, 4.0879877e-06, -0.9626951, -14.871757, -2.6760762e-07, -13.140886)
+
+[node name="cone_59" parent="PrefabPath" unique_id=1420542757 instance=ExtResource("14_1opi7")]
+transform = Transform3D(-0.9626951, 1.4563526e-05, 0.27058855, 1.5126398e-05, 1, -5.238235e-09, -0.27058855, 4.087987e-06, -0.9626951, -15.4129305, -2.571315e-07, -11.215505)
+
+[node name="cone_60" parent="PrefabPath" unique_id=1363341561 instance=ExtResource("14_1opi7")]
+transform = Transform3D(-0.9626951, 1.4563526e-05, 0.27058858, 1.51263985e-05, 1, -5.23778e-09, -0.27058858, 4.0879877e-06, -0.9626951, -15.954109, -2.466553e-07, -9.290111)
+
+[node name="cone_61" parent="PrefabPath" unique_id=496931511 instance=ExtResource("14_1opi7")]
+transform = Transform3D(-0.7723104, 1.1683411e-05, 0.6352453, 1.5124413e-05, 1, -4.2018615e-09, -0.6352453, 9.604468e-06, -0.7723104, -17.016453, -2.376595e-07, -7.6368055)
+
+[node name="cone_62" parent="PrefabPath" unique_id=181266047 instance=ExtResource("14_1opi7")]
+transform = Transform3D(-0.7723105, 1.16834135e-05, 0.63524526, 1.5124417e-05, 1, -4.201411e-09, -0.63524526, 9.604469e-06, -0.7723105, -18.286936, -2.2925516e-07, -6.0921965)
+
+[node name="cone_63" parent="PrefabPath" unique_id=982491192 instance=ExtResource("14_1opi7")]
+transform = Transform3D(-0.7723105, 1.16834135e-05, 0.63524526, 1.5124417e-05, 1, -4.201411e-09, -0.63524526, 9.604469e-06, -0.7723105, -19.557428, -2.2085072e-07, -4.5475717)
+
+[node name="cone_64" parent="PrefabPath" unique_id=1741125492 instance=ExtResource("14_1opi7")]
+transform = Transform3D(-0.90629137, 1.3710259e-05, 0.42265338, 1.5125571e-05, 1, -4.9312803e-09, -0.42265338, 6.388405e-06, -0.90629137, -20.465216, -2.1120262e-07, -2.7743702)
+
+[node name="cone_65" parent="PrefabPath" unique_id=1374220747 instance=ExtResource("14_1opi7")]
+transform = Transform3D(-0.90629137, 1.3710257e-05, 0.42265338, 1.5125569e-05, 1, -4.9308255e-09, -0.42265338, 6.3884045e-06, -0.90629137, -21.310513, -2.0134033e-07, -0.9618067)
+
+[node name="cone_66" parent="PrefabPath" unique_id=1623840900 instance=ExtResource("14_1opi7")]
+transform = Transform3D(-0.99676394, 1.5078916e-05, -0.080384605, 1.5128308e-05, 1, -5.423545e-09, 0.080384605, -1.2214891e-06, -0.99676394, -21.987494, -1.913132e-07, 0.88105357)
+
+[node name="cone_67" parent="PrefabPath" unique_id=1816929255 instance=ExtResource("14_1opi7")]
+transform = Transform3D(-0.99676394, 1.5078916e-05, -0.08038461, 1.5128308e-05, 1, -5.4234883e-09, 0.08038461, -1.2214892e-06, -0.99676394, -21.826727, -1.8046633e-07, 2.8745713)
+
+[node name="cone_68" parent="PrefabPath" unique_id=1299629068 instance=ExtResource("14_1opi7")]
+transform = Transform3D(-0.99676394, 1.5078915e-05, -0.080384605, 1.51283075e-05, 1, -5.4234874e-09, 0.080384605, -1.2214889e-06, -0.99676394, -21.665956, -1.6961941e-07, 4.868098)
+
+[node name="cone_69" parent="PrefabPath" unique_id=2058315179 instance=ExtResource("14_1opi7")]
+transform = Transform3D(-0.915899, 1.38556015e-05, -0.40140885, 1.5130055e-05, 1, -4.983122e-09, 0.40140885, -6.077902e-06, -0.915899, -21.037813, -1.594129e-07, 6.7439256)
+
+[node name="cone_70" parent="PrefabPath" unique_id=502983103 instance=ExtResource("14_1opi7")]
+transform = Transform3D(-0.915899, 1.38556e-05, -0.40140894, 1.5130054e-05, 1, -4.982444e-09, 0.4014089, -6.077902e-06, -0.915899, -20.234993, -1.494459e-07, 8.575736)
+
+[node name="cone_71" parent="PrefabPath" unique_id=221640103 instance=ExtResource("14_1opi7")]
+transform = Transform3D(-0.915899, 1.3855601e-05, -0.40140885, 1.5130054e-05, 1, -4.9828945e-09, 0.40140885, -6.0779016e-06, -0.915899, -19.432158, -1.3947877e-07, 10.407569)
+
+[node name="cone_72" parent="PrefabPath" unique_id=963517775 instance=ExtResource("14_1opi7")]
+transform = Transform3D(-0.5832631, 8.820734e-06, -0.81228334, 1.5133619e-05, 1, -7.5665465e-09, 0.81228334, -1.2297199e-05, -0.5832631, -17.858196, -1.2466187e-07, 11.615061)
+
+[node name="cone_73" parent="PrefabPath" unique_id=1002075788 instance=ExtResource("14_1opi7")]
+transform = Transform3D(-0.81513065, 1.232863e-05, -0.5792772, 1.5130909e-05, 1, -8.6925e-09, 0.5792772, -8.7720755e-06, -0.81513065, -16.325232, -1.0908362e-07, 12.872769)
+
+[node name="cone_74" parent="PrefabPath" unique_id=2066337846 instance=ExtResource("14_1opi7")]
+transform = Transform3D(-0.81513065, 1.2328632e-05, -0.5792772, 1.513091e-05, 1, -8.6925e-09, 0.5792772, -8.772076e-06, -0.81513065, -15.1666565, -9.169523e-08, 14.503058)
+
+[node name="cone_75" parent="PrefabPath" unique_id=747875965 instance=ExtResource("14_1opi7")]
+transform = Transform3D(-0.9998324, 1.5123638e-05, -0.018312206, 1.512629e-05, 1, -6.265026e-09, 0.018312206, -2.8325968e-07, -0.9998324, -14.125316, -7.481457e-08, 16.171928)
+
+[node name="cone_76" parent="PrefabPath" unique_id=1928614283 instance=ExtResource("14_1opi7")]
+transform = Transform3D(-0.9998324, 1.5123638e-05, -0.018312208, 1.512629e-05, 1, -6.26504e-09, 0.018312208, -2.832597e-07, -0.9998324, -14.088692, -6.228461e-08, 18.171576)
+
+[node name="cone_77" parent="PrefabPath" unique_id=1755870476 instance=ExtResource("14_1opi7")]
+transform = Transform3D(-0.9998324, 1.5123639e-05, -0.018312208, 1.5126291e-05, 1, -6.265026e-09, 0.018312208, -2.832597e-07, -0.9998324, -14.052068, -4.9754423e-08, 20.171259)
+
+[node name="cone_78" parent="PrefabPath" unique_id=1298695827 instance=ExtResource("14_1opi7")]
+transform = Transform3D(-0.9998324, 1.5123638e-05, -0.018312206, 1.512629e-05, 1, -6.265026e-09, 0.018312206, -2.8325968e-07, -0.9998324, -14.015442, -3.7224275e-08, 22.170935)
+
+[node name="cone_79" parent="PrefabPath" unique_id=408218340 instance=ExtResource("14_1opi7")]
+transform = Transform3D(-0.9998324, 1.5123638e-05, -0.018312208, 1.512629e-05, 1, -6.265026e-09, 0.018312208, -2.832597e-07, -0.9998324, -13.978818, -2.4694133e-08, 24.17061)
+
+[node name="cone_80" parent="PrefabPath" unique_id=1535123878 instance=ExtResource("14_1opi7")]
+transform = Transform3D(-0.9998324, 1.5123639e-05, -0.018312208, 1.5126291e-05, 1, -6.26504e-09, 0.018312208, -2.832597e-07, -0.9998324, -13.942193, -1.2164011e-08, 26.170282)
+
+[node name="cone_81" parent="PrefabPath" unique_id=204919718 instance=ExtResource("14_1opi7")]
+transform = Transform3D(-0.3341317, 5.0541166e-06, -0.9425264, 1.5132098e-05, 1, -2.1182132e-09, 0.9425264, -1.426311e-05, -0.3341317, -13.848215, 0, 28.111277)
+
+[node name="cone_82" parent="PrefabPath" unique_id=300947209 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.00427872, -6.4746025e-08, -0.9999909, 1.5132468e-05, 1, 1.570241e-12, 0.9999909, -1.5132329e-05, 0.0042787204, -11.848224, 0, 28.10272)
+
+[node name="cone_83" parent="PrefabPath" unique_id=72484581 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.00427872, -6.4746025e-08, -0.9999909, 1.5132468e-05, 1, 1.570241e-12, 0.9999909, -1.5132329e-05, 0.0042787204, -9.848234, 0, 28.094162)
+
+[node name="cone_84" parent="PrefabPath" unique_id=1826365616 instance=ExtResource("14_1opi7")]
+transform = Transform3D(0.00427872, -6.4746025e-08, -0.9999909, 1.5132468e-05, 1, 1.570241e-12, 0.9999909, -1.5132329e-05, 0.0042787204, -7.848246, 0, 28.085604)
