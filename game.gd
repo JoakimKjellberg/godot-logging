@@ -103,7 +103,9 @@ func _process(delta_s: float) -> void:
 			node_rotation = Vector3()
 		
 		# Make the camera follow the object.
-		var pivot_pos = player_node.global_position
+		# Moving the pivot point up a bit solves the issue with the spring arm bveing affected by
+		# cones on the ground.
+		var pivot_pos = player_node.global_position + 0.5*Vector3.UP
 		if player_node.has_method("get_camera_pivot"):
 			pivot_pos = player_node.get_camera_pivot()
 		camera_pivot.global_position = pivot_pos
