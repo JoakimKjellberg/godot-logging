@@ -130,6 +130,9 @@ func couple_with_node(node: Node) -> void:
 	hinge_joint.node_a = body.get_path()
 	hinge_joint.node_b = node.get_path()
 	
+	if node.has_method("notify_trailer_connected"):
+			node.notify_trailer_connected(self)
+	
 	support_state = support_direction.UP
 	do_couple_hinge_to_node_next_tick = false
 
@@ -144,6 +147,10 @@ func decouple() -> void:
 	# If Node A is still connected, the joint will be held in midair.
 	hinge_joint.node_a = ""
 	hinge_joint.node_b = ""
+	
+	var node = get_node(hinge_connection)
+	if node and node.has_method("notify_trailer_connected"):
+			node.notify_trailer_connected(null)
 	
 	hinge_connection = NodePath()
 	#support_state = support_direction.DOWN

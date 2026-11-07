@@ -18,6 +18,7 @@ var player_in_control = false
 var gear = Gear.NEUTRAL
 var p_brake_applied = true
 #var trailer_coupling: Area3D
+var connected_trailer: Trailer
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -112,3 +113,11 @@ func set_in_control(in_control: bool):
 
 func is_player_in_control() -> bool:
 	return player_in_control
+
+## Set trailer to null to signal that it has been disconnected.
+func notify_trailer_connected(trailer: Trailer) -> void:
+	connected_trailer = trailer
+
+## Returns the trailer that is connected, or null if there is none.
+func get_connected_trailer() -> Trailer:
+	return connected_trailer
