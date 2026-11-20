@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b75i0o5lumym0" path="res://vehicles/scripts/trailer.gd" id="1_8jc00"]
 [ext_resource type="Texture2D" uid="uid://be6kkrw0ecnn" path="res://models/semi_trailer_freestanding/textures/Semi_trailer.tga_baseColor.png" id="1_l1mxl"]
 [ext_resource type="Script" uid="uid://mk8j2sijep04" path="res://vehicles/scripts/trailer_physics.gd" id="2_evd5k"]
+[ext_resource type="Material" uid="uid://clbrkfy4h5ujm" path="res://materials/black.tres" id="4_uq4fb"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m2mt0"]
 resource_name = "Semi_trailer.tga"
@@ -245,6 +246,9 @@ blend_shape_mode = 0
 [sub_resource type="BoxShape3D" id="BoxShape3D_jbleq"]
 size = Vector3(0.13641357, 0.70092773, 0.12423706)
 
+[sub_resource type="BoxMesh" id="BoxMesh_76sba"]
+size = Vector3(0.12, 0.17, 0.12)
+
 [node name="TrailerTwoAxles" type="Node3D" unique_id=394710063]
 script = ExtResource("1_8jc00")
 
@@ -387,7 +391,7 @@ linear_spring_z/stiffness = 10.0
 linear_spring_z/damping = 200.0
 
 [node name="SupportLeg" type="RigidBody3D" parent="." unique_id=1168508014]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.053084463, -1.8141483, 6.10225)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.053084463, -1.9576917, 6.10225)
 mass = 30.0
 
 [node name="leg_left" type="MeshInstance3D" parent="SupportLeg" unique_id=1504720530]
@@ -409,3 +413,13 @@ shape = SubResource("BoxShape3D_jbleq")
 [node name="SupportL2Collision" type="CollisionShape3D" parent="SupportLeg" unique_id=342658789]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0100845, 0.13390899, -0.010268688)
 shape = SubResource("BoxShape3D_jbleq")
+
+[node name="ExtensionRight" type="MeshInstance3D" parent="SupportLeg" unique_id=1335516865]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9074881, 0.38737726, -0.02293396)
+mesh = SubResource("BoxMesh_76sba")
+surface_material_override/0 = ExtResource("4_uq4fb")
+
+[node name="ExtensionLeft" type="MeshInstance3D" parent="SupportLeg" unique_id=732586454]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.98053634, 0.38699996, -0.022999763)
+mesh = SubResource("BoxMesh_76sba")
+surface_material_override/0 = ExtResource("4_uq4fb")

@@ -39,10 +39,10 @@ engine_force_max_N = 16000.0
 brake_force_max_X = 150.0
 
 [node name="trailer-VehicleBody3D" parent="." unique_id=1876550431 instance=ExtResource("5_c0ic8")]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -12.6790495, 1.5980456, 1.7903767)
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -12.6790495, 1.5980456, -8.923721)
 
 [node name="trailer2" parent="." unique_id=2109070857 instance=ExtResource("7_0fd8o")]
-transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -16.004986, 2.0361323, -9.580761)
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -13.75978, 2.158947, 1.5161762)
 
 [node name="ground-StaticBody3D" type="StaticBody3D" parent="." unique_id=954592893]
 
