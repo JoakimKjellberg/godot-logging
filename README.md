@@ -32,6 +32,9 @@
     vehicle body in Godot even though that was the case in Blender. I had to
     click the object's icon with the 7 dots and remove it from a certain
     "vertex group". That allowed Godot to separate them properly.
+  - This time, I managed to select the mesh group and *then* the vehicle and (in
+    Object Mode) click Ctrl+P and choose "Object (keep transform)". This moves
+    the objects into the last one.
 - To get the VehicleWheel3D in Godot to line up with the wheel's mesh, the
   origin has to be moved.
   - Go to Edit Mode and move the 3d cursor. This can be done by selecting

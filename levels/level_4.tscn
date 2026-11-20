@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://b1of542xf8put"]
 
 [ext_resource type="Script" uid="uid://lob3nmv03pcf" path="res://levels/scripts/level_4.gd" id="1_3psmv"]
-[ext_resource type="PackedScene" uid="uid://bg3db4duhens6" path="res://vehicles/truck - semi.tscn" id="2_dik8g"]
 [ext_resource type="Script" uid="uid://ck1q183rjscmm" path="res://vehicles/scripts/vehicle.gd" id="3_rx80b"]
 [ext_resource type="PackedScene" uid="uid://c20f2lq1dl7e7" path="res://vehicles/trailer - covered.tscn" id="5_c0ic8"]
 [ext_resource type="Material" uid="uid://cpkks64phwsgf" path="res://materials/M_rock23_tp_custom.tres" id="6_hokjj"]
 [ext_resource type="PackedScene" uid="uid://vjnffskq88w" path="res://vehicles/trailer_two-axles.tscn" id="7_0fd8o"]
+[ext_resource type="PackedScene" uid="uid://c7neg1klkck13" path="res://vehicles/truck_semi_6x2.tscn" id="7_dmnu2"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_0fd8o"]
 size = Vector2(100, 100)
@@ -32,17 +32,17 @@ script = ExtResource("1_3psmv")
 transform = Transform3D(-0.462785, 0.88647, 3.7229e-07, 0.858705, 0.44829, 0.248318, 0.220126, 0.114918, -0.968679, 0, 23.8603, 0)
 light_energy = 9.081
 
-[node name="truck-VehicleBody3D" parent="." unique_id=2145137992 instance=ExtResource("2_dik8g")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.3142037, 0.77141833, 1.5671172)
+[node name="TruckSemi6x2" parent="." unique_id=361404 instance=ExtResource("7_dmnu2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.5161512, 0.93672824, 1.7375019)
 script = ExtResource("3_rx80b")
-engine_force_max_N = 15000.0
-brake_force_max_X = 350.0
+engine_force_max_N = 16000.0
+brake_force_max_X = 150.0
 
 [node name="trailer-VehicleBody3D" parent="." unique_id=1876550431 instance=ExtResource("5_c0ic8")]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -15.2838955, 1.49612, -12.000076)
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -12.6790495, 1.5980456, 1.7903767)
 
 [node name="trailer2" parent="." unique_id=2109070857 instance=ExtResource("7_0fd8o")]
-transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -16.004986, 2.2538548, 1.5415835)
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -16.004986, 2.0361323, -9.580761)
 
 [node name="ground-StaticBody3D" type="StaticBody3D" parent="." unique_id=954592893]
 
