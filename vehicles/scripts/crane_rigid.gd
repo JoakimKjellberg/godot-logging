@@ -19,8 +19,9 @@ var joint_base: HingeJoint3D ## Created dynamically in the ready-function.
 
 const ROT_SPEED_radps = deg_to_rad(40)
 const ROT_SPEED_ARM2_radps = ROT_SPEED_radps * 1.2
+const ROT_SPEED_CLAW_radps = ROT_SPEED_radps * 1.0
 const ROT_ACCELERATION_radps2 = deg_to_rad(100)
-const ROT_ACCELERATION_ARM2_radps2 = ROT_ACCELERATION_radps2 * 2
+const ROT_ACCELERATION_CLAW_radps2 = ROT_ACCELERATION_radps2 * 3.0
 var rot_velocities_radps = Vector3.ZERO # Just holds 3 velocities. Not a real vector.
 var player_in_control = false
 
@@ -67,12 +68,13 @@ func _physics_process(delta_s: float) -> void:
 		input_claw = Input.get_axis("turn_right", "turn_left")
 	
 	var acceleration_radps2 = ROT_ACCELERATION_radps2 * delta_s
+	var accelerationClaw_radps2 = ROT_ACCELERATION_CLAW_radps2 * delta_s
 	if joint_base:
 		update_hinge_joint_motor_velocity(joint_base, input_base * ROT_SPEED_radps, acceleration_radps2, 0, 0)
 	update_hinge_joint_motor_velocity(joint_arm1, input_arm1 * ROT_SPEED_radps, acceleration_radps2, angle_between_nodes_z($Base, $Arm1), start_angle_base_arm1)
-	update_hinge_joint_motor_velocity(joint_arm2, input_arm2 * ROT_SPEED_radps, acceleration_radps2, angle_between_nodes_z($Arm1, $Arm2), start_angle_arm1_arm2)
-	update_hinge_joint_motor_velocity(joint_claw_left, input_claw * ROT_SPEED_radps, acceleration_radps2, -angle_between_nodes_x($ClawBase, $ClawLeft), start_angle_claw_base_claw_left)
-	update_hinge_joint_motor_velocity(joint_claw_right, input_claw * ROT_SPEED_radps, acceleration_radps2, angle_between_nodes_x($ClawRight, $ClawBase), start_angle_claw_base_claw_right)
+	update_hinge_joint_motor_velocity(joint_arm2, input_arm2 * ROT_SPEED_ARM2_radps, acceleration_radps2, angle_between_nodes_z($Arm1, $Arm2), start_angle_arm1_arm2)
+	update_hinge_joint_motor_velocity(joint_claw_left, input_claw * ROT_SPEED_CLAW_radps, accelerationClaw_radps2, -angle_between_nodes_x($ClawBase, $ClawLeft), start_angle_claw_base_claw_left)
+	update_hinge_joint_motor_velocity(joint_claw_right, input_claw * ROT_SPEED_CLAW_radps, accelerationClaw_radps2, angle_between_nodes_x($ClawRight, $ClawBase), start_angle_claw_base_claw_right)
 
 func update_hinge_joint_motor_velocity(joint: HingeJoint3D, desired_velocity_radps: float, acceleration_radps2: float, current_angle_rad: float, start_angle_rad: float) -> void:
 	if joint.get_flag(HingeJoint3D.FLAG_USE_LIMIT):
