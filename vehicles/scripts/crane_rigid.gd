@@ -10,16 +10,18 @@ var joint_base: HingeJoint3D ## Created dynamically in the ready-function.
 @onready var joint_arm2 = $JointArm2
 @onready var joint_claw_left = $JointClawLeft
 @onready var joint_claw_right = $JointClawRight
+@onready var joint_claw_base = $JointClawBase
 
 @onready var start_angle_base_arm1 = angle_between_nodes_z($Base, $Arm1)
 @onready var start_angle_arm1_arm2 = angle_between_nodes_z($Arm1, $Arm2)
 # This angle is inverted because the left claw is rotated 180 deg around the Y axis.
 @onready var start_angle_claw_base_claw_left = -angle_between_nodes_x($ClawBase, $ClawLeft)
 @onready var start_angle_claw_base_claw_right = angle_between_nodes_x($ClawRight, $ClawBase)
+@onready var start_angle_claw_base_arm2 = angle_between_nodes_x($ClawBase, $Arm2)
 
 const ROT_SPEED_radps = deg_to_rad(40)
 const ROT_SPEED_ARM2_radps = ROT_SPEED_radps * 1.2
-const ROT_SPEED_CLAW_radps = ROT_SPEED_radps * 1.0
+const ROT_SPEED_CLAW_radps = ROT_SPEED_radps * 2.0
 const ROT_ACCELERATION_radps2 = deg_to_rad(100)
 const ROT_ACCELERATION_CLAW_radps2 = ROT_ACCELERATION_radps2 * 3.0
 var rot_velocities_radps = Vector3.ZERO # Just holds 3 velocities. Not a real vector.
@@ -59,6 +61,7 @@ func _physics_process(delta_s: float) -> void:
 	var input_arm1 = 0.0
 	var input_arm2 = 0.0
 	var input_claw = 0.0
+	var input_claw_rot = 0.0
 	
 	if player_in_control:
 		if not Input.is_action_pressed("camera_free_look"):
@@ -66,6 +69,7 @@ func _physics_process(delta_s: float) -> void:
 			input_arm1 = clamp(Input.get_last_mouse_velocity().y * 0.005, -1, 1)
 		input_arm2 = Input.get_axis("decelerate", "accelerate")
 		input_claw = Input.get_axis("turn_right", "turn_left")
+		input_claw_rot = Input.get_axis("secondry_left", "secondary_right")
 	
 	var acceleration_radps2 = ROT_ACCELERATION_radps2 * delta_s
 	var accelerationClaw_radps2 = ROT_ACCELERATION_CLAW_radps2 * delta_s
@@ -75,6 +79,7 @@ func _physics_process(delta_s: float) -> void:
 	update_hinge_joint_motor_velocity(joint_arm2, input_arm2 * ROT_SPEED_ARM2_radps, acceleration_radps2, angle_between_nodes_z($Arm1, $Arm2), start_angle_arm1_arm2)
 	update_hinge_joint_motor_velocity(joint_claw_left, input_claw * ROT_SPEED_CLAW_radps, accelerationClaw_radps2, -angle_between_nodes_x($ClawBase, $ClawLeft), start_angle_claw_base_claw_left)
 	update_hinge_joint_motor_velocity(joint_claw_right, input_claw * ROT_SPEED_CLAW_radps, accelerationClaw_radps2, angle_between_nodes_x($ClawRight, $ClawBase), start_angle_claw_base_claw_right)
+	update_6dof_joint_motor_velocity(joint_claw_base, input_claw_rot * ROT_SPEED_CLAW_radps, accelerationClaw_radps2, angle_between_nodes_x($ClawBase, $Arm2), start_angle_claw_base_claw_right)
 
 func update_hinge_joint_motor_velocity(joint: HingeJoint3D, desired_velocity_radps: float, acceleration_radps2: float, current_angle_rad: float, start_angle_rad: float) -> void:
 	if joint.get_flag(HingeJoint3D.FLAG_USE_LIMIT):
@@ -90,6 +95,10 @@ func update_hinge_joint_motor_velocity(joint: HingeJoint3D, desired_velocity_rad
 	
 	var target_velocity_radps = move_toward(joint.get_param(HingeJoint3D.PARAM_MOTOR_TARGET_VELOCITY), desired_velocity_radps, acceleration_radps2)
 	joint.set_param(HingeJoint3D.PARAM_MOTOR_TARGET_VELOCITY, target_velocity_radps)
+
+# TODO: Connect this to 'update_hinge_joint_motor_velocity()' somehow...
+func update_6dof_joint_motor_velocity(joint: Generic6DOFJoint3D, desired_velocity_radps: float, acceleration_radps2: float, current_angle_rad: float, start_angle_rad: float) -> void:
+	joint.set_param_y(Generic6DOFJoint3D.PARAM_ANGULAR_MOTOR_TARGET_VELOCITY, desired_velocity_radps)
 
 # If in_control is true, the player can control the crane.
 func set_in_control(in_control: bool):

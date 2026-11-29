@@ -52,7 +52,7 @@ shape = SubResource("CylinderShape3D_peeey")
 
 [node name="Arm1" type="RigidBody3D" parent="." unique_id=1778335556]
 transform = Transform3D(0.76604444, -0.6427876, 0, 0.6427876, 0.76604444, 0, 0, 0, 1, -0.6614773, 1.8655705, 0)
-mass = 20.0
+mass = 30.0
 gravity_scale = 25.0
 linear_damp = 2.0
 angular_damp = 2.0
@@ -67,7 +67,7 @@ shape = SubResource("BoxShape3D_470q4")
 
 [node name="Arm2" type="RigidBody3D" parent="." unique_id=1041862382]
 transform = Transform3D(-0.20051363, 0.979691, 0, -0.979691, -0.20051363, 0, 0, 0, 1, -0.3959955, 2.5851264, 0)
-mass = 15.0
+mass = 20.0
 linear_damp = 2.0
 angular_damp = 2.0
 
@@ -93,13 +93,13 @@ shape = SubResource("BoxShape3D_peeey")
 
 [node name="ClawLeft" parent="." unique_id=723022426 instance=ExtResource("2_lhn1s")]
 transform = Transform3D(-1, -2.2626676e-08, -8.444391e-08, 0, 0.9659257, -0.258819, 8.742278e-08, -0.258819, -0.9659257, 0.4844217, 2.2109156, -0.1)
-mass = 3.0
+mass = 10.0
 linear_damp = 2.0
 angular_damp = 2.0
 
 [node name="ClawRight" parent="." unique_id=176479493 instance=ExtResource("2_lhn1s")]
 transform = Transform3D(1, 0, 0, 0, 0.9659258, -0.25881904, 0, 0.25881904, 0.9659258, 0.5044217, 2.2109156, 0.1)
-mass = 3.0
+mass = 10.0
 linear_damp = 2.0
 angular_damp = 2.0
 
@@ -112,7 +112,7 @@ angular_limit/upper = 0.5235988
 angular_limit/lower = -2.6179938
 motor/enable = true
 motor/target_velocity = 0.0
-motor/max_impulse = 300.0
+motor/max_impulse = 600.0
 
 [node name="JointArm2" type="HingeJoint3D" parent="." unique_id=1506685373]
 transform = Transform3D(-1.0000001, 0, -8.742278e-08, 0, 1.0000001, 0, 8.7422784e-08, 0, -1, -1.3003845, 2.7270012, 0)
@@ -123,18 +123,26 @@ angular_limit/upper = 2.443461
 angular_limit/lower = -0.5235988
 motor/enable = true
 motor/target_velocity = 0.0
-motor/max_impulse = 200.0
+motor/max_impulse = 600.0
 
 [node name="JointClawBase" type="Generic6DOFJoint3D" parent="." unique_id=806884072]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49555722, 2.381537, 5.9604645e-08)
 node_a = NodePath("../Arm2")
 node_b = NodePath("../ClawBase")
-angular_limit_x/upper_angle = 0.5235988
-angular_limit_x/lower_angle = -0.5235988
-angular_limit_y/upper_angle = 0.5235988
-angular_limit_y/lower_angle = -0.5235988
-angular_limit_z/upper_angle = 0.7853982
-angular_limit_z/lower_angle = -0.7853982
+angular_limit_x/upper_angle = 0.6981317
+angular_limit_x/lower_angle = -0.6981317
+angular_limit_y/enabled = false
+angular_limit_z/upper_angle = 1.2217305
+angular_limit_z/lower_angle = -1.2217305
+angular_motor_y/enabled = true
+angular_spring_x/enabled = true
+angular_spring_x/stiffness = 50.0
+angular_spring_x/damping = 40.0
+angular_spring_y/stiffness = 30.0
+angular_spring_y/damping = 8.0
+angular_spring_z/enabled = true
+angular_spring_z/stiffness = 50.0
+angular_spring_z/damping = 40.0
 
 [node name="JointClawLeft" type="HingeJoint3D" parent="." unique_id=106827527]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.49994263, 2.205728, 5.9604645e-08)
@@ -145,7 +153,7 @@ angular_limit/upper = 1.2217305
 angular_limit/lower = -0.34906584
 motor/enable = true
 motor/target_velocity = 0.0
-motor/max_impulse = 10.0
+motor/max_impulse = 50.0
 
 [node name="JointClawRight" type="HingeJoint3D" parent="." unique_id=889664427]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.49994263, 2.205728, 5.9604645e-08)
@@ -156,4 +164,4 @@ angular_limit/upper = 1.2217305
 angular_limit/lower = -0.34906584
 motor/enable = true
 motor/target_velocity = 0.0
-motor/max_impulse = 10.0
+motor/max_impulse = 50.0
