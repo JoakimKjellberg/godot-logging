@@ -1985,9 +1985,9 @@ transform = Transform3D(0.8552631, 0, 0, 0, 0.85526305, 0, 0, 0, 0.85526305, 2.1
 [node name="Wheel-FL" type="VehicleWheel3D" parent="." unique_id=786454691]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2294104, -0.32922184, 1.176225)
 use_as_steering = true
-wheel_roll_influence = 0.3
+wheel_roll_influence = 0.4
 wheel_radius = 0.62
-suspension_stiffness = 30.0
+suspension_stiffness = 50.0
 suspension_max_force = 80000.0
 
 [node name="rim" type="MeshInstance3D" parent="Wheel-FL" unique_id=684857815]
@@ -2005,9 +2005,9 @@ skeleton = NodePath("")
 [node name="Wheel-FR" type="VehicleWheel3D" parent="." unique_id=980792823]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2442338, -0.32922184, 1.176225)
 use_as_steering = true
-wheel_roll_influence = 0.3
+wheel_roll_influence = 0.4
 wheel_radius = 0.62
-suspension_stiffness = 30.0
+suspension_stiffness = 50.0
 suspension_max_force = 80000.0
 
 [node name="rim_001" type="MeshInstance3D" parent="Wheel-FR" unique_id=1681277481]
@@ -2025,9 +2025,9 @@ skeleton = NodePath("")
 [node name="Wheel-RL1" type="VehicleWheel3D" parent="." unique_id=1649852487]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1721308, -0.32922202, -2.3323283)
 use_as_traction = true
-wheel_roll_influence = 0.3
+wheel_roll_influence = 0.4
 wheel_radius = 0.62
-suspension_stiffness = 30.0
+suspension_stiffness = 50.0
 suspension_max_force = 70000.0
 
 [node name="rim_002" type="MeshInstance3D" parent="Wheel-RL1" unique_id=398496866]
@@ -2044,9 +2044,9 @@ skeleton = NodePath("")
 
 [node name="Wheel-RL2" type="VehicleWheel3D" parent="." unique_id=1245723552]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1721308, -0.32922202, -3.623118)
-wheel_roll_influence = 0.3
+wheel_roll_influence = 0.4
 wheel_radius = 0.62
-suspension_stiffness = 30.0
+suspension_stiffness = 50.0
 suspension_max_force = 70000.0
 
 [node name="rim_004" type="MeshInstance3D" parent="Wheel-RL2" unique_id=1276760910]
@@ -2064,9 +2064,9 @@ skeleton = NodePath("")
 [node name="Wheel-RR1" type="VehicleWheel3D" parent="." unique_id=3878996]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1926024, -0.3292219, -2.3323293)
 use_as_traction = true
-wheel_roll_influence = 0.3
+wheel_roll_influence = 0.4
 wheel_radius = 0.62
-suspension_stiffness = 30.0
+suspension_stiffness = 50.0
 suspension_max_force = 70000.0
 
 [node name="rim_003" type="MeshInstance3D" parent="Wheel-RR1" unique_id=738270987]
@@ -2083,9 +2083,9 @@ skeleton = NodePath("")
 
 [node name="Wheel-RR2" type="VehicleWheel3D" parent="." unique_id=1242371294]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1926024, -0.3292219, -3.6231194)
-wheel_roll_influence = 0.3
+wheel_roll_influence = 0.4
 wheel_radius = 0.62
-suspension_stiffness = 30.0
+suspension_stiffness = 50.0
 suspension_max_force = 70000.0
 
 [node name="rim_005" type="MeshInstance3D" parent="Wheel-RR2" unique_id=11951702]
