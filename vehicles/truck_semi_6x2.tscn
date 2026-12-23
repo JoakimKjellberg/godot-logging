@@ -2023,7 +2023,7 @@ skeleton = NodePath("")
 [node name="Wheel-FR" type="Node3D" parent="Wheel-FR" unique_id=580140199]
 
 [node name="Wheel-RL1" type="VehicleWheel3D" parent="." unique_id=1649852487]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1721308, -0.32922202, -2.3323283)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1721308, -0.22774702, -2.3323283)
 use_as_traction = true
 wheel_roll_influence = 0.4
 wheel_radius = 0.62
@@ -2043,7 +2043,7 @@ skeleton = NodePath("")
 [node name="Wheel-RL1" type="Node3D" parent="Wheel-RL1" unique_id=1563001286]
 
 [node name="Wheel-RL2" type="VehicleWheel3D" parent="." unique_id=1245723552]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1721308, -0.32922202, -3.623118)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1721308, -0.22774702, -3.623118)
 wheel_roll_influence = 0.4
 wheel_radius = 0.62
 suspension_stiffness = 50.0
@@ -2062,7 +2062,7 @@ skeleton = NodePath("")
 [node name="Wheel-RL2" type="Node3D" parent="Wheel-RL2" unique_id=1460133867]
 
 [node name="Wheel-RR1" type="VehicleWheel3D" parent="." unique_id=3878996]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1926024, -0.3292219, -2.3323293)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1926024, -0.2277469, -2.3323293)
 use_as_traction = true
 wheel_roll_influence = 0.4
 wheel_radius = 0.62
@@ -2082,7 +2082,7 @@ skeleton = NodePath("")
 [node name="Wheel-RR1" type="Node3D" parent="Wheel-RR1" unique_id=1682929214]
 
 [node name="Wheel-RR2" type="VehicleWheel3D" parent="." unique_id=1242371294]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1926024, -0.3292219, -3.6231194)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1926024, -0.2277469, -3.6231194)
 wheel_roll_influence = 0.4
 wheel_radius = 0.62
 suspension_stiffness = 50.0
