@@ -2,6 +2,16 @@
 
 [ext_resource type="Material" uid="uid://clbrkfy4h5ujm" path="res://materials/black.tres" id="1_jg1yq"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_rocar"]
+size = Vector3(0.32978517, 0.1, 0.1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_v7ekj"]
+material = ExtResource("1_jg1yq")
+top_radius = 0.3
+bottom_radius = 0.3
+height = 0.1
+radial_segments = 5
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1rlyo"]
 resource_name = "Material.005"
 cull_mode = 2
@@ -1766,20 +1776,25 @@ radius = 0.17382813
 height = 1.3820496
 radius = 0.075683594
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_rocar"]
-size = Vector3(0.32978517, 0.1, 0.1)
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_v7ekj"]
-material = ExtResource("1_jg1yq")
-top_radius = 0.3
-bottom_radius = 0.3
-height = 0.1
-radial_segments = 5
-
 [node name="TruckSemi6x2" type="VehicleBody3D" unique_id=361404]
 mass = 7000.0
 center_of_mass_mode = 1
 center_of_mass = Vector3(0, 0.35, -0.7)
+
+[node name="CameraPivot" type="Marker3D" parent="." unique_id=1356603689]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7683716e-07, 2.1423275, -1.050267)
+
+[node name="TrailerCoupling" type="Area3D" parent="." unique_id=1822477383]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6617708e-08, 0.34178996, -2.8686)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrailerCoupling" unique_id=53763713]
+shape = SubResource("BoxShape3D_rocar")
+
+[node name="TurnTable" type="MeshInstance3D" parent="." unique_id=1327029956]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.614217e-08, 0.34324324, -2.8577237)
+mesh = SubResource("CylinderMesh_v7ekj")
 
 [node name="Meshes" type="Node3D" parent="." unique_id=769562326]
 
@@ -2166,15 +2181,3 @@ shape = SubResource("CylinderShape3D_rocar")
 
 [node name="CenterOfMassGuide" type="Node3D" parent="." unique_id=1672958407]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, -0.7)
-
-[node name="TrailerCoupling" type="Area3D" parent="." unique_id=1822477383]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6617708e-08, 0.34178996, -2.8686)
-collision_layer = 2
-collision_mask = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="TrailerCoupling" unique_id=53763713]
-shape = SubResource("BoxShape3D_rocar")
-
-[node name="TurnTable" type="MeshInstance3D" parent="." unique_id=1327029956]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.614217e-08, 0.34324324, -2.8577237)
-mesh = SubResource("CylinderMesh_v7ekj")

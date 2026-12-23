@@ -105,6 +105,10 @@ func set_in_control(in_control: bool):
 func get_camera_pivot() -> Vector3:
 	return base.global_position
 
+# Returns true if this crane has a camera pivot node.
+func has_camera_pivot() -> bool:
+	return base != null
+
 # Returns the angle between the two nodes, around their local Z axis.
 func angle_between_nodes_z(body_a: Node3D, body_b: Node3D) -> float:
 	var rel = body_a.global_transform.basis.inverse() * body_b.global_transform.basis

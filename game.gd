@@ -107,7 +107,9 @@ func _process(delta_s: float) -> void:
 		# Moving the pivot point up a bit solves the issue with the spring arm bveing affected by
 		# cones on the ground.
 		var pivot_pos = player_node.global_position + 0.5*Vector3.UP
-		if player_node.has_method("get_camera_pivot"):
+		if player_node.has_method("has_camera_pivot") and \
+				player_node.has_camera_pivot() and \
+				player_node.has_method("get_camera_pivot"):
 			pivot_pos = player_node.get_camera_pivot()
 		camera_pivot.global_position = pivot_pos
 		

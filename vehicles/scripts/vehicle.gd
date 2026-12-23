@@ -1,7 +1,8 @@
 """
 Assign this script to a drivable vehicle in your level.
 
-Needs to have a Node3D named "CameraPosition".
+If the vehicle contains a CameraPivot (Marker3D), its position will be returned
+as this vehicle's camera pivot.
 """
 class_name Vehicle extends VehicleBody3D
 
@@ -19,6 +20,8 @@ var gear = Gear.NEUTRAL
 var p_brake_applied = true
 #var trailer_coupling: Area3D
 var connected_trailer: Trailer
+
+@onready var camera_pivot = $CameraPivot
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -121,3 +124,14 @@ func notify_trailer_connected(trailer: Trailer) -> void:
 ## Returns the trailer that is connected, or null if there is none.
 func get_connected_trailer() -> Trailer:
 	return connected_trailer
+
+# Returns the global position of where to point the camera. Valid only if
+# 'has_camera_pivot()' returns true.
+func get_camera_pivot() -> Vector3:
+	if !has_camera_pivot():
+		return Vector3.ZERO
+	return camera_pivot.global_position
+
+# Returns true if this vehicle has a camera pivot node.
+func has_camera_pivot() -> bool:
+	return camera_pivot != null
