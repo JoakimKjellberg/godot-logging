@@ -6,6 +6,7 @@ var level_resources = [
 	"level_car_2",
 	"level_car_3",
 	"level_car_4",
+	"level_semi_1",
 	"terrain",
 	"level_1",
 	"level_2",
