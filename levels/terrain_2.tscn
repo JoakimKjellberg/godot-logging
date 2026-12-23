@@ -87,6 +87,7 @@ shadow_enabled = true
 data_directory = "res://terrain_data"
 material = SubResource("Terrain3DMaterial_g0sr8")
 assets = SubResource("Terrain3DAssets_pqtf6")
+collision_mode = 3
 displacement_sharpness = 0.5
 top_level = true
 metadata/_edit_lock_ = true

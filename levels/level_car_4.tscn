@@ -99,7 +99,7 @@ shadow_enabled = true
 data_directory = "res://terrain_data"
 material = SubResource("Terrain3DMaterial_4gww6")
 assets = SubResource("Terrain3DAssets_nl4w6")
-collision_shape_size = 40
+collision_mode = 3
 displacement_sharpness = 0.5
 top_level = true
 metadata/_edit_lock_ = true
@@ -275,26 +275,26 @@ transform = Transform3D(-0.9998324, -1.9773047e-06, -0.018312206, -1.9775216e-06
 [node name="cone_47" parent="PrefabPath" unique_id=328076272 instance=ExtResource("14_kycrk")]
 transform = Transform3D(-0.9998324, -1.9773047e-06, -0.018312208, -1.9775216e-06, 1, -6.265041e-09, 0.018312208, 2.9948794e-08, -0.9998324, -14.088606, -6.225555e-08, 18.176212)
 
-[node name="cone_48" type="Node3D" parent="PrefabPath" unique_id=1408673110 instance=ExtResource("14_kycrk")]
+[node name="cone_48" parent="PrefabPath" unique_id=1408673110 instance=ExtResource("14_kycrk")]
 transform = Transform3D(-0.9998324, -1.9773045e-06, -0.018312205, -1.9775214e-06, 1, -6.2650365e-09, 0.018312205, 2.9948787e-08, -0.9998324, -14.051983, -4.972549e-08, 20.175875)
 
-[node name="cone_49" type="Node3D" parent="PrefabPath" unique_id=1181696534 instance=ExtResource("14_kycrk")]
+[node name="cone_49" parent="PrefabPath" unique_id=1181696534 instance=ExtResource("14_kycrk")]
 transform = Transform3D(-0.9998324, -1.9773047e-06, -0.018312206, -1.9775216e-06, 1, -6.26504e-09, 0.018312206, 2.994879e-08, -0.9998324, -14.015357, -3.7195452e-08, 22.175533)
 
-[node name="cone_50" type="Node3D" parent="PrefabPath" unique_id=581513081 instance=ExtResource("14_kycrk")]
+[node name="cone_50" parent="PrefabPath" unique_id=581513081 instance=ExtResource("14_kycrk")]
 transform = Transform3D(-0.9998324, -1.9773047e-06, -0.018312206, -1.9775216e-06, 1, -6.2650383e-09, 0.018312206, 2.9948794e-08, -0.9998324, -13.978734, -2.4665358e-08, 24.175203)
 
-[node name="cone_51" type="Node3D" parent="PrefabPath" unique_id=750203533 instance=ExtResource("14_kycrk")]
+[node name="cone_51" parent="PrefabPath" unique_id=750203533 instance=ExtResource("14_kycrk")]
 transform = Transform3D(-0.9998324, -1.9773047e-06, -0.01831221, -1.9775216e-06, 1, -6.2650454e-09, 0.01831221, 2.9948794e-08, -0.9998324, -13.942109, -1.213519e-08, 26.174881)
 
-[node name="cone_52" type="Node3D" parent="PrefabPath" unique_id=1425281091 instance=ExtResource("14_kycrk")]
+[node name="cone_52" parent="PrefabPath" unique_id=1425281091 instance=ExtResource("14_kycrk")]
 transform = Transform3D(-0.2428136, -4.8021815e-07, -0.970073, -1.971544e-06, 1, -1.546795e-09, 0.970073, 1.9121658e-06, -0.2428136, -13.843615, 0, 28.111258)
 
-[node name="cone_53" type="Node3D" parent="PrefabPath" unique_id=969277856 instance=ExtResource("14_kycrk")]
+[node name="cone_53" parent="PrefabPath" unique_id=969277856 instance=ExtResource("14_kycrk")]
 transform = Transform3D(0.00427872, 8.434768e-09, -0.9999909, -1.9713507e-06, 1, -8.795951e-14, 0.9999909, 1.9713325e-06, 0.0042787204, -11.843636, 0, 28.102701)
 
-[node name="cone_54" type="Node3D" parent="PrefabPath" unique_id=539260841 instance=ExtResource("14_kycrk")]
+[node name="cone_54" parent="PrefabPath" unique_id=539260841 instance=ExtResource("14_kycrk")]
 transform = Transform3D(0.00427872, 8.434768e-09, -0.9999909, -1.9713507e-06, 1, -8.795951e-14, 0.9999909, 1.9713325e-06, 0.0042787204, -9.843652, 0, 28.094143)
 
-[node name="cone_55" type="Node3D" parent="PrefabPath" unique_id=1846653320 instance=ExtResource("14_kycrk")]
+[node name="cone_55" parent="PrefabPath" unique_id=1846653320 instance=ExtResource("14_kycrk")]
 transform = Transform3D(0.00427872, 8.434768e-09, -0.9999909, -1.9713507e-06, 1, -8.795951e-14, 0.9999909, 1.9713325e-06, 0.0042787204, -7.843669, 0, 28.085585)
