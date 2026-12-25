@@ -1,49 +1,53 @@
-[gd_scene load_steps=7 format=3 uid="uid://de2wwunatotlb"]
+[gd_scene format=3 uid="uid://de2wwunatotlb"]
 
-[ext_resource type="Script" path="res://levels/scripts/goal_zone.gd" id="1_kj31q"]
+[ext_resource type="Script" uid="uid://bx0q0ihv1u4gv" path="res://levels/scripts/goal_zone.gd" id="1_kj31q"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_c4yp3"]
-size = Vector2(4.155, 7.135)
+resource_local_to_scene = true
+size = Vector2(2.5, 5.2)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xa5c6"]
+resource_local_to_scene = true
 albedo_color = Color(0, 0.407843, 0.368627, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_udecn"]
-size = Vector3(4.155, 2, 7.135)
+resource_local_to_scene = true
+size = Vector3(2.5, 2, 5.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5gjtt"]
-size = Vector3(0.1, 2, 7.135)
+resource_local_to_scene = true
+size = Vector3(0.1, 2, 5.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fexw0"]
 size = Vector3(0.1, 2, 4.155)
 
-[node name="GoalZoneCar" type="Node3D"]
+[node name="GoalZoneCar" type="Node3D" unique_id=1193727581]
 script = ExtResource("1_kj31q")
 
-[node name="Floor" type="MeshInstance3D" parent="."]
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=333671801]
 mesh = SubResource("PlaneMesh_c4yp3")
 surface_material_override/0 = SubResource("StandardMaterial3D_xa5c6")
 
-[node name="Inside" type="Area3D" parent="."]
+[node name="Inside" type="Area3D" parent="." unique_id=1122960457]
 
-[node name="Box" type="CollisionShape3D" parent="Inside"]
+[node name="Box" type="CollisionShape3D" parent="Inside" unique_id=1280532889]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_udecn")
 
-[node name="Perimeter" type="Area3D" parent="."]
+[node name="Perimeter" type="Area3D" parent="." unique_id=1715151578]
 
-[node name="East" type="CollisionShape3D" parent="Perimeter"]
+[node name="East" type="CollisionShape3D" parent="Perimeter" unique_id=2144148623]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 1, 0)
 shape = SubResource("BoxShape3D_5gjtt")
 
-[node name="West" type="CollisionShape3D" parent="Perimeter"]
+[node name="West" type="CollisionShape3D" parent="Perimeter" unique_id=1976689508]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 1, 0)
 shape = SubResource("BoxShape3D_5gjtt")
 
-[node name="North" type="CollisionShape3D" parent="Perimeter"]
+[node name="North" type="CollisionShape3D" parent="Perimeter" unique_id=997634364]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 1, -2.6)
 shape = SubResource("BoxShape3D_fexw0")
 
-[node name="South" type="CollisionShape3D" parent="Perimeter"]
+[node name="South" type="CollisionShape3D" parent="Perimeter" unique_id=1646648643]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 1, 2.6)
 shape = SubResource("BoxShape3D_fexw0")
