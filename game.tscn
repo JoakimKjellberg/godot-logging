@@ -48,20 +48,38 @@ layout_mode = 2
 text = "Description"
 autowrap_mode = 3
 
-[node name="GameHints" type="Node2D" parent="HUD" unique_id=1391997186]
+[node name="GameHintsTopLeft" type="Node2D" parent="HUD" unique_id=1391997186]
 
-[node name="Background" type="ColorRect" parent="HUD/GameHints" unique_id=406178109]
+[node name="Background" type="ColorRect" parent="HUD/GameHintsTopLeft" unique_id=406178109]
 offset_right = 151.0
 offset_bottom = 65.0
 color = Color(0, 0, 0, 0.3254902)
 
-[node name="Restart" type="Label" parent="HUD/GameHints" unique_id=854663777]
+[node name="Text" type="Label" parent="HUD/GameHintsTopLeft" unique_id=854663777]
 offset_left = 9.0
 offset_top = 7.0
 offset_right = 138.0
 offset_bottom = 56.0
 text = "Restart [R]
 Skip level [Enter]"
+
+[node name="GameHintsBottomCenter" type="Node2D" parent="HUD" unique_id=1025767937]
+position = Vector2(546, 613)
+
+[node name="Background" type="ColorRect" parent="HUD/GameHintsBottomCenter" unique_id=1011574543]
+offset_right = 200.0
+offset_bottom = 35.0
+color = Color(0, 0, 0, 0.3254902)
+metadata/_edit_use_anchors_ = true
+
+[node name="Text" type="Label" parent="HUD/GameHintsBottomCenter" unique_id=2055158676]
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 195.0
+offset_bottom = 30.0
+text = "<hint about camera>"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="BackgroundGearAndSpeed" type="ColorRect" parent="HUD" unique_id=1682377581]
 offset_left = 1016.0

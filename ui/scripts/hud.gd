@@ -1,5 +1,11 @@
 extends CanvasLayer
 
+enum camera_mode {
+	DEFAULT,
+	FREELOOK,
+	MANUAL,
+}
+
 @onready var level_info_container = $LevelInfo
 @onready var level_label = $LevelInfo/MarginContainer1/Level
 @onready var level_description_label = $LevelInfo/MarginContainer3/Description
@@ -8,6 +14,7 @@ extends CanvasLayer
 @onready var gear_neutral_label = $GearNeutral
 @onready var gear_reverse_label = $GearReverse
 @onready var p_brake_label = $ParkingBrake
+@onready var camera_mode_label = $GameHintsBottomCenter/Text
 
 @onready var active_gear_label = gear_neutral_label
 
@@ -51,3 +58,12 @@ func set_parking_brake(applied: bool):
 		p_brake_label.add_theme_color_override("font_color", Color.RED)
 	else:
 		p_brake_label.add_theme_color_override("font_color", Color.BLACK)
+
+func set_camera_mode(mode: camera_mode):
+	match mode:
+		camera_mode.FREELOOK:
+			camera_mode_label.text = "Default camera angle [C]"
+		camera_mode.MANUAL:
+			camera_mode_label.text = "Rotate camera [RMB]"
+		camera_mode.DEFAULT:
+			camera_mode_label.text = "Rotate camera [Mouse]"

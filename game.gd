@@ -27,8 +27,8 @@ var camera_angle_offset = Vector3()
 @onready var camera_arm = $CameraPivot/SpringArm3D
 @onready var camera_distance_m = camera_arm.spring_length
 @onready var camera_distance_default_m = camera_distance_m
-var time_since_camera_adjusment_s = 0.0
 var time_since_finish_animation_start_s = 0.0
+var freelookActive = false
 
 @onready var hud = $HUD
 
@@ -119,12 +119,22 @@ func _process(delta_s: float) -> void:
 		camera_pivot.rotation.x = lerp_angle(camera_pivot.rotation.x, camera_pitch_factor * node_rotation.x + camera_angle_offset.x, 3 * delta_s)
 		camera_pivot.rotation.y = lerp_angle(camera_pivot.rotation.y, node_rotation.y + deg_to_rad(180) + camera_angle_offset.y, 3 * delta_s)
 		
-		# Reset the camera view after some time.
-		time_since_camera_adjusment_s += delta_s
-		if player_vehicle and time_since_camera_adjusment_s >= CAMERA_RESET_TIME_s:
-			if player_vehicle.get_velocity_mps() > 5 / 3.6:
+		# Toggle camera mode.
+		if Input.is_action_just_pressed("toggle_camera_mode"):
+			freelookActive = false
+		
+		if player_vehicle and freelookActive:
+			hud.set_camera_mode(hud.camera_mode.FREELOOK)
+		elif player_vehicle:
+			hud.set_camera_mode(hud.camera_mode.DEFAULT)
+		else:
+			hud.set_camera_mode(hud.camera_mode.MANUAL)
+		
+		# Reset the camera view when freelook is inactive, but only in vehicles.
+		if player_vehicle and not freelookActive:
+			if player_vehicle.get_velocity_mps() > 1 / 3.6:
 				camera_angle_offset.y = 0
-			elif player_vehicle.get_velocity_mps() < -5 / 3.6:
+			elif player_vehicle.get_velocity_mps() < -1 / 3.6:
 				camera_angle_offset.y = deg_to_rad(180)
 		
 		# Allow for camera zoom.
@@ -156,8 +166,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		camera_angle_offset.x = clampf(camera_angle_offset.x, deg_to_rad(-90), deg_to_rad(90))
 		# Wrap the horizontal angle to avoid wind-up.
 		camera_angle_offset.y = wrap(camera_angle_offset.y, -PI, PI)
-		
-		time_since_camera_adjusment_s = 0
+	
+		# Manually controlling the camera is enough to activate freelook.
+		freelookActive = true
 
 func _on_level_finished():
 	print("Level finished!")
@@ -205,6 +216,8 @@ func load_next_level() -> void:
 	camera_angle_offset = Vector3(deg_to_rad(-25), 0, 0)
 	camera_arm.spring_length = camera_distance_default_m
 	camera_distance_m = camera_distance_default_m
+	freelookActive = false
+	hud.set_camera_mode(hud.camera_mode.DEFAULT)
 	
 	# Make sure the camera does not get stuck underneath the vehicle-related
 	# objects.
