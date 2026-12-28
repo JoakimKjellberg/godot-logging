@@ -1,5 +1,24 @@
 # Logging
 
+## About
+
+This is a physics-based vehicle simulation game I've been working on for some
+time. It lets you drive cars and trucks, tow trailers, and handle various types
+of cargo.
+
+The project started as a way to experiment with multi-link trailer combinations,
+allowing several trailers to be connected in a single setup. It has since grown
+to include features such as vehicle-mounted cranes, which can be used to load
+and unload materials onto trucks.
+
+## License
+
+This project is proprietary and all rights are reserved. You are welcome to
+explore and study the source code, but copying, modifying, redistributing, or
+publishing derivative works is not permitted.
+
+See the [LICENSE](LICENSE.md) file for full licensing terms.
+
 ## Notes to self
 
 ### Importing models
